@@ -1,0 +1,1108 @@
+[
+  {
+    "key": "yehdata1998",
+    "title": "Concrete compressive strength",
+    "doi": "10.24432/C5PK67",
+    "url": null,
+    "year": 1998,
+    "online_title": "Concrete Compressive Strength",
+    "online_year": 1998,
+    "link": "https://api.datacite.org/dois/10.24432/C5PK67",
+    "online_authors": [
+      "I-Cheng Yeh"
+    ]
+  },
+  {
+    "key": "cortezdata2009",
+    "title": "Wine quality",
+    "doi": "10.24432/C56S3T",
+    "url": null,
+    "year": 2009,
+    "online_title": "Wine Quality",
+    "online_year": 2009,
+    "link": "https://api.datacite.org/dois/10.24432/C56S3T",
+    "online_authors": [
+      "Paulo Cortez, A. Cerdeira"
+    ]
+  },
+  {
+    "key": "steeldata",
+    "title": "Steel plates faults",
+    "doi": "10.24432/C5J88N",
+    "url": null,
+    "year": 2010,
+    "online_title": "Steel Plates Faults",
+    "online_year": 2010,
+    "link": "https://api.datacite.org/dois/10.24432/C5J88N",
+    "online_authors": [
+      "M Buscema, S Terzi"
+    ]
+  },
+  {
+    "key": "hamidiehdata2018",
+    "title": "Superconductivty data",
+    "doi": "10.24432/C53P47",
+    "url": null,
+    "year": 2018,
+    "online_title": "Superconductivty Data",
+    "online_year": 2018,
+    "link": "https://api.datacite.org/dois/10.24432/C53P47",
+    "online_authors": [
+      "Hamidieh, Kam"
+    ]
+  },
+  {
+    "key": "titaniumdata2023",
+    "title": "Dataset of process-structure-property feature relationship for laser powder bed fusion additive manufactured Ti-6Al-4V material",
+    "doi": "10.1016/j.dib.2023.108911",
+    "url": null,
+    "year": 2023,
+    "online_title": "Dataset of process-structure-property feature relationship for laser powder bed fusion additive manufactured Ti-6Al-4V material.",
+    "years": {
+      "published-print": 2023,
+      "issued": 2023,
+      "published": 2023
+    },
+    "link": "https://api.crossref.org/works/10.1016/j.dib.2023.108911",
+    "online_authors": [
+      "Luo",
+      "Yin",
+      "Simpson",
+      "Beese"
+    ],
+    "online_pages": "108911"
+  },
+  {
+    "key": "jones1998",
+    "title": "Efficient global optimization of expensive black-box functions",
+    "doi": "10.1023/A:1008306431147",
+    "url": null,
+    "year": 1998,
+    "online_title": "Efficient Global Optimization of Expensive Black-Box Functions",
+    "years": {
+      "published-print": 1998,
+      "issued": 1998,
+      "published": 1998
+    },
+    "link": "https://api.crossref.org/works/10.1023/A%3A1008306431147",
+    "online_authors": [
+      "Jones",
+      "Schonlau",
+      "Welch"
+    ],
+    "online_pages": "455-492"
+  },
+  {
+    "key": "houlsby2011",
+    "title": "Bayesian active learning for classification and preference learning",
+    "doi": null,
+    "url": "https://arxiv.org/abs/1112.5745",
+    "year": 2011,
+    "link": "https://arxiv.org/abs/1112.5745",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "Bayesian Active Learning for Classification and Preference Learning"
+  },
+  {
+    "key": "gotovos2013",
+    "title": "Active learning for level set estimation",
+    "doi": null,
+    "url": "https://ijcai.org/proceedings/2013/202",
+    "year": 2013,
+    "link": "https://ijcai.org/proceedings/2013/202",
+    "content_type": "text/html; charset=UTF-8",
+    "online_title": "Active Learning for Level Set Estimation"
+  },
+  {
+    "key": "kanagawa2018",
+    "title": "Gaussian processes and kernel methods: A review on connections and equivalences",
+    "doi": null,
+    "url": "https://arxiv.org/abs/1807.02582",
+    "year": 2018,
+    "link": "https://arxiv.org/abs/1807.02582",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "Gaussian Processes and Kernel Methods: A Review on Connections and Equivalences"
+  },
+  {
+    "key": "duvenaud2011",
+    "title": "Additive gaussian processes",
+    "doi": null,
+    "url": "https://papers.neurips.cc/paper_files/paper/2011/hash/4c5bde74a8f110656874902f07378009-Abstract.html",
+    "year": 2011,
+    "link": "https://papers.neurips.cc/paper_files/paper/2011/hash/4c5bde74a8f110656874902f07378009-Abstract.html",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "Additive Gaussian Processes"
+  },
+  {
+    "key": "wilson2013",
+    "title": "Gaussian process kernels for pattern discovery and extrapolation",
+    "doi": null,
+    "url": "https://proceedings.mlr.press/v28/wilson13.html",
+    "year": 2013,
+    "link": "https://proceedings.mlr.press/v28/wilson13.html",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "Gaussian Process Kernels for Pattern Discovery and Extrapolation"
+  },
+  {
+    "key": "rahimi2007",
+    "title": "Random features for large-scale kernel machines",
+    "doi": null,
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2007/hash/013a006f03dbc5392effeb8f18fda755-Abstract.html",
+    "year": 2007,
+    "link": "https://proceedings.neurips.cc/paper_files/paper/2007/hash/013a006f03dbc5392effeb8f18fda755-Abstract.html",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "Random Features for Large-Scale Kernel Machines"
+  },
+  {
+    "key": "paciorek2006",
+    "title": "Spatial modelling using a new class of nonstationary covariance functions",
+    "doi": "10.1002/env.785",
+    "url": null,
+    "year": 2006,
+    "online_title": "Spatial modelling using a new class of nonstationary covariance functions",
+    "years": {
+      "published-print": 2006,
+      "published-online": 2006,
+      "issued": 2006,
+      "published": 2006
+    },
+    "link": "https://api.crossref.org/works/10.1002/env.785",
+    "online_authors": [
+      "Paciorek",
+      "Schervish"
+    ],
+    "online_pages": "483-506"
+  },
+  {
+    "key": "snoek2014",
+    "title": "Input warping for bayesian optimization of non-stationary functions",
+    "doi": null,
+    "url": "https://proceedings.mlr.press/v32/snoek14.html",
+    "year": 2014,
+    "link": "https://proceedings.mlr.press/v32/snoek14.html",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "Input Warping for Bayesian Optimization of Non-Stationary Functions"
+  },
+  {
+    "key": "mackay2003",
+    "title": "Information theory, inference, and learning algorithms",
+    "doi": null,
+    "url": "https://www.inference.org.uk/mackay/itila/",
+    "year": 2003,
+    "link": "https://www.inference.org.uk/mackay/itila/",
+    "content_type": "text/html",
+    "online_title": "David MacKay: Information Theory, Inference, and Learning Algorithms: Home"
+  },
+  {
+    "key": "kingma2015",
+    "title": "Adam: A method for stochastic optimization",
+    "doi": null,
+    "url": "https://arxiv.org/abs/1412.6980",
+    "year": 2015,
+    "link": "https://arxiv.org/abs/1412.6980",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "Adam: A Method for Stochastic Optimization"
+  },
+  {
+    "key": "hoffman2014",
+    "title": "The no-u-turn sampler: Adaptively setting path lengths in hamiltonian monte carlo",
+    "doi": null,
+    "url": "https://jmlr.org/papers/v15/hoffman14a.html",
+    "year": 2014,
+    "link": "https://jmlr.org/papers/v15/hoffman14a.html",
+    "content_type": "text/html",
+    "online_title": "The No-U-Turn Sampler: Adaptively Setting Path Lengths in Hamiltonian Monte Carlo"
+  },
+  {
+    "key": "vehtari2021",
+    "title": "Rank-normalization, folding, and localization: An improved R-hat for assessing convergence of MCMC",
+    "doi": "10.1214/20-BA1221",
+    "url": null,
+    "year": 2021,
+    "online_title": "Rank-Normalization, Folding, and Localization: An Improved Rˆ for Assessing Convergence of MCMC (with Discussion)",
+    "years": {
+      "published-print": 2021,
+      "issued": 2021,
+      "published": 2021
+    },
+    "link": "https://api.crossref.org/works/10.1214/20-BA1221",
+    "online_authors": [
+      "Vehtari",
+      "Gelman",
+      "Simpson",
+      "Carpenter",
+      "Bürkner"
+    ],
+    "online_pages": "667-718"
+  },
+  {
+    "key": "blei2017",
+    "title": "Variational inference: A review for statisticians",
+    "doi": "10.1080/01621459.2017.1285773",
+    "url": null,
+    "year": 2017,
+    "online_title": "Variational Inference: A Review for Statisticians",
+    "years": {
+      "published-print": 2017,
+      "published-online": 2017,
+      "issued": 2017,
+      "published": 2017
+    },
+    "link": "https://api.crossref.org/works/10.1080/01621459.2017.1285773",
+    "online_authors": [
+      "Blei",
+      "Kucukelbir",
+      "McAuliffe"
+    ],
+    "online_pages": "859-877"
+  },
+  {
+    "key": "kingma2014",
+    "title": "Auto-encoding variational bayes",
+    "doi": null,
+    "url": "https://arxiv.org/abs/1312.6114",
+    "year": 2014,
+    "link": "https://arxiv.org/abs/1312.6114",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "Auto-Encoding Variational Bayes"
+  },
+  {
+    "key": "quinonero2005",
+    "title": "A unifying view of sparse approximate gaussian process regression",
+    "doi": null,
+    "url": "https://jmlr.org/papers/v6/quinonero-candela05a.html",
+    "year": 2005,
+    "link": "https://jmlr.org/papers/v6/quinonero-candela05a.html",
+    "content_type": "text/html",
+    "online_title": "A Unifying View of Sparse Approximate Gaussian Process Regression"
+  },
+  {
+    "key": "titsias2009",
+    "title": "Variational learning of inducing variables in sparse gaussian processes",
+    "doi": null,
+    "url": "https://proceedings.mlr.press/v5/titsias09a.html",
+    "year": 2009,
+    "link": "https://proceedings.mlr.press/v5/titsias09a.html",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "Variational Learning of Inducing Variables in Sparse Gaussian Processes"
+  },
+  {
+    "key": "hensman2013",
+    "title": "Gaussian processes for big data",
+    "doi": null,
+    "url": "https://proceedings.mlr.press/r11/hensman13a.html",
+    "year": 2013,
+    "link": "https://proceedings.mlr.press/r11/hensman13a.html",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "Gaussian Processes for Big Data"
+  },
+  {
+    "key": "wilson2015",
+    "title": "Kernel interpolation for scalable structured gaussian processes (KISS-GP)",
+    "doi": null,
+    "url": "https://proceedings.mlr.press/v37/wilson15.html",
+    "year": 2015,
+    "link": "https://proceedings.mlr.press/v37/wilson15.html",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "Kernel Interpolation for Scalable Structured Gaussian Processes (KISS-GP)"
+  },
+  {
+    "key": "ubaru2017",
+    "title": "Fast estimation of tr(f(a)) via stochastic lanczos quadrature",
+    "doi": "10.1137/16M1104974",
+    "url": null,
+    "year": 2017,
+    "online_title": "Fast Estimation of $tr(f(A))$ via Stochastic Lanczos Quadrature",
+    "years": {
+      "published-print": 2017,
+      "published-online": 2017,
+      "issued": 2017,
+      "published": 2017
+    },
+    "link": "https://api.crossref.org/works/10.1137/16M1104974",
+    "online_authors": [
+      "Ubaru",
+      "Chen",
+      "Saad"
+    ],
+    "online_pages": "1075-1099"
+  },
+  {
+    "key": "goldberg1997",
+    "title": "Regression with input-dependent noise: A gaussian process treatment",
+    "doi": null,
+    "url": "https://proceedings.neurips.cc/paper/1997/hash/afe434653a898da20044041262b3ac74-Abstract.html",
+    "year": 1997,
+    "link": "https://proceedings.neurips.cc/paper/1997/hash/afe434653a898da20044041262b3ac74-Abstract.html",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "Regression with Input-dependent Noise: A Gaussian Process Treatment"
+  },
+  {
+    "key": "jylanki2011",
+    "title": "Robust gaussian process regression with a Student-t likelihood",
+    "doi": null,
+    "url": "https://www.jmlr.org/papers/volume12/jylanki11a/jylanki11a.pdf",
+    "year": 2011,
+    "link": "https://www.jmlr.org/papers/volume12/jylanki11a/jylanki11a.pdf",
+    "content_type": "application/pdf"
+  },
+  {
+    "key": "girard2002",
+    "title": "Gaussian process priors with uncertain inputs: Application to multiple-step ahead time series forecasting",
+    "doi": null,
+    "url": "https://papers.nips.cc/paper_files/paper/2002/hash/f3ac63c91272f19ce97c7397825cc15f-Abstract.html",
+    "year": 2002,
+    "link": "https://papers.nips.cc/paper_files/paper/2002/hash/f3ac63c91272f19ce97c7397825cc15f-Abstract.html",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "Gaussian Process Priors with Uncertain Inputs Application to Multiple-Step Ahead Time Series Forecasting"
+  },
+  {
+    "key": "angelopoulos2023",
+    "title": "Conformal prediction: A gentle introduction",
+    "doi": "10.1561/2200000101",
+    "url": null,
+    "year": 2023,
+    "online_title": "Conformal Prediction: A Gentle Introduction",
+    "years": {
+      "published-print": 2023,
+      "published-online": 2023,
+      "issued": 2023,
+      "published": 2023
+    },
+    "link": "https://api.crossref.org/works/10.1561/2200000101",
+    "online_authors": [
+      "Angelopoulos",
+      "Bates"
+    ],
+    "online_pages": "494-591"
+  },
+  {
+    "key": "mchutchon2011",
+    "title": "Gaussian process training with input noise",
+    "doi": null,
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2011/hash/a8e864d04c95572d1aece099af852d0a-Abstract.html",
+    "year": 2011,
+    "link": "https://proceedings.neurips.cc/paper_files/paper/2011/hash/a8e864d04c95572d1aece099af852d0a-Abstract.html",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "Gaussian Process Training with Input Noise"
+  },
+  {
+    "key": "aitchison1982",
+    "title": "The statistical analysis of compositional data",
+    "doi": "10.1111/j.2517-6161.1982.tb01195.x",
+    "url": null,
+    "year": 1982,
+    "online_title": "The Statistical Analysis of Compositional Data",
+    "years": {
+      "published-print": 1982,
+      "published-online": 2018,
+      "issued": 1982,
+      "published": 1982
+    },
+    "link": "https://api.crossref.org/works/10.1111/j.2517-6161.1982.tb01195.x",
+    "online_authors": [
+      "Aitchison"
+    ],
+    "online_pages": "139-160"
+  },
+  {
+    "key": "egozcue2003",
+    "title": "Isometric logratio transformations for compositional data analysis",
+    "doi": "10.1023/A:1023818214614",
+    "url": null,
+    "year": 2003,
+    "status": "HTTP Error 429: Too Many Requests",
+    "alternate_publisher_or_author_source": "https://link.springer.com/article/10.1023/A:1023818214614",
+    "alternate_confirmed": true
+  },
+  {
+    "key": "ru2020",
+    "title": "Bayesian optimisation over multiple continuous and categorical inputs",
+    "doi": null,
+    "url": "https://proceedings.mlr.press/v119/ru20a.html",
+    "year": 2020,
+    "link": "https://proceedings.mlr.press/v119/ru20a.html",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "Bayesian Optimisation over Multiple Continuous and Categorical Inputs"
+  },
+  {
+    "key": "wold2001",
+    "title": "PLS-regression: A basic tool of chemometrics",
+    "doi": "10.1016/S0169-7439(01)00155-1",
+    "url": null,
+    "year": 2001,
+    "status": "HTTP Error 429: Too Many Requests",
+    "alternate_publisher_or_author_source": "https://www.sciencedirect.com/science/article/pii/S0169743901001551",
+    "alternate_confirmed": true
+  },
+  {
+    "key": "dasgupta2003",
+    "title": "An elementary proof of a theorem of Johnson and Lindenstrauss",
+    "doi": "10.1002/rsa.10073",
+    "url": null,
+    "year": 2003,
+    "online_title": "An elementary proof of a theorem of Johnson and Lindenstrauss",
+    "years": {
+      "published-print": 2003,
+      "published-online": 2002,
+      "issued": 2002,
+      "published": 2002
+    },
+    "link": "https://api.crossref.org/works/10.1002/rsa.10073",
+    "online_authors": [
+      "Dasgupta",
+      "Gupta"
+    ],
+    "online_pages": "60-65"
+  },
+  {
+    "key": "constantine2015",
+    "title": "Active subspaces: Emerging ideas for dimension reduction in parameter studies",
+    "doi": "10.1137/1.9781611973860",
+    "url": null,
+    "year": 2015,
+    "online_title": "Active Subspaces",
+    "years": {
+      "published-print": 2015,
+      "published-online": 2015,
+      "issued": 2015,
+      "published": 2015
+    },
+    "link": "https://api.crossref.org/works/10.1137/1.9781611973860",
+    "online_authors": [
+      "Constantine"
+    ],
+    "online_pages": null
+  },
+  {
+    "key": "carvalho2010",
+    "title": "The horseshoe estimator for sparse signals",
+    "doi": "10.1093/biomet/asq017",
+    "url": null,
+    "year": 2010,
+    "online_title": "The horseshoe estimator for sparse signals",
+    "years": {
+      "published-print": 2010,
+      "published-online": 2010,
+      "issued": 2010,
+      "published": 2010
+    },
+    "link": "https://api.crossref.org/works/10.1093/biomet/asq017",
+    "online_authors": [
+      "Carvalho",
+      "Polson",
+      "Scott"
+    ],
+    "online_pages": "465-480"
+  },
+  {
+    "key": "eriksson2021",
+    "title": "High-dimensional bayesian optimization with sparse axis-aligned subspaces",
+    "doi": null,
+    "url": "https://proceedings.mlr.press/v161/eriksson21a.html",
+    "year": 2021,
+    "link": "https://proceedings.mlr.press/v161/eriksson21a.html",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "High-dimensional Bayesian optimization with sparse axis-aligned subspaces"
+  },
+  {
+    "key": "daulton2026",
+    "title": "BONSAI: Bayesian optimization with natural simplicity and interpretability",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2602.07144",
+    "year": 2026,
+    "link": "https://arxiv.org/abs/2602.07144",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "BONSAI: Bayesian Optimization with Natural Simplicity and Interpretability"
+  },
+  {
+    "key": "hinton2006",
+    "title": "Reducing the dimensionality of data with neural networks",
+    "doi": "10.1126/science.1127647",
+    "url": null,
+    "year": 2006,
+    "status": "HTTP Error 429: Too Many Requests",
+    "alternate_publisher_or_author_source": "https://pubmed.ncbi.nlm.nih.gov/16873662/",
+    "alternate_confirmed": true
+  },
+  {
+    "key": "lawrence2005",
+    "title": "Probabilistic non-linear principal component analysis with gaussian process latent variable models",
+    "doi": null,
+    "url": "https://www.jmlr.org/papers/v6/lawrence05a.html",
+    "year": 2005,
+    "link": "https://www.jmlr.org/papers/v6/lawrence05a.html",
+    "content_type": "text/html",
+    "online_title": "Probabilistic Non-linear Principal Component Analysis with Gaussian Process Latent Variable Models"
+  },
+  {
+    "key": "titsias2010",
+    "title": "Bayesian gaussian process latent variable model",
+    "doi": null,
+    "url": "https://proceedings.mlr.press/v9/titsias10a.html",
+    "year": 2010,
+    "link": "https://proceedings.mlr.press/v9/titsias10a.html",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "Bayesian Gaussian Process Latent Variable Model"
+  },
+  {
+    "key": "wang2016",
+    "title": "Bayesian optimization in a billion dimensions via random embeddings",
+    "doi": "10.1613/jair.4806",
+    "url": null,
+    "year": 2016,
+    "online_title": "Bayesian Optimization in a Billion Dimensions via Random Embeddings",
+    "years": {
+      "published-online": 2016,
+      "issued": 2016,
+      "published": 2016
+    },
+    "link": "https://api.crossref.org/works/10.1613/jair.4806",
+    "online_authors": [
+      "Wang",
+      "Hutter",
+      "Zoghi",
+      "Matheson",
+      "De Feitas"
+    ],
+    "online_pages": "361-387"
+  },
+  {
+    "key": "letham2020",
+    "title": "Re-examining linear embeddings for high-dimensional bayesian optimization",
+    "doi": null,
+    "url": "https://proceedings.neurips.cc/paper/2020/hash/10fb6cfa4c990d2bad5ddef4f70e8ba2-Abstract.html",
+    "year": 2020,
+    "link": "https://proceedings.neurips.cc/paper/2020/hash/10fb6cfa4c990d2bad5ddef4f70e8ba2-Abstract.html",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "Re-Examining Linear Embeddings for High-Dimensional Bayesian Optimization"
+  },
+  {
+    "key": "cornnir",
+    "title": "Corn data set",
+    "doi": null,
+    "url": "https://www.eigenvector.com/data/Corn/",
+    "year": null,
+    "link": "https://www.eigenvector.com/data/Corn/",
+    "content_type": "text/html",
+    "online_title": "NIR of Corn Samples"
+  },
+  {
+    "key": "alvarez2012",
+    "title": "Kernels for vector-valued functions: A review",
+    "doi": "10.1561/2200000036",
+    "url": "https://arxiv.org/abs/1106.6251",
+    "year": 2012,
+    "online_title": "Kernels for Vector-Valued Functions: A Review",
+    "years": {
+      "published-print": 2012,
+      "published-online": 2012,
+      "issued": 2012,
+      "published": 2012
+    },
+    "link": "https://api.crossref.org/works/10.1561/2200000036",
+    "online_authors": [
+      "Álvarez",
+      "Rosasco",
+      "Lawrence"
+    ],
+    "online_pages": "195-266"
+  },
+  {
+    "key": "bonilla2007",
+    "title": "Multi-task gaussian process prediction",
+    "doi": null,
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2007/hash/66368270ffd51418ec58bd793f2d9b1b-Abstract.html",
+    "year": 2007,
+    "link": "https://proceedings.neurips.cc/paper_files/paper/2007/hash/66368270ffd51418ec58bd793f2d9b1b-Abstract.html",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "Multi-task Gaussian Process Prediction"
+  },
+  {
+    "key": "stegle2011",
+    "title": "Efficient inference in matrix-variate gaussian models with i.i.d. Observation noise",
+    "doi": null,
+    "url": "https://proceedings.neurips.cc/paper/2011/hash/a732804c8566fc8f498947ea59a841f8-Abstract.html",
+    "year": 2011,
+    "link": "https://proceedings.neurips.cc/paper/2011/hash/a732804c8566fc8f498947ea59a841f8-Abstract.html",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "Efficient inference in matrix-variate Gaussian models with \\iid observation noise"
+  },
+  {
+    "key": "wilson2021",
+    "title": "Pathwise conditioning of gaussian processes",
+    "doi": null,
+    "url": "https://www.jmlr.org/papers/v22/20-1260.html",
+    "year": 2021,
+    "link": "https://www.jmlr.org/papers/v22/20-1260.html",
+    "content_type": "text/html",
+    "online_title": "Pathwise Conditioning of Gaussian Processes"
+  },
+  {
+    "key": "maddox2021",
+    "title": "Bayesian optimization with high-dimensional outputs",
+    "doi": null,
+    "url": "https://proceedings.neurips.cc/paper/2021/hash/a0d3973ad100ad83a64c304bb58677dd-Abstract.html",
+    "year": 2021,
+    "link": "https://proceedings.neurips.cc/paper/2021/hash/a0d3973ad100ad83a64c304bb58677dd-Abstract.html",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "Bayesian Optimization with High-Dimensional Outputs"
+  },
+  {
+    "key": "kennedy2000",
+    "title": "Predicting the output from a complex computer code when fast approximations are available",
+    "doi": "10.1093/biomet/87.1.1",
+    "url": null,
+    "year": 2000,
+    "online_title": "Predicting the output from a complex computer code when fast approximations are available",
+    "years": {
+      "published-print": 2000,
+      "issued": 2000,
+      "published": 2000
+    },
+    "link": "https://api.crossref.org/works/10.1093/biomet/87.1.1",
+    "online_authors": [
+      "Kennedy"
+    ],
+    "online_pages": "1-13"
+  },
+  {
+    "key": "legratiet2014",
+    "title": "Recursive co-kriging model for design of computer experiments with multiple levels of fidelity",
+    "doi": "10.1615/Int.J.UncertaintyQuantification.2014006914",
+    "url": null,
+    "year": 2014,
+    "online_title": "RECURSIVE CO-KRIGING MODEL FOR DESIGN OF COMPUTER EXPERIMENTS WITH MULTIPLE LEVELS OF FIDELITY",
+    "years": {
+      "published-print": 2014,
+      "issued": 2014,
+      "published": 2014
+    },
+    "link": "https://api.crossref.org/works/10.1615/Int.J.UncertaintyQuantification.2014006914",
+    "online_authors": [
+      "Le Gratiet",
+      "Garnier"
+    ],
+    "online_pages": "365-386"
+  },
+  {
+    "key": "wu2020",
+    "title": "Practical multi-fidelity bayesian optimization for hyperparameter tuning",
+    "doi": null,
+    "url": "https://proceedings.mlr.press/v115/wu20a.html",
+    "year": 2020,
+    "link": "https://proceedings.mlr.press/v115/wu20a.html",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "Practical Multi-fidelity Bayesian Optimization for Hyperparameter Tuning"
+  },
+  {
+    "key": "minka2001",
+    "title": "Expectation propagation for approximate bayesian inference",
+    "doi": null,
+    "url": "https://arxiv.org/abs/1301.2294",
+    "year": 2001,
+    "link": "https://arxiv.org/abs/1301.2294",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "Expectation Propagation for approximate Bayesian inference"
+  },
+  {
+    "key": "nickisch2008",
+    "title": "Approximations for binary gaussian process classification",
+    "doi": null,
+    "url": "https://jmlr.org/papers/v9/nickisch08a.html",
+    "year": 2008,
+    "link": "https://jmlr.org/papers/v9/nickisch08a.html",
+    "content_type": "text/html",
+    "online_title": "Approximations for Binary Gaussian Process Classification"
+  },
+  {
+    "key": "hensman2015",
+    "title": "Scalable variational gaussian process classification",
+    "doi": null,
+    "url": "https://proceedings.mlr.press/v38/hensman15.html",
+    "year": 2015,
+    "link": "https://proceedings.mlr.press/v38/hensman15.html",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "Scalable Variational Gaussian Process Classification"
+  },
+  {
+    "key": "murray2010",
+    "title": "Elliptical slice sampling",
+    "doi": null,
+    "url": "https://proceedings.mlr.press/v9/murray10a.html",
+    "year": 2010,
+    "link": "https://proceedings.mlr.press/v9/murray10a.html",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "Elliptical slice sampling"
+  },
+  {
+    "key": "chu2005",
+    "title": "Gaussian processes for ordinal regression",
+    "doi": null,
+    "url": "https://jmlr.org/papers/v6/chu05a.html",
+    "year": 2005,
+    "link": "https://jmlr.org/papers/v6/chu05a.html",
+    "content_type": "text/html",
+    "online_title": "Gaussian Processes for Ordinal Regression"
+  },
+  {
+    "key": "mccullagh1980",
+    "title": "Regression models for ordinal data",
+    "doi": "10.1111/j.2517-6161.1980.tb01109.x",
+    "url": null,
+    "year": 1980,
+    "online_title": "Regression Models for Ordinal Data",
+    "years": {
+      "published-print": 1980,
+      "published-online": 2018,
+      "issued": 1980,
+      "published": 1980
+    },
+    "link": "https://api.crossref.org/works/10.1111/j.2517-6161.1980.tb01109.x",
+    "online_authors": [
+      "McCullagh"
+    ],
+    "online_pages": "109-127"
+  },
+  {
+    "key": "cameron2013",
+    "title": "Regression analysis of count data",
+    "doi": "10.1017/CBO9781139013567",
+    "url": null,
+    "year": 2013,
+    "online_title": "Regression Analysis of Count Data",
+    "years": {
+      "published-print": 2013,
+      "published-online": 2014,
+      "issued": 2013,
+      "published": 2013
+    },
+    "link": "https://api.crossref.org/works/10.1017/CBO9781139013567",
+    "online_authors": [
+      "Cameron",
+      "Trivedi"
+    ],
+    "online_pages": null
+  },
+  {
+    "key": "guo2017",
+    "title": "On calibration of modern neural networks",
+    "doi": null,
+    "url": "https://proceedings.mlr.press/v70/guo17a.html",
+    "year": 2017,
+    "link": "https://proceedings.mlr.press/v70/guo17a.html",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "On Calibration of Modern Neural Networks"
+  },
+  {
+    "key": "gneiting2007",
+    "title": "Strictly proper scoring rules, prediction, and estimation",
+    "doi": "10.1198/016214506000001437",
+    "url": null,
+    "year": 2007,
+    "online_title": "Strictly Proper Scoring Rules, Prediction, and Estimation",
+    "years": {
+      "published-print": 2007,
+      "issued": 2007,
+      "published": 2007
+    },
+    "link": "https://api.crossref.org/works/10.1198/016214506000001437",
+    "online_authors": [
+      "Gneiting",
+      "Raftery"
+    ],
+    "online_pages": "359-378"
+  },
+  {
+    "key": "wilson2016",
+    "title": "Deep kernel learning",
+    "doi": null,
+    "url": "https://proceedings.mlr.press/v51/wilson16.html",
+    "year": 2016,
+    "link": "https://proceedings.mlr.press/v51/wilson16.html",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "Deep Kernel Learning"
+  },
+  {
+    "key": "damianou2013",
+    "title": "Deep gaussian processes",
+    "doi": null,
+    "url": "https://proceedings.mlr.press/v31/damianou13a.html",
+    "year": 2013,
+    "link": "https://proceedings.mlr.press/v31/damianou13a.html",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "Deep Gaussian Processes"
+  },
+  {
+    "key": "salimbeni2017",
+    "title": "Doubly stochastic variational inference for deep gaussian processes",
+    "doi": null,
+    "url": "https://papers.nips.cc/paper_files/paper/2017/hash/8208974663db80265e9bfe7b222dcb18-Abstract.html",
+    "year": 2017,
+    "link": "https://papers.nips.cc/paper_files/paper/2017/hash/8208974663db80265e9bfe7b222dcb18-Abstract.html",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "Doubly Stochastic Variational Inference for Deep Gaussian Processes"
+  },
+  {
+    "key": "neal1996",
+    "title": "Bayesian learning for neural networks",
+    "doi": "10.1007/978-1-4612-0745-0",
+    "url": null,
+    "year": 1996,
+    "online_title": "Bayesian Learning for Neural Networks",
+    "years": {
+      "published-print": 1996,
+      "issued": 1996,
+      "published": 1996
+    },
+    "link": "https://api.crossref.org/works/10.1007/978-1-4612-0745-0",
+    "online_authors": [
+      "Neal"
+    ],
+    "online_pages": null
+  },
+  {
+    "key": "lee2018",
+    "title": "Deep neural networks as gaussian processes",
+    "doi": null,
+    "url": "https://arxiv.org/abs/1711.00165",
+    "year": 2018,
+    "link": "https://arxiv.org/abs/1711.00165",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "Deep Neural Networks as Gaussian Processes"
+  },
+  {
+    "key": "jacot2018",
+    "title": "Neural tangent kernel: Convergence and generalization in neural networks",
+    "doi": null,
+    "url": "https://proceedings.neurips.cc/paper/2018/hash/5a4be1fa34e62bb8a6ec6b91d2462f5a-Abstract.html",
+    "year": 2018,
+    "link": "https://proceedings.neurips.cc/paper/2018/hash/5a4be1fa34e62bb8a6ec6b91d2462f5a-Abstract.html",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "Neural Tangent Kernel: Convergence and Generalization in Neural Networks"
+  },
+  {
+    "key": "breiman2001",
+    "title": "Random forests",
+    "doi": "10.1023/A:1010933404324",
+    "url": null,
+    "year": 2001,
+    "online_title": "Random Forests",
+    "years": {
+      "published-print": 2001,
+      "issued": 2001,
+      "published": 2001
+    },
+    "link": "https://api.crossref.org/works/10.1023/A%3A1010933404324",
+    "online_authors": [
+      "Breiman"
+    ],
+    "online_pages": "5-32"
+  },
+  {
+    "key": "geurts2006",
+    "title": "Extremely randomized trees",
+    "doi": "10.1007/s10994-006-6226-1",
+    "url": null,
+    "year": 2006,
+    "online_title": "Extremely randomized trees",
+    "years": {
+      "published-print": 2006,
+      "published-online": 2006,
+      "issued": 2006,
+      "published": 2006
+    },
+    "link": "https://api.crossref.org/works/10.1007/s10994-006-6226-1",
+    "online_authors": [
+      "Geurts",
+      "Ernst",
+      "Wehenkel"
+    ],
+    "online_pages": "3-42"
+  },
+  {
+    "key": "meinshausen2006",
+    "title": "Quantile regression forests",
+    "doi": null,
+    "url": "https://www.jmlr.org/papers/v7/meinshausen06a.html",
+    "year": 2006,
+    "link": "https://www.jmlr.org/papers/v7/meinshausen06a.html",
+    "content_type": "text/html",
+    "online_title": "Quantile Regression Forests"
+  },
+  {
+    "key": "friedman2001",
+    "title": "Greedy function approximation: A gradient boosting machine",
+    "doi": "10.1214/aos/1013203451",
+    "url": null,
+    "year": 2001,
+    "online_title": "Greedy function approximation: A gradient boosting machine.",
+    "years": {
+      "published-print": 2001,
+      "issued": 2001,
+      "published": 2001
+    },
+    "link": "https://api.crossref.org/works/10.1214/aos/1013203451",
+    "online_authors": [
+      "Friedman"
+    ],
+    "online_pages": "1189-1232"
+  },
+  {
+    "key": "romano2019",
+    "title": "Conformalized quantile regression",
+    "doi": null,
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2019/hash/5103c3584b063c431bd1268e9b5e76fb-Abstract.html",
+    "year": 2019,
+    "link": "https://proceedings.neurips.cc/paper_files/paper/2019/hash/5103c3584b063c431bd1268e9b5e76fb-Abstract.html",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "Conformalized Quantile Regression"
+  },
+  {
+    "key": "gneitingbalabdaoui2007",
+    "title": "Probabilistic forecasts, calibration and sharpness",
+    "doi": "10.1111/j.1467-9868.2007.00587.x",
+    "url": null,
+    "year": 2007,
+    "online_title": "Probabilistic Forecasts, Calibration and Sharpness",
+    "years": {
+      "published-print": 2007,
+      "published-online": 2007,
+      "issued": 2007,
+      "published": 2007
+    },
+    "link": "https://api.crossref.org/works/10.1111/j.1467-9868.2007.00587.x",
+    "online_authors": [
+      "Gneiting",
+      "Balabdaoui",
+      "Raftery"
+    ],
+    "online_pages": "243-268"
+  },
+  {
+    "key": "davisgoadrich2006",
+    "title": "The relationship between precision-recall and ROC curves",
+    "doi": "10.1145/1143844.1143874",
+    "url": null,
+    "year": 2006,
+    "online_title": "The relationship between Precision-Recall and ROC curves",
+    "years": {
+      "published-print": 2006,
+      "issued": 2006,
+      "published": 2006
+    },
+    "link": "https://api.crossref.org/works/10.1145/1143844.1143874",
+    "online_authors": [
+      "Davis",
+      "Goadrich"
+    ],
+    "online_pages": "233-240"
+  },
+  {
+    "key": "saito2015",
+    "title": "The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets",
+    "doi": "10.1371/journal.pone.0118432",
+    "url": null,
+    "year": 2015,
+    "online_title": "The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets",
+    "years": {
+      "published-online": 2015,
+      "issued": 2015,
+      "published": 2015
+    },
+    "link": "https://api.crossref.org/works/10.1371/journal.pone.0118432",
+    "online_authors": [
+      "Saito",
+      "Rehmsmeier"
+    ],
+    "online_pages": "e0118432"
+  },
+  {
+    "key": "roberts2017",
+    "title": "Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure",
+    "doi": "10.1111/ecog.02881",
+    "url": null,
+    "year": 2017,
+    "status": "HTTP Error 429: Too Many Requests",
+    "alternate_publisher_or_author_source": "https://nsojournals.onlinelibrary.wiley.com/doi/full/10.1111/ecog.02881",
+    "alternate_confirmed": true
+  },
+  {
+    "key": "varmasimon2006",
+    "title": "Bias in error estimation when using cross-validation for model selection",
+    "doi": "10.1186/1471-2105-7-91",
+    "url": null,
+    "year": 2006,
+    "online_title": "Bias in error estimation when using cross-validation for model selection",
+    "years": {
+      "published-print": 2006,
+      "published-online": 2006,
+      "issued": 2006,
+      "published": 2006
+    },
+    "link": "https://api.crossref.org/works/10.1186/1471-2105-7-91",
+    "online_authors": [
+      "Varma",
+      "Simon"
+    ],
+    "online_pages": null
+  },
+  {
+    "key": "rasmussen2006",
+    "title": "Gaussian processes for machine learning",
+    "doi": null,
+    "url": "https://gaussianprocess.org/gpml/chapters/",
+    "year": 2006,
+    "link": "https://gaussianprocess.org/gpml/chapters/",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "Gaussian Processes for Machine Learning: Contents"
+  },
+  {
+    "key": "bishop2006",
+    "title": "Pattern recognition and machine learning",
+    "doi": null,
+    "url": "https://link.springer.com/book/9780387310732",
+    "year": 2006,
+    "link": "https://link.springer.com/book/9780387310732?error=cookies_not_supported&code=46c91cff-e422-476e-b2f5-6bcc51c9c293",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "Pattern Recognition and Machine Learning"
+  },
+  {
+    "key": "murphy2022",
+    "title": "Probabilistic machine learning: An introduction",
+    "doi": null,
+    "url": "https://mitpress.mit.edu/9780262046824/probabilistic-machine-learning/",
+    "year": 2022,
+    "status": "HTTP Error 403: Forbidden",
+    "alternate_publisher_or_author_source": "https://probml.github.io/book1",
+    "alternate_confirmed": true
+  },
+  {
+    "key": "gardner2018",
+    "title": "GPyTorch: Blackbox matrix-matrix gaussian process inference with GPU acceleration",
+    "doi": null,
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2018/hash/27e8e17134dd7083b050476733207ea1-Abstract.html",
+    "year": 2018,
+    "link": "https://proceedings.neurips.cc/paper_files/paper/2018/hash/27e8e17134dd7083b050476733207ea1-Abstract.html",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "GPyTorch: Blackbox Matrix-Matrix Gaussian Process Inference with GPU Acceleration"
+  },
+  {
+    "key": "balandat2020",
+    "title": "BoTorch: A framework for efficient monte-carlo bayesian optimization",
+    "doi": null,
+    "url": "https://proceedings.neurips.cc/paper/2020/hash/f5b1b89d98b7286673128a5fb112cb9a-Abstract.html",
+    "year": 2020,
+    "link": "https://proceedings.neurips.cc/paper/2020/hash/f5b1b89d98b7286673128a5fb112cb9a-Abstract.html",
+    "content_type": "text/html; charset=utf-8",
+    "online_title": "BoTorch: A Framework for Efficient Monte-Carlo Bayesian Optimization"
+  },
+  {
+    "key": "tanakakao2026",
+    "title": "Pythonで学ぶベイズ最適化と能動学習 第1巻 基礎理論と実践",
+    "doi": null,
+    "url": "https://tanakakao.github.io/bo-al-book/BO_AL_book_vol1_v1.0.1.pdf",
+    "year": 2026,
+    "link": "https://tanakakao.github.io/bo-al-book/BO_AL_book_vol1_v1.0.1.pdf",
+    "content_type": "application/pdf"
+  }
+]

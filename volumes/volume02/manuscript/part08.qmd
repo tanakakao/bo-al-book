@@ -1,0 +1,84 @@
+---
+title: "Pythonで学ぶベイズ最適化と能動学習"
+subtitle: "第2巻　ガウス過程と確率的モデリング｜第VIII部　発展的な確率モデル"
+lang: ja
+author: tanakakao
+date: "2026-12-03"
+date-format: "YYYY年M月D日"
+number-sections: true
+number-offset: [36]
+top-level-division: chapter
+bibliography:
+  - ../references/part8.bib
+  - ../references/part7.bib
+crossref:
+  chapters: true
+  fig-title: 図
+  fig-prefix: 図
+  eq-prefix: 式
+  tbl-title: 表
+  tbl-prefix: 表
+language:
+  crossref-ch-prefix: "第"
+execute:
+  enabled: false
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    default-image-extension: svg
+    css: book.css
+  pdf:
+    documentclass: scrbook
+    top-level-division: chapter
+    pdf-engine: xelatex
+    mainfont: "Noto Serif"
+    CJKmainfont: "Noto Serif CJK JP"
+    CJKsansfont: "Noto Sans CJK JP"
+    CJKmonofont: "Noto Sans Mono CJK JP"
+    CJKoptions: [AutoFakeSlant=0.18]
+    sansfont: "Noto Sans"
+    monofont: "DejaVu Sans Mono"
+    geometry: [top=22mm, bottom=24mm, inner=23mm, outer=23mm]
+    papersize: a4
+    fontsize: 11pt
+    classoption: [oneside, openany, numbers=noenddot]
+    toc: true
+    toc-depth: 1
+    include-in-header: preamble.tex
+    latex-auto-install: false
+---
+
+# この部の読み方 {.unnumbered}
+
+同じデータでも、元入力の距離を使うか、特徴の距離を学ぶか、潜在層を確率化するかで予測分布が変わります。本部では、ガウス過程を拡張する方式と、森林や分位点回帰を同じ回帰課題で比較します。既習のGP回帰、Gaussian尤度、変分下界、校正を使います。
+
+| 読みたい内容 | 章 | 実習 |
+|---|---|---|
+| 学習特徴で相関構造を作る | 第37章 | N22 |
+| 潜在層を積分して将来観測を予測する | 第38章 | N22 |
+| 無限幅の関数事前と学習ダイナミクス | 第39章 | N23 |
+| 森林と分位点回帰で予測区間を作る | 第40章 | N23 |
+
+実験E08では少量・増量と範囲内・外の条件でデータ分割を共有します。潜在真値に対する中心予測と、将来観測に対する分布スコアを別々に集計します。
+
+~~~{=latex}
+\setcounter{chapter}{36}
+~~~
+
+{{< include chapters/37-deep-kernel-learning.qmd >}}
+
+{{< include chapters/38-deep-gaussian-process.qmd >}}
+
+{{< include chapters/39-bnn-nngp-ntk.qmd >}}
+
+{{< include chapters/40-non-gp-surrogates.qmd >}}
+
+{{< include appendices/part08-answers.qmd >}}
+
+# 参考文献 {.unnumbered}
+
+::: {#refs}
+:::

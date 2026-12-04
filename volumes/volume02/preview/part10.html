@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="tanakakao">
+
+<title>Pythonで学ぶベイズ最適化と能動学習</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="part10_files/libs/clipboard/clipboard.min.js"></script>
+<script src="part10_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="part10_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="part10_files/libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="part10_files/libs/quarto-html/popper.min.js"></script>
+<script src="part10_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="part10_files/libs/quarto-html/anchor.min.js"></script>
+<link href="part10_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="part10_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="part10_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="part10_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="part10_files/libs/bootstrap/bootstrap-a6070dd52fdcf1a0956bcf5c0d8c9c42.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="book.css">
+</head>
+
+<body class="quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">メインコンテンツにスキップ</a>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">目次</h2>
+   
+  <ul class="collapse">
+  <li><a href="#この部の読み方" id="toc-この部の読み方" class="nav-link active" data-scroll-target="#この部の読み方">この部の読み方</a></li>
+  <li><a href="#sec-p11-data" id="toc-sec-p11-data" class="nav-link" data-scroll-target="#sec-p11-data"><span class="header-section-number">46</span> 実データによるモデリング</a>
+  <ul class="collapse">
+  <li><a href="#データの定義を最初に確認する" id="toc-データの定義を最初に確認する" class="nav-link" data-scroll-target="#データの定義を最初に確認する"><span class="header-section-number">46.1</span> データの定義を最初に確認する</a></li>
+  <li><a href="#コンクリートの未観測配合と材齢" id="toc-コンクリートの未観測配合と材齢" class="nav-link" data-scroll-target="#コンクリートの未観測配合と材齢"><span class="header-section-number">46.2</span> コンクリートの未観測配合と材齢</a></li>
+  <li><a href="#sec-index-46-03" id="toc-sec-index-46-03" class="nav-link" data-scroll-target="#sec-index-46-03"><span class="header-section-number">46.3</span> Corn NIRの装置内評価と装置間比較</a></li>
+  <li><a href="#赤ワインの等級を順序として扱う" id="toc-赤ワインの等級を順序として扱う" class="nav-link" data-scroll-target="#赤ワインの等級を順序として扱う"><span class="header-section-number">46.4</span> 赤ワインの等級を順序として扱う</a></li>
+  <li><a href="#他の材料製造データへ移す" id="toc-他の材料製造データへ移す" class="nav-link" data-scroll-target="#他の材料製造データへ移す"><span class="header-section-number">46.5</span> 他の材料・製造データへ移す</a></li>
+  <li><a href="#章末演習" id="toc-章末演習" class="nav-link" data-scroll-target="#章末演習"><span class="header-section-number">46.6</span> 章末演習</a></li>
+  </ul></li>
+  <li><a href="#sec-p11-bo" id="toc-sec-p11-bo" class="nav-link" data-scroll-target="#sec-p11-bo"><span class="header-section-number">47</span> 確率モデルとベイズ最適化</a>
+  <ul class="collapse">
+  <li><a href="#sec-index-47-01" id="toc-sec-index-47-01" class="nav-link" data-scroll-target="#sec-index-47-01"><span class="header-section-number">47.1</span> 予測を実験の提案へつなぐ</a></li>
+  <li><a href="#sec-index-47-02" id="toc-sec-index-47-02" class="nav-link" data-scroll-target="#sec-index-47-02"><span class="header-section-number">47.2</span> q点の同時事後とサンプルの形</a></li>
+  <li><a href="#sec-index-47-03" id="toc-sec-index-47-03" class="nav-link" data-scroll-target="#sec-index-47-03"><span class="header-section-number">47.3</span> ノイズのあるベースラインとバッチ改善量</a></li>
+  <li><a href="#sec-index-47-04" id="toc-sec-index-47-04" class="nav-link" data-scroll-target="#sec-index-47-04"><span class="header-section-number">47.4</span> 候補提案、観測、再計算</a></li>
+  <li><a href="#複数の出力と制約" id="toc-複数の出力と制約" class="nav-link" data-scroll-target="#複数の出力と制約"><span class="header-section-number">47.5</span> 複数の出力と制約</a></li>
+  <li><a href="#指示した条件と実際の条件がずれるとき" id="toc-指示した条件と実際の条件がずれるとき" class="nav-link" data-scroll-target="#指示した条件と実際の条件がずれるとき"><span class="header-section-number">47.6</span> 指示した条件と実際の条件がずれるとき</a></li>
+  <li><a href="#章末演習-1" id="toc-章末演習-1" class="nav-link" data-scroll-target="#章末演習-1"><span class="header-section-number">47.7</span> 章末演習</a></li>
+  </ul></li>
+  <li><a href="#sec-p11-al" id="toc-sec-p11-al" class="nav-link" data-scroll-target="#sec-p11-al"><span class="header-section-number">48</span> 確率モデルと能動学習</a>
+  <ul class="collapse">
+  <li><a href="#sec-index-48-01" id="toc-sec-index-48-01" class="nav-link" data-scroll-target="#sec-index-48-01"><span class="header-section-number">48.1</span> 予測器を改善するために観測する</a></li>
+  <li><a href="#回帰での情報量" id="toc-回帰での情報量" class="nav-link" data-scroll-target="#回帰での情報量"><span class="header-section-number">48.2</span> 回帰での情報量</a></li>
+  <li><a href="#sec-index-48-03" id="toc-sec-index-48-03" class="nav-link" data-scroll-target="#sec-index-48-03"><span class="header-section-number">48.3</span> クラスの予測エントロピーとBALD</a></li>
+  <li><a href="#sec-index-48-04" id="toc-sec-index-48-04" class="nav-link" data-scroll-target="#sec-index-48-04"><span class="header-section-number">48.4</span> 閾値付近を測るレベル集合推定</a></li>
+  <li><a href="#sec-index-48-05" id="toc-sec-index-48-05" class="nav-link" data-scroll-target="#sec-index-48-05"><span class="header-section-number">48.5</span> 同じ観測予算で取得して更新する</a></li>
+  <li><a href="#章末演習-2" id="toc-章末演習-2" class="nav-link" data-scroll-target="#章末演習-2"><span class="header-section-number">48.6</span> 章末演習</a></li>
+  </ul></li>
+  <li><a href="#終章-モデル設計から次の実験へ" id="toc-終章-モデル設計から次の実験へ" class="nav-link" data-scroll-target="#終章-モデル設計から次の実験へ">終章　モデル設計から次の実験へ</a>
+  <ul class="collapse">
+  <li><a href="#意思決定から予測対象を決める" id="toc-意思決定から予測対象を決める" class="nav-link" data-scroll-target="#意思決定から予測対象を決める">意思決定から予測対象を決める</a></li>
+  <li><a href="#誤差からモデルの変更箇所を絞る" id="toc-誤差からモデルの変更箇所を絞る" class="nav-link" data-scroll-target="#誤差からモデルの変更箇所を絞る">誤差からモデルの変更箇所を絞る</a></li>
+  <li><a href="#候補を提案し結果を再評価する" id="toc-候補を提案し結果を再評価する" class="nav-link" data-scroll-target="#候補を提案し結果を再評価する">候補を提案し、結果を再評価する</a></li>
+  </ul></li>
+  <li><a href="#付録-演習解答と参照表" id="toc-付録-演習解答と参照表" class="nav-link" data-scroll-target="#付録-演習解答と参照表">付録　演習解答と参照表</a>
+  <ul class="collapse">
+  <li><a href="#章末演習の解答" id="toc-章末演習の解答" class="nav-link" data-scroll-target="#章末演習の解答">章末演習の解答</a></li>
+  <li><a href="#線形代数行列微分" id="toc-線形代数行列微分" class="nav-link" data-scroll-target="#線形代数行列微分">線形代数・行列微分</a></li>
+  <li><a href="#確率分布と情報量" id="toc-確率分布と情報量" class="nav-link" data-scroll-target="#確率分布と情報量">確率分布と情報量</a></li>
+  <li><a href="#pytorchでの形状と予測" id="toc-pytorchでの形状と予測" class="nav-link" data-scroll-target="#pytorchでの形状と予測">PyTorchでの形状と予測</a></li>
+  <li><a href="#カーネル尤度推論の対応" id="toc-カーネル尤度推論の対応" class="nav-link" data-scroll-target="#カーネル尤度推論の対応">カーネル、尤度、推論の対応</a></li>
+  <li><a href="#評価指標の対応" id="toc-評価指標の対応" class="nav-link" data-scroll-target="#評価指標の対応">評価指標の対応</a></li>
+  <li><a href="#記号と用語" id="toc-記号と用語" class="nav-link" data-scroll-target="#記号と用語">記号と用語</a></li>
+  <li><a href="#notebook対応表" id="toc-notebook対応表" class="nav-link" data-scroll-target="#notebook対応表">Notebook対応表</a></li>
+  </ul></li>
+  <li><a href="#参考文献" id="toc-参考文献" class="nav-link" data-scroll-target="#参考文献">参考文献</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>その他のフォーマット</h2><ul><li><a href="part10.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+</div>
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Pythonで学ぶベイズ最適化と能動学習</h1>
+<p class="subtitle lead">第2巻　ガウス過程と確率的モデリング｜第X部　実践と意思決定</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">作者</div>
+    <div class="quarto-title-meta-contents">
+             <p>tanakakao </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">公開</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">2026年12月3日</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="この部の読み方" class="level1 unnumbered">
+<h1 class="unnumbered">この部の読み方</h1>
+<p>公開データを使い、次の測定で改善したい量を具体的な分割と予測分布に落とします。材齢や装置が変わると、予測の評価条件も変わります。同じ確率モデルから、最大値探索と学習用のデータ取得にどう異なる候補が得られるかを、固定の観測予算で比べます。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>章</th>
+<th>実習</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>第46章　実データによるモデリング</td>
+<td>N25 コンクリート、N26 Corn、N27 赤ワイン</td>
+</tr>
+<tr class="even">
+<td>第47章　確率モデルとベイズ最適化</td>
+<td>N28 前半</td>
+</tr>
+<tr class="odd">
+<td>第48章　確率モデルと能動学習</td>
+<td>N28 後半</td>
+</tr>
+<tr class="even">
+<td>終章・付録</td>
+<td>実験設計の振り返り、演習解答、参照表</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sec-p11-data" class="level1" data-number="46">
+<h1 data-number="46"><span class="header-section-number">46</span> 実データによるモデリング</h1>
+<p><strong>学習目標</strong>　コンクリート強度、近赤外スペクトル、赤ワイン品質を題材に、データの出所、運用単位、分割の仮定、予測分布の評価を一続きに設計します。</p>
+<section id="データの定義を最初に確認する" class="level2" data-number="46.1">
+<h2 data-number="46.1" class="anchored" data-anchor-id="データの定義を最初に確認する"><span class="header-section-number">46.1</span> データの定義を最初に確認する</h2>
+<p>加工条件や成分の表から品質を予測するとき、観測行には違う材齢、装置、評価者、同一試料の反復が混在します。入力の列だけから、どの単位を共有できるか判断できない場合があります。本章のE09では、運用時に何を既知とするかを決め、分割を先に固定します。データ生成を完全に把握した合成実験と異なり、データの由来から確認できる範囲で解釈します。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>データセット</th>
+<th>目的と単位</th>
+<th>評価の対象</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>UCI Concrete Compressive Strength</td>
+<td>圧縮強度、MPa</td>
+<td>未観測配合と、訓練の上限を超える材齢</td>
+</tr>
+<tr class="even">
+<td>Eigenvector Research Corn NIR</td>
+<td>水分、配布値の尺度</td>
+<td>M5内とMP6への転用、同じ保留試料</td>
+</tr>
+<tr class="odd">
+<td>UCI Wine Qualityの赤ワイン</td>
+<td>順序等級3〜8</td>
+<td>同一の説明変数を共有する行を外した評価</td>
+</tr>
+</tbody>
+</table>
+<p>UCIのコンクリートとWine Qualityは各配布ページがCC BY 4.0を示します <span class="citation" data-cites="yehdata1998 cortezdata2009">(<a href="#ref-yehdata1998" role="doc-biblioref">Yeh 1998年</a>; <a href="#ref-cortezdata2009" role="doc-biblioref">Cortez ほか 2009年</a>)</span>。Cornは配布元から取得したデータを用い、実習配布には原本や試料別の原測定値を収録しません <span class="citation" data-cites="cornnir">(<a href="#ref-cornnir" role="doc-biblioref">Eigenvector Research, Inc., 日付なし</a>)</span>。教材には取得元と検証用のSHA-256を記録しています。評価値の再計算には報告書の取得手順を使います。</p>
+</section>
+<section id="コンクリートの未観測配合と材齢" class="level2" data-number="46.2">
+<h2 data-number="46.2" class="anchored" data-anchor-id="コンクリートの未観測配合と材齢"><span class="header-section-number">46.2</span> コンクリートの未観測配合と材齢</h2>
+<p>UCIの1,030行には、セメント、スラグ、フライアッシュ、水、減水剤、粗骨材、細骨材（配布の kg/m³）、材齢（日）と、圧縮強度（MPa）があります。7つの配合量が完全に一致する行を同一の近似群とすると428群です。群は配合の一致を表し、採取バッチ、研究機関、材料銘柄までは識別しません。欠測はこの配布ファイルの値では確認されませんでした。</p>
+<p>二つの用途を分けます。新規配合では、同一配合の全材齢を外側の同じ側に置きます。遅い材齢への外挿では、56日以下を学習と校正に使い、56日より大きい測定を評価します。公開記録では評価側の最小値は90日です。後者には同一配合の共有があり得ます。材齢が履歴時刻の一意な代理になることや、製造時点の前向き検証を示すものではありません。</p>
+<p>入力の材齢には事前に <span class="math inline">\(\log(1+\mathrm{Age})\)</span> を指定し、標準化の係数は学習内で決めます。対照はRidgeとMatérn <span class="math inline">\(5/2\)</span> のGPです。内側の検証で各3設定から選び、その後、学習と検証を合わせて再学習します。Ridgeは学習残差による一律の観測SDを、GPは白色ノイズを含む正規観測予測を出します。別の校正集合で標準偏差の倍率を推定し、テストは最後に使います。</p>
+<p>校正用集合 <span class="math inline">\(C\)</span> の各行 <span class="math inline">\(i\)</span> について観測値を <span class="math inline">\(y_i\)</span>、予測平均を <span class="math inline">\(\mu_i\)</span>、観測標準偏差を <span class="math inline">\(s_i&gt;0\)</span> とします。予測平均を固定し、校正後の標準偏差を <span class="math inline">\(a s_i\)</span> と置くと、<span class="math inline">\(a\)</span> に依存する平均負対数密度は <span class="math inline">\(\log a+(2|C|a^2)^{-1}\sum_{i\in C}((y_i-\mu_i)/s_i)^2\)</span> です。残差二乗和が正の場合に限り、非制約の <span class="math inline">\(a&gt;0\)</span> で微分して0と置くと、</p>
+<p><span id="eq-p11-scale"><span class="math display">\[
+\widehat a^{\,2}=|C|^{-1}\sum_{i\in C}\left(\frac{y_i-\mu_i}{s_i}\right)^2
+\tag{46.1}\]</span></span></p>
+<p>を得ます。実習では倍率を0.25〜8の範囲に制限します。残差がすべて0なら、制約付き最小解は下限です。この密度の校正と、第21章の順位による予測集合では、何を最適化・保証するかが異なります。この校正は対象領域が変わると被覆率を保てないことを、Cornで確かめます。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python p11-check code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> os <span class="im">import</span> environ</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> phase11_data_cases <span class="im">import</span> load_concrete, concrete_split</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>folder <span class="op">=</span> Path(environ.get(<span class="st">"VOLUME02_PHASE11_DATA"</span>, <span class="st">"data/phase11"</span>))</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>x, y, g <span class="op">=</span> load_concrete(folder)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> concrete_split(x, g, <span class="st">"new-mix"</span>, <span class="dv">1201</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">len</span>(y) <span class="op">==</span> <span class="dv">1030</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="kw">not</span> np.intersect1d(g[s.fit], g[s.test]).size</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>late <span class="op">=</span> concrete_split(x, g, <span class="st">"late-age"</span>, <span class="dv">1201</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> x[late.test, <span class="dv">7</span>].<span class="bu">min</span>() <span class="op">==</span> <span class="dv">90</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-e09-concrete" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-e09-concrete-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+表&nbsp;46.1: UCI Concreteの6分割の中央値。RMSEはMPa。校正後の観測区間
+</figcaption>
+<div aria-describedby="tbl-e09-concrete-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>評価</th>
+<th>方法</th>
+<th style="text-align: right;">RMSE</th>
+<th style="text-align: right;">NLPD</th>
+<th style="text-align: right;">90%被覆</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>材齢57日以上</td>
+<td>Matérn GP</td>
+<td style="text-align: right;">6.130</td>
+<td style="text-align: right;">3.228</td>
+<td style="text-align: right;">0.99</td>
+</tr>
+<tr class="even">
+<td>材齢57日以上</td>
+<td>Ridge</td>
+<td style="text-align: right;">10.223</td>
+<td style="text-align: right;">3.933</td>
+<td style="text-align: right;">0.73</td>
+</tr>
+<tr class="odd">
+<td>未観測配合</td>
+<td>Matérn GP</td>
+<td style="text-align: right;">6.308</td>
+<td style="text-align: right;">3.140</td>
+<td style="text-align: right;">0.88</td>
+</tr>
+<tr class="even">
+<td>未観測配合</td>
+<td>Ridge</td>
+<td style="text-align: right;">7.594</td>
+<td style="text-align: right;">3.467</td>
+<td style="text-align: right;">0.86</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="fig-p11-concrete" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-p11-concrete-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/ch46_concrete.svg" class="img-fluid figure-img" style="width:89.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-p11-concrete-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;46.1: Matérn GPによる強度の予測と実測の照合。乱数種1201。点線は等値線。別の分割間の差には対象配合と材齢の違いが含まれます。
+</figcaption>
+</figure>
+</div>
+<p><a href="#tbl-e09-concrete" class="quarto-xref">表&nbsp;46.1</a> と <a href="#fig-p11-concrete" class="quarto-xref">図&nbsp;46.1</a> を参照してください。未観測配合でのRMSE中央値はRidgeの7.594 MPaに対し、Matérn GPは6.308 MPaでした。遅い材齢ではGPの90%区間の被覆が約99%となりました。これは高い外挿精度を保証する結果ではなく、実測を含む区間が広い可能性も示します。N25では幅と、主要な材齢ごとの残差を一緒に確認します。6分割は同じ公開データを繰り返し使うため、独立な6研究の意味は持ちません。</p>
+</section>
+<section id="sec-index-46-03" class="level2" data-number="46.3">
+<h2 data-number="46.3" class="anchored" data-anchor-id="sec-index-46-03"><span class="header-section-number">46.3</span> Corn NIRの装置内評価と装置間比較</h2>
+<p>Corn NIRには80試料の波長1,100〜2,498 nm、2 nm間隔の700点のスペクトルと、水分、油、タンパク質、デンプンの参照値があります。N26は同一試料のM5とMP6を使い、水分列を出力とします。分光の1行をひとつの試料として分割し、モデルの選択、標準化、次元削減、校正をM5に閉じます。保留した16試料について、M5の評価に加えて、その同じ試料のMP6を無補正で入力します。</p>
+<p><a href="#tbl-e09-corn" class="quarto-xref">表&nbsp;46.2</a> の比較では、全波長Ridgeは全700入力を使い、PCA＋Ridgeでは入力分散を保存する成分、PLSでは応答との関係を使う成分を求めます。どの方式も成分や正則化を保留試料で調整しません。各分割で36学習、12検証、16校正、16テストです。再調整後の学習は48試料です。装置を替えたときの変換を学びたいなら、転用先装置の校正用試料を事前に確保します。MP6の最終テストを変換係数の推定に使うと、外部評価が成立しません。</p>
+<div id="tbl-e09-corn" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-e09-corn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+表&nbsp;46.2: Corn NIRの6分割。同じ保留試料で評価。モデルと区間校正はM5のみ
+</figcaption>
+<div aria-describedby="tbl-e09-corn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>方法</th>
+<th style="text-align: right;">M5 RMSE</th>
+<th style="text-align: right;">MP6 RMSE</th>
+<th style="text-align: right;">M5被覆</th>
+<th style="text-align: right;">MP6被覆</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>全波長Ridge</td>
+<td style="text-align: right;">0.170</td>
+<td style="text-align: right;">0.374</td>
+<td style="text-align: right;">0.938</td>
+<td style="text-align: right;">0.531</td>
+</tr>
+<tr class="even">
+<td>PCA＋Ridge</td>
+<td style="text-align: right;">0.171</td>
+<td style="text-align: right;">0.385</td>
+<td style="text-align: right;">0.938</td>
+<td style="text-align: right;">0.531</td>
+</tr>
+<tr class="odd">
+<td>PLS</td>
+<td style="text-align: right;">0.040</td>
+<td style="text-align: right;">1.808</td>
+<td style="text-align: right;">0.938</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="fig-p11-corn" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-p11-corn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/ch46_corn.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-p11-corn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;46.2: 同じ保留試料のM5・MP6から水分を予測した比較。点は6分割の中央値、線は四分位範囲。
+</figcaption>
+</figure>
+</div>
+<p>PLSのRMSE中央値はM5で0.040、MP6で1.808、MP6の90%観測区間被覆率中央値は0でした。他の二方式もMP6で悪化しました。水分は配布値の尺度です。装置を補正した後の性能は、補正用試料と独立な試料で検証します。</p>
+</section>
+<section id="赤ワインの等級を順序として扱う" class="level2" data-number="46.4">
+<h2 data-number="46.4" class="anchored" data-anchor-id="赤ワインの等級を順序として扱う"><span class="header-section-number">46.4</span> 赤ワインの等級を順序として扱う</h2>
+<p>UCI Wine Qualityのうち赤ワイン1,599行を使います。説明変数11項目は酸度、アルコール、密度などの測定です。観測等級は3〜8で、支持数は順に10、53、681、638、199、18です。N27では説明変数がまったく同じ1,359群を単位に、層化を試みつつ評価・校正・検証へ分割します。この群が同じ醸造バッチであることは確認できません。固定した150行の学習予算は、稀少等級の例を先に確保し、残りを学習候補から無作為抽出して共有します。</p>
+<p>順序GPは学習集合の累積頻度に擬似度数を入れて境界を定め、固定したまま順序probitの近似事後を計算します。順序Logitは順序制約つき境界と線形スコアを学習します。名義対照のSoftmax GPと多クラスLogitは順序の情報を入力しません。スケーラーは学習150行で適合します。順序GPの長さ尺度と多クラスLogitの正則化は検証集合で選び、順序LogitとSoftmax GPは固定設定で比較します。校正は別集合で温度を推定し、その後にRPS、Log loss、Accuracyを採点します。探索の自由度は方式間で異なります。</p>
+<div id="tbl-e09-wine" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-e09-wine-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+表&nbsp;46.3: UCI Wine Qualityの赤ワイン。温度校正後、6分割の中央値
+</figcaption>
+<div aria-describedby="tbl-e09-wine-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>方法</th>
+<th style="text-align: right;">Accuracy</th>
+<th style="text-align: right;">RPS</th>
+<th style="text-align: right;">Log loss</th>
+<th style="text-align: right;">等級MAE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>多クラスLogit</td>
+<td style="text-align: right;">0.545</td>
+<td style="text-align: right;">0.067</td>
+<td style="text-align: right;">1.031</td>
+<td style="text-align: right;">0.484</td>
+</tr>
+<tr class="even">
+<td>順序GP</td>
+<td style="text-align: right;">0.553</td>
+<td style="text-align: right;">0.068</td>
+<td style="text-align: right;">1.011</td>
+<td style="text-align: right;">0.486</td>
+</tr>
+<tr class="odd">
+<td>順序Logit</td>
+<td style="text-align: right;">0.548</td>
+<td style="text-align: right;">0.067</td>
+<td style="text-align: right;">1.015</td>
+<td style="text-align: right;">0.481</td>
+</tr>
+<tr class="even">
+<td>Softmax GP</td>
+<td style="text-align: right;">0.528</td>
+<td style="text-align: right;">0.068</td>
+<td style="text-align: right;">1.036</td>
+<td style="text-align: right;">0.498</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="fig-p11-wine" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-p11-wine-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/ch46_wine.svg" class="img-fluid figure-img" style="width:92.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-p11-wine-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;46.3: 赤ワインの実測等級と予測等級。行内の色は割合、セルの数字は件数。乱数種1201で温度校正後の確率を使います。
+</figcaption>
+</figure>
+</div>
+<p>温度校正後のRPS中央値は概ね0.067〜0.068でした。点のAccuracyが近くても、5と6の誤りと3と8の誤りは損失が異なります。順序の意思決定では累積確率と順序損失を併記します。端の等級ではfoldごとの件数が少ないため、校正図の一点や全体平均だけで採否を決めません。</p>
+</section>
+<section id="他の材料製造データへ移す" class="level2" data-number="46.5">
+<h2 data-number="46.5" class="anchored" data-anchor-id="他の材料製造データへ移す"><span class="header-section-number">46.5</span> 他の材料・製造データへ移す</h2>
+<p>鋼板欠陥では画像由来の特徴で多クラスを予測する例があります。元鋼板や検査ラインを識別できるなら、その単位で分割します <span class="citation" data-cites="steeldata">(<a href="#ref-steeldata" role="doc-biblioref">Buscema ほか 2010年</a>)</span>。超電導体の臨界温度では、元素組成から作った高次元記述子があります。別材料系への予測には、組成族をどう外すかが重要です <span class="citation" data-cites="hamidiehdata2018">(<a href="#ref-hamidiehdata2018" role="doc-biblioref">Hamidieh 2018年</a>)</span>。レーザ粉末床溶融Ti-6Al-4Vの工程・組織・特性データでは、造形条件と観測試験の対応から、応答間の欠測や情報源を整理できます <span class="citation" data-cites="titaniumdata2023">(<a href="#ref-titaniumdata2023" role="doc-biblioref">Luo ほか 2023年</a>)</span>。いずれもこの章の再現実験とは別の公開資料で、利用条件と計量単位を採用前に確認します。</p>
+<p>実験を逐次回す例は<a href="https://github.com/tanakakao/robotorchan/tree/c40bb3feaad5696f07cedec399e01c4db42a9cba/examples/notebooks/case_studies">robotorchanの実データ事例集</a>にもあります。コンクリートは材齢を28日に固定した最大化、赤ワインは3段階に再符号化した能動学習です。近赤外の事例では、本章のCornと配布元・波長範囲が異なる試料を使って帯域選択やラベル取得を試します。</p>
+</section>
+<section id="章末演習" class="level2" data-number="46.6">
+<h2 data-number="46.6" class="anchored" data-anchor-id="章末演習"><span class="header-section-number">46.6</span> 章末演習</h2>
+<ol type="1">
+<li>圧縮強度で「既知配合の未測定材齢」と「未観測の配合族」を評価する分割をそれぞれ設計してください。</li>
+<li>M5とMP6の間で補正を学ぶための校正試料を選び、残りを評価に使う手順を説明してください。</li>
+<li>赤ワインの希少等級についてRPSと累積校正の両方を使う理由を述べてください。</li>
+</ol>
+</section>
+</section>
+<section id="sec-p11-bo" class="level1" data-number="47">
+<h1 data-number="47"><span class="header-section-number">47</span> 確率モデルとベイズ最適化</h1>
+<p><strong>学習目標</strong>　潜在事後から同じ候補集合のスコアを計算し、1点と2点の提案を比較します。候補を観測した後の事後更新、複数出力の制約、不確実な実行条件を確認します。</p>
+<section id="sec-index-47-01" class="level2" data-number="47.1">
+<h2 data-number="47.1" class="anchored" data-anchor-id="sec-index-47-01"><span class="header-section-number">47.1</span> 予測を実験の提案へつなぐ</h2>
+<p>ベイズ最適化（BO）では、実験ごとに費用がかかる目的関数の良い条件を探します。実験履歴 <span class="math inline">\(\mathcal D\)</span> からモデルの事後分布を作り、候補集合の中から次に観測する条件を選びます。ここでモデルは候補間の潜在値の共同分布を返し、獲得関数はそれを改善量などの選択基準へ変換します <span class="citation" data-cites="jones1998 balandat2020">(<a href="#ref-jones1998" role="doc-biblioref">Jones ほか 1998年</a>; <a href="#ref-balandat2020" role="doc-biblioref">Balandat ほか 2020年</a>)</span>。</p>
+<p>同じ条件での平均性能 <span class="math inline">\(f(x)\)</span> を最大化したい場合、候補の価値は潜在事後 <span class="math inline">\(p(f(x)\mid\mathcal D)\)</span> に依存します。次回の測定 <span class="math inline">\(Y_*\)</span> が規格を超える確率を使う場合は、観測誤差も含む予測分布が必要です。独立な測定誤差なら観測分散は潜在分散に測定分散を足します。どちらの目的かを決めずに大きな分散を探索に使うと、品質に関する情報より測定ノイズの大きい条件を優先する場合があります。</p>
+</section>
+<section id="sec-index-47-02" class="level2" data-number="47.2">
+<h2 data-number="47.2" class="anchored" data-anchor-id="sec-index-47-02"><span class="header-section-number">47.2</span> q点の同時事後とサンプルの形</h2>
+<p><span class="math inline">\(d\)</span> 次元の条件を同時に <span class="math inline">\(q\)</span> 点評価するとき、入力行列は <span class="math inline">\(q\times d\)</span> です。単一出力GPは潜在ベクトルと <span class="math inline">\(q\times q\)</span> の共分散を返します。候補間が強く相関すると、同じ性能の候補を並べても独立な改善機会は増えません。最大値の期待値、同時合格確率、候補間の改善量の比較は、点別平均と分散だけからは一般に求まりません。</p>
+<p>BoTorchのPosteriorでは、固定した候補2点で単一出力から128回引いた場合、標本の形は <span class="math inline">\((128,2,1)\)</span> です。軸は標本、候補、出力です。複数のバッチ候補を並列に評価する場合は標本軸と候補軸の間にバッチ軸が加わります。N28は同じ核、同じ固定観測ノイズを指定したBoTorchの公開SingleTaskGPと、NumPyの条件付けを照合します。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python p11-check code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> phase11_decisions <span class="im">import</span> public_posterior_demo</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> public_posterior_demo()</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> result[<span class="st">"sample_shape"</span>] <span class="op">==</span> [<span class="dv">128</span>, <span class="dv">2</span>, <span class="dv">1</span>]</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> result[<span class="st">"mean_max_abs"</span>] <span class="op">&lt;</span> <span class="fl">2e-7</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="sec-index-47-03" class="level2" data-number="47.3">
+<h2 data-number="47.3" class="anchored" data-anchor-id="sec-index-47-03"><span class="header-section-number">47.3</span> ノイズのあるベースラインとバッチ改善量</h2>
+<p>既観測の入力集合を <span class="math inline">\(B\)</span>、新しい候補バッチを <span class="math inline">\(Q\)</span> とします。履歴の観測値には測定誤差があるので、最大観測値を潜在の最良値として固定すると上振れを選ぶ場合があります。E10の実習では、<span class="math inline">\(B\cup Q\)</span> 上で引いた同じ潜在標本 <span class="math inline">\(f^{(s)}\)</span> を使い、その標本の既観測側の最大値をベースラインにします。</p>
+<p><span id="eq-p11-batch-ei"><span class="math display">\[
+\widehat\alpha(Q)=\frac1S\sum_{s=1}^S
+\left[
+   \max_{x\in Q}f^{(s)}(x)-\max_{b\in B}f^{(s)}(b)
+\right]_+ .
+\tag{47.1}\]</span></span></p>
+<p><span class="math inline">\([z]_+=\max(z,0)\)</span>、<span class="math inline">\(S\)</span> は標本数です。未知点とベースラインの事後相関を保つ点が重要です。実習では固定格子全体で1組の標本を作り、全候補を同じ標本で比較します。<a href="#eq-p11-batch-ei" class="quarto-xref">式&nbsp;47.1</a> はノイズを考慮した改善量の基本的なMC形です。未観測候補が <span class="math inline">\(r\)</span> 個なら、<span class="math inline">\(q=2\)</span> の全列挙には <span class="math inline">\(r(r-1)/2\)</span> 通りあります。<span class="math inline">\(r\)</span> が大きいと候補集合の構造や計算予算に合わせて探索法を選ぶ必要があります。連続領域の数値最適化、QMCの使い方、対数安定化は第3巻で扱います。</p>
+<p>同じ標本の中で候補値が常に等しければ、その二点を並べても最大値は一点と同じです。候補点ごとに独立な周辺標本を作ると、最大値が異なる二標本を別々に観測するような評価になります。次の小例は配列の形と重複を検算します。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python p11-check code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> phase11_decisions <span class="im">import</span> improvement_scores</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>draws <span class="op">=</span> np.array([[<span class="fl">0.</span>, <span class="fl">1.</span>, <span class="fl">1.</span>], [<span class="fl">1.</span>, <span class="fl">0.</span>, <span class="fl">0.</span>]])</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>base <span class="op">=</span> np.array([<span class="dv">0</span>])</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>single <span class="op">=</span> improvement_scores(draws, base, np.array([[<span class="dv">1</span>]]))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>pair <span class="op">=</span> improvement_scores(draws, base, np.array([[<span class="dv">1</span>, <span class="dv">2</span>]]))</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(single, [<span class="fl">.5</span>])</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(single, pair)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="sec-index-47-04" class="level2" data-number="47.4">
+<h2 data-number="47.4" class="anchored" data-anchor-id="sec-index-47-04"><span class="header-section-number">47.4</span> 候補提案、観測、再計算</h2>
+<p>E10は一次元49点の有限候補、初期観測4件、追加6件を共有します。観測ノイズは標準偏差0.04です。RBFとMatérn <span class="math inline">\(3/2\)</span> は同じ振幅と長さ尺度を使用し、MC標本数256を共通とします。<span class="math inline">\(q=1\)</span> では1件ごとに更新し、<span class="math inline">\(q=2\)</span> では2件のラベルを同時に得てから更新します。ランダム対照は2件ずつ重複なく測定し、最終推薦にはRBFの事後平均を使います。同じ核で取得規則の影響を見たい場合はRBFのq=2とランダムq=2を比べます。Matérnとの比較では核の違いも入ります。追加観測数と、実験ラウンド数を混同しないように記録します。</p>
+<div id="fig-p11-bo-update" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-p11-bo-update-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/ch47_update.svg" class="img-fluid figure-img" style="width:95.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-p11-bo-update-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;47.1: 同じ候補格子でq=2を提案し、測定値を追加。帯は潜在の点別90%信用区間。縦破線は提案した二点。
+</figcaption>
+</figure>
+</div>
+<p><a href="#fig-p11-bo-update" class="quarto-xref">図&nbsp;47.1</a> はこの更新を例示します。合成実験では真の応答が分かるため、評価済み候補の真値の最高と、有限候補全体の真値最高の差を単純リグレットとして記録します。運用を模した推奨リグレットでは、更新後の事後平均が最大の候補を選び、その真値との差を測ります。真値は取得規則や観測更新には使いません。</p>
+<div id="tbl-e10-bo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-e10-bo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+表&nbsp;47.1: 追加6観測の時点。共通の初期4点から始めた8試行の中央値
+</figcaption>
+<div aria-describedby="tbl-e10-bo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>事後の核・方式</th>
+<th style="text-align: right;">q</th>
+<th style="text-align: right;">単純リグレット</th>
+<th style="text-align: right;">推奨リグレット</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>matern</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.010</td>
+</tr>
+<tr class="even">
+<td>matern</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.004</td>
+<td style="text-align: right;">0.008</td>
+</tr>
+<tr class="odd">
+<td>random</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.006</td>
+<td style="text-align: right;">0.223</td>
+</tr>
+<tr class="even">
+<td>rbf</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.008</td>
+</tr>
+<tr class="odd">
+<td>rbf</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.008</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="fig-p11-bo-curves" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-p11-bo-curves-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/ch47_curves.svg" class="img-fluid figure-img" style="width:91.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-p11-bo-curves-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;47.2: 固定格子の単純リグレットの8試行中央値。横軸は追加観測の件数。q=2は偶数件の時点で更新。
+</figcaption>
+</figure>
+</div>
+<p>追加6件時の単純リグレット中央値は多くの条件で0に近くなりました。有限格子を8試行するこの例では、Matérnのq=2で0.004、ランダムq=2で0.006でした。推奨リグレットはランダムq=2の0.223に対して、GPを使った取得で0.008〜0.010です。真の最大位置が異なる初期条件やノイズの設定で、この順位が保たれる保証はありません。</p>
+</section>
+<section id="複数の出力と制約" class="level2" data-number="47.5">
+<h2 data-number="47.5" class="anchored" data-anchor-id="複数の出力と制約"><span class="header-section-number">47.5</span> 複数の出力と制約</h2>
+<p>目的 <span class="math inline">\(f\)</span> の最大化と測定制約 <span class="math inline">\(g\ge0\)</span> を同時に扱う場合、単一点の候補でも、一つの標本の中の <span class="math inline">\(f,g\)</span> を一緒に使います。実習の制約付きスコアは <span class="math inline">\(\mathbb E[(F-b)_+\mathbf1\{G\ge0\}]\)</span> です。ベースライン <span class="math inline">\(b\)</span> を固定し、二出力が事後で独立なら、期待改善と実行可能確率の積になります。ベースラインも確率変数とする場合は、候補とベースラインの改善量全体について独立性を確認します。相関がある場合は、改善したときに制約も成立しがちかどうかで結果が変わります。N28の二変量正規例では相関0で積と共同積分が近く、相関の符号を変えると共同積分が大きく変わります。複数候補を同時に評価するときは候補間の依存も保ちます。</p>
+</section>
+<section id="指示した条件と実際の条件がずれるとき" class="level2" data-number="47.6">
+<h2 data-number="47.6" class="anchored" data-anchor-id="指示した条件と実際の条件がずれるとき"><span class="header-section-number">47.6</span> 指示した条件と実際の条件がずれるとき</h2>
+<p>指示 <span class="math inline">\(x\)</span> が実際には <span class="math inline">\(x+\delta\)</span> で実行されるなら、目的に応じて <span class="math inline">\(\mathbb E_\delta[f(x+\delta)]\)</span> や許容範囲に入る確率を予測します。離散摂動 <span class="math inline">\(\delta_j\)</span> と重み <span class="math inline">\(w_j\)</span> の場合、平均応答は <span class="math inline">\(F_R=\sum_j w_j f(x+\delta_j)\)</span> です。事後平均は <span class="math inline">\(\sum_jw_j\mu_j\)</span>、事後分散は <span class="math inline">\(w^\mathsf T K w\)</span> なので、共同共分散が必要です。ここでの分散は摂動を平均した潜在性能の事後分散で、単発の実行で生じる摂動のばらつきとは分けます。N28の例は3つの摂動を使い、平均に基づく候補の順位が変わることを確認します。</p>
+</section>
+<section id="章末演習-1" class="level2" data-number="47.7">
+<h2 data-number="47.7" class="anchored" data-anchor-id="章末演習-1"><span class="header-section-number">47.7</span> 章末演習</h2>
+<ol type="1">
+<li>q=2のとき候補間の相関を正に変えると、なぜ改善量が変わるかを標本で説明してください。</li>
+<li>制約と目的を掛け算で評価できる条件を述べ、共同分布が必要な場合の速度と精度を議論してください。</li>
+<li>指定条件の揺らぎを平均した目的と、単発で規格を外す確率を区別してください。</li>
+</ol>
+</section>
+</section>
+<section id="sec-p11-al" class="level1" data-number="48">
+<h1 data-number="48"><span class="header-section-number">48</span> 確率モデルと能動学習</h1>
+<p><strong>学習目標</strong>　回帰、二値、多クラス、順序、レベル集合の各対象について、候補の選び方と学習後の評価を対応付けます。予測の曖昧さと、観測による知識の増加を区別します。</p>
+<section id="sec-index-48-01" class="level2" data-number="48.1">
+<h2 data-number="48.1" class="anchored" data-anchor-id="sec-index-48-01"><span class="header-section-number">48.1</span> 予測器を改善するために観測する</h2>
+<p>能動学習（AL）では、実験やラベル取得の予算を使って、目的領域での予測や境界判定を改善します。次に最大値の候補を測るBOとは評価目的が異なり、ALでは追加観測後の独立テストで予測を評価します。目標は平均的な回帰誤差、希少クラスの検出、品質等級の累積確率、規格を満たす領域などです。測定候補、校正集合、テスト集合を先に分け、テストラベルを取得スコアに使いません。</p>
+</section>
+<section id="回帰での情報量" class="level2" data-number="48.2">
+<h2 data-number="48.2" class="anchored" data-anchor-id="回帰での情報量"><span class="header-section-number">48.2</span> 回帰での情報量</h2>
+<p>候補で潜在値が <span class="math inline">\(F\mid\mathcal D\sim\mathcal N(m,s^2)\)</span>、観測が <span class="math inline">\(Y=F+\varepsilon\)</span>、独立な <span class="math inline">\(\varepsilon\sim\mathcal N(0,\tau^2)\)</span>、<span class="math inline">\(\tau^2&gt;0\)</span> とします。観測のエントロピーから <span class="math inline">\(F\)</span> 条件付きのエントロピーを引くと、候補自身の潜在値への相互情報量は</p>
+<p><span id="eq-p11-gaussian-ig"><span class="math display">\[
+I(Y;F\mid\mathcal D)=
+\tfrac12\log\!\left(1+\frac{s^2}{\tau^2}\right).
+\tag{48.1}\]</span></span></p>
+<p><a href="#eq-p11-gaussian-ig" class="quarto-xref">式&nbsp;48.1</a> で測定ノイズが候補間で一定なら、潜在分散の順位と一致します。測定誤差の大きい候補では、観測の分散が大きくても、潜在値について新しく得られる情報は小さい場合があります。この式は候補自身に関する1点の情報量です。特定の保留領域や複数点全体の分散を減らす目的では、その領域との交差共分散が重要になります。反復測定を許す場合は同じ条件を再観測する価値も別途評価します。</p>
+</section>
+<section id="sec-index-48-03" class="level2" data-number="48.3">
+<h2 data-number="48.3" class="anchored" data-anchor-id="sec-index-48-03"><span class="header-section-number">48.3</span> クラスの予測エントロピーとBALD</h2>
+<p>二値なら観測ラベル <span class="math inline">\(Y\in\{0,1\}\)</span>、多クラスや順序回帰なら <span class="math inline">\(Y\in\{0,\ldots,C-1\}\)</span> とします。潜在関数値を <span class="math inline">\(F\)</span>、ラベルの条件付き確率をベクトル <span class="math inline">\(p(Y\mid F)\)</span> とします。分布 <span class="math inline">\(p\)</span> のエントロピーを <span class="math inline">\(H(p)=-\sum_c p_c\log p_c\)</span> と置くと、潜在事後を <span class="math inline">\(S\)</span> 回引いた離散確率 <span class="math inline">\(p^{(s)}\)</span> に対し</p>
+<p><span id="eq-p11-bald"><span class="math display">\[
+I(Y;F\mid\mathcal D)\simeq
+H\!\left(\tfrac1S\sum_s p^{(s)}\right)
+     -\tfrac1S\sum_s H(p^{(s)}).
+\tag{48.2}\]</span></span></p>
+<p>と計算できます。エントロピーは凹なので、独立標本での第1項の期待値は真の周辺エントロピーを超えません。有限標本での値は近似であり、差が小さな候補の順位は標本を増やして確かめます。第1項だけを使う方法は、周辺でラベルが曖昧な候補を選びます。両項の差を使うBALDは、潜在の不確かさによりクラス確率自体が変わる候補を重く見る方法です <span class="citation" data-cites="houlsby2011">(<a href="#ref-houlsby2011" role="doc-biblioref">Houlsby ほか 2011年</a>)</span>。条件付き確率がどの潜在標本でも <span class="math inline">\((0.5,0.5)\)</span> なら、両項は等しくIは0です。潜在標本の半分が <span class="math inline">\((0.9,0.1)\)</span>、半分が逆なら、周辺エントロピーは同じでもIは正です。この区別は潜在モデルと尤度の仮定に依存します。</p>
+<p>二値GPではprobit、名義多クラスではSoftmax、順序回帰では順序probitの確率を各標本で計算します。順序回帰のエントロピーは順序損失を自動的に組み込みません。例えば等級3以上の確率の精度が目的なら、その境界の予測誤差を別に評価します。E10では名義はBrier、順序は正規化RPSを主に使います。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python p11-check code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> phase11_decisions <span class="im">import</span> information</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>samples <span class="op">=</span> np.array([[[<span class="fl">.9</span>, <span class="fl">.1</span>], [<span class="fl">.5</span>, <span class="fl">.5</span>]],</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>                    [[<span class="fl">.1</span>, <span class="fl">.9</span>], [<span class="fl">.5</span>, <span class="fl">.5</span>]]])</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>p, h, score <span class="op">=</span> information(samples)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(p, <span class="fl">.5</span>)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(h, np.log(<span class="dv">2</span>))</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> score[<span class="dv">0</span>] <span class="op">&gt;</span> <span class="fl">.35</span> <span class="kw">and</span> score[<span class="dv">1</span>] <span class="op">==</span> <span class="dv">0</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="sec-index-48-04" class="level2" data-number="48.4">
+<h2 data-number="48.4" class="anchored" data-anchor-id="sec-index-48-04"><span class="header-section-number">48.4</span> 閾値付近を測るレベル集合推定</h2>
+<p>関心が <span class="math inline">\(A=\{x:f(x)\ge h\}\)</span> の境界なら、最高値を見つけるより、規格の上下が不確かな点を調べます。正規の潜在事後で <span class="math inline">\(s&gt;0\)</span> のとき、合格確率は <span class="math inline">\(\Phi((\mu-h)/s)\)</span> です。Straddle型の指標 <span class="math inline">\(1.96s(x)-|\mu(x)-h|\)</span> は、平均が閾値に近く潜在の不確かさが大きい点を優先します。点別信用区間と閾値の位置関係を使うヒューリスティックで、全候補に同時な被覆を保証する規則ではありません <span class="citation" data-cites="gotovos2013">(<a href="#ref-gotovos2013" role="doc-biblioref">Gotovos ほか 2013年</a>)</span>。</p>
+<p>E10は潜在の閾値を0.25とし、真値が閾値の±0.20以内の固定テスト点で誤判定率を別に記録します。このマスクの真値は合成データの採点時だけに利用します。実データでは既知の試験範囲や規格近傍の追加測定で、境界の評価集合を設計します。</p>
+</section>
+<section id="sec-index-48-05" class="level2" data-number="48.5">
+<h2 data-number="48.5" class="anchored" data-anchor-id="sec-index-48-05"><span class="header-section-number">48.5</span> 同じ観測予算で取得して更新する</h2>
+<p>各課題で候補プール32件から同じ6初期点を置き、8回追加観測します。校正80件とテスト110件は候補プールに入りません。回帰ではガウス情報量、分類ではエントロピーとBALD、レベル集合ではStraddleをランダム対照と比較します。毎回1件を追加して固定ハイパーパラメータの事後を再計算します。独立評価に使う温度は毎回校正集合だけで推定し、取得には元のモデル確率を使います。</p>
+<div id="tbl-e10-al" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-e10-al-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+表&nbsp;48.1: 保持した評価データで学習曲線を採点。8試行の中央値
+</figcaption>
+<div aria-describedby="tbl-e10-al-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>予測課題</th>
+<th>取得方式</th>
+<th>指標</th>
+<th style="text-align: right;">追加8観測時</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>二値</td>
+<td>bald</td>
+<td>Brier</td>
+<td style="text-align: right;">0.391</td>
+</tr>
+<tr class="even">
+<td>二値</td>
+<td>entropy</td>
+<td>Brier</td>
+<td style="text-align: right;">0.435</td>
+</tr>
+<tr class="odd">
+<td>二値</td>
+<td>random</td>
+<td>Brier</td>
+<td style="text-align: right;">0.398</td>
+</tr>
+<tr class="even">
+<td>レベル集合</td>
+<td>random</td>
+<td>境界近傍誤判定率</td>
+<td style="text-align: right;">0.333</td>
+</tr>
+<tr class="odd">
+<td>レベル集合</td>
+<td>straddle</td>
+<td>境界近傍誤判定率</td>
+<td style="text-align: right;">0.289</td>
+</tr>
+<tr class="even">
+<td>多クラス</td>
+<td>bald</td>
+<td>Brier</td>
+<td style="text-align: right;">0.654</td>
+</tr>
+<tr class="odd">
+<td>多クラス</td>
+<td>entropy</td>
+<td>Brier</td>
+<td style="text-align: right;">0.652</td>
+</tr>
+<tr class="even">
+<td>多クラス</td>
+<td>random</td>
+<td>Brier</td>
+<td style="text-align: right;">0.644</td>
+</tr>
+<tr class="odd">
+<td>順序</td>
+<td>bald</td>
+<td>RPS</td>
+<td style="text-align: right;">0.187</td>
+</tr>
+<tr class="even">
+<td>順序</td>
+<td>entropy</td>
+<td>RPS</td>
+<td style="text-align: right;">0.175</td>
+</tr>
+<tr class="odd">
+<td>順序</td>
+<td>random</td>
+<td>RPS</td>
+<td style="text-align: right;">0.182</td>
+</tr>
+<tr class="even">
+<td>回帰</td>
+<td>information</td>
+<td>CRPS</td>
+<td style="text-align: right;">0.118</td>
+</tr>
+<tr class="odd">
+<td>回帰</td>
+<td>random</td>
+<td>CRPS</td>
+<td style="text-align: right;">0.163</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="fig-p11-al-class" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-p11-al-class-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/ch48_class.svg" class="img-fluid figure-img" style="width:90.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-p11-al-class-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;48.1: 二値・多クラス・順序の独立テストの学習曲線。8試行の中央値。Brierはクラス成分の二乗和、RPSは境界数で正規化しています。
+</figcaption>
+</figure>
+</div>
+<div id="fig-p11-al-cont" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-p11-al-cont-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/ch48_continuous.svg" class="img-fluid figure-img" style="width:89.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-p11-al-cont-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;48.2: 回帰の将来観測のCRPSと、レベル集合の境界近傍の誤判定率。8試行の中央値。
+</figcaption>
+</figure>
+</div>
+<p><a href="#tbl-e10-al" class="quarto-xref">表&nbsp;48.1</a> と <a href="#fig-p11-al-cont" class="quarto-xref">図&nbsp;48.2</a> の追加8件の回帰では、情報量方式のCRPS中央値0.118はランダムの0.163より小さくなりました。レベル集合の境界近傍誤判定率中央値はStraddleの0.289、ランダムの0.333でした。二値のBALDではBrier中央値0.391、ランダムでは0.398でした。<a href="#fig-p11-al-class" class="quarto-xref">図&nbsp;48.1</a> の多クラスではランダムの0.644が両取得方式の0.652〜0.654を下回りました。少量データと一つの近似推論設定の結果です。校正後の値もCSVに保存し、学習曲線と最終時点の中央値を区別します。</p>
+</section>
+<section id="章末演習-2" class="level2" data-number="48.6">
+<h2 data-number="48.6" class="anchored" data-anchor-id="章末演習-2"><span class="header-section-number">48.6</span> 章末演習</h2>
+<ol type="1">
+<li>同じ周辺エントロピーでBALDが0と正になる二つの例を計算してください。</li>
+<li>規格を満たす領域を推定するとき、最大化を目的とした候補と測定すべき候補の違いを挙げてください。</li>
+<li>ラベル予算の最後に校正を評価するため、候補プールと校正・評価のデータをどう保存しますか。</li>
+</ol>
+</section>
+</section>
+<section id="終章-モデル設計から次の実験へ" class="level1 unnumbered">
+<h1 class="unnumbered">終章　モデル設計から次の実験へ</h1>
+<section id="意思決定から予測対象を決める" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="意思決定から予測対象を決める">意思決定から予測対象を決める</h2>
+<p>モデルを選ぶときは、まずどの量が分かれば判断が変わるかを考えます。材料の潜在平均が高い条件を探すなら潜在事後を使います。次回の試験で規格を満たすか契約上の判断を下すなら、試験値の分布を使います。二条件を同時に測る場合や、強度と施工性が同時に規格に入る必要がある場合は、予測分布の依存構造まで評価します。</p>
+<p>この問いから観測の単位、入力や出力の表現、平均・共分散・尤度が決まります。配合が変わるか、いつの材齢を予測するか、どの装置で測るかはデータ分割にも反映します。<a href="#sec-p11-data" class="quarto-xref">第&nbsp;46</a> のCornでは、同じ試料について装置内で正確なPLSの予測が別装置で大きくずれました。測定装置が変わる運用では、その移行を検証に含めて初めて性能を判断できます。</p>
+</section>
+<section id="誤差からモデルの変更箇所を絞る" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="誤差からモデルの変更箇所を絞る">誤差からモデルの変更箇所を絞る</h2>
+<p>平均のずれ、過小な区間、希少クラスの過信は別の問題です。例えば材齢の残差に傾向があれば、平均構造や時間の変換を疑います。区間が広い割に外れが多いときは、分散の一律な倍率より、群や入力位置によって不確実性が変化する仕組みを調べます。順序回帰では、どの境界を越える確率がずれたかが、潜在関数や閾値の診断につながります。</p>
+<p>複雑さを追加すると、少量データでは推定する量も増えます。基本モデルと同じ独立評価で、予測分布のスコアと運用上の失敗例を確認し、改善が見られる条件を記録します。近似の変更がモデルの効果と混ざるときは、まず小さなデータで厳密解や複数回の推論と照合します。</p>
+</section>
+<section id="候補を提案し結果を再評価する" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="候補を提案し結果を再評価する">候補を提案し、結果を再評価する</h2>
+<p><a href="#sec-p11-bo" class="quarto-xref">第&nbsp;47</a> では、候補と履歴の潜在事後を同時に標本化しました。二点を一緒に評価する価値は点間の相関によって変わります。<a href="#sec-p11-al" class="quarto-xref">第&nbsp;48</a> では、予測エントロピーが同じでも情報量は異なることを確かめました。取得方法を評価するときは、候補、予算、初期観測、保留データを揃えます。観測された条件が偏るため、取得に使ったラベルで運用上の校正を判断すると評価にも偏りが入ります。</p>
+<p>実験を更新するたび、候補の指定値と実現値、測定値と測定誤差の情報、使ったモデルと候補選択理由を記録すると、後から失敗の原因を検討できます。第3巻はこの予測分布を使って目的を最適化する取得と探索を扱います。第4巻は取得する観測によって何を学べるかを設計する方法を扱います。</p>
+</section>
+</section>
+<section id="付録-演習解答と参照表" class="level1 unnumbered">
+<h1 class="unnumbered">付録　演習解答と参照表</h1>
+<section id="章末演習の解答" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="章末演習の解答">章末演習の解答</h2>
+<p><strong>第46章</strong>　1. 材齢予測は、既知配合ごとに若い材齢を学習側、将来の材齢を評価側に置きます。未観測の配合族へ予測するなら、組成や工程上の規則で配合族を定義し、族ごと一方に分けます。2. 同じ試料の両装置で測ったスペクトルを、補正用と移行後の評価用に試料IDで分けます。補正は補正用だけで推定し、評価試料の目的変数は最後に使います。3. RPSは外した等級の距離を反映します。境界ごとの累積校正は、どの等級境界で確率が過大・過小かを示します。希少等級は各頻度と試行間のばらつきも併記します。</p>
+<p><strong>第47章</strong>　1. 二点が標本ごとに同じ値なら最大値は一点の場合と等しくなります。周辺の分布を固定して相関を下げると、二点の一方だけが高い標本が現れます。既観測側との相関も固定して比較します。2. 事後独立であれば積に分解できます。相関が重要なら、目的と制約を同じ標本から評価します。標本数を増やしたときのMC誤差と候補順位の安定性を測ります。3. 平均性能には <span class="math inline">\(E_\delta[f(x+\delta)]\)</span> を使い、1回の規格外は実際の摂動と測定ノイズを含む事象の確率を求めます。</p>
+<p><strong>第48章</strong>　1. 両例の周辺エントロピーは <span class="math inline">\(\log 2\)</span> です。条件付き確率が常に <span class="math inline">\((0.5,0.5)\)</span> なら差は0、<span class="math inline">\((0.9,0.1)\)</span> とその逆を等確率にすると差は約0.368 natです。2. 最良条件の近くは最大化に有益です。領域推定では閾値近くで上下が不確かな場所を観測します。3. 取得候補、校正、テストのIDを独立に保存します。校正の変換を校正用で学び、最終テストで評価します。独立とみなせない試料はグループで外します。</p>
+</section>
+<section id="線形代数行列微分" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="線形代数行列微分">線形代数・行列微分</h2>
+<p>同時正規の共分散を <span class="math inline">\(K_{aa},K_{ab},K_{ba},K_{bb}\)</span> に分けると、<span class="math inline">\(b\)</span> を所与とした <span class="math inline">\(a\)</span> の共分散はSchur補行列 <span class="math inline">\(K_{aa}-K_{ab}K_{bb}^{-1}K_{ba}\)</span> です。<span class="math inline">\(K_{bb}\)</span> が正定値なら <span class="math inline">\(LL^\mathsf{T}=K_{bb}\)</span> と分解し、<span class="math inline">\(V=L^{-1}K_{ba}\)</span> を三角行列の方程式で求め、<span class="math inline">\(K_{aa}-V^\mathsf{T}V\)</span> を計算します。対数行列式は <span class="math inline">\(2\sum_i\log L_{ii}\)</span> です。</p>
+<p>平均を固定すると、対数周辺尤度の共分散パラメータ <span class="math inline">\(\theta\)</span> に関する勾配は <span class="math inline">\(\frac12\operatorname{tr}[(\alpha\alpha^\mathsf{T}-C^{-1})\partial_\theta C]\)</span> です。ここで <span class="math inline">\(C\alpha=y-m\)</span>、<span class="math inline">\(C\)</span> は観測共分散です。逆行列が式に現れても、予測計算では線形方程式を解きます。因子分解が失敗した際は核の有効性、入力重複、丸め誤差、ノイズ分散の下限を確認します。Jitterは計算用の微小量として観測ノイズと分けて記録します。</p>
+</section>
+<section id="確率分布と情報量" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="確率分布と情報量">確率分布と情報量</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>対象</th>
+<th>典型例</th>
+<th>パラメータの意味</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>連続測定値</td>
+<td>正規 <span class="math inline">\(\mathcal N(\mu,\sigma^2)\)</span></td>
+<td>位置と分散</td>
+</tr>
+<tr class="even">
+<td>外れの多い連続測定値</td>
+<td>Student-<span class="math inline">\(t\)</span></td>
+<td>位置、尺度、自由度</td>
+</tr>
+<tr class="odd">
+<td>合否</td>
+<td>Bernoulli</td>
+<td>陽性確率</td>
+</tr>
+<tr class="even">
+<td>名義・順序のラベル</td>
+<td>Categorical</td>
+<td>各クラスの確率</td>
+</tr>
+<tr class="odd">
+<td>カウント</td>
+<td>Poisson</td>
+<td>期待件数</td>
+</tr>
+</tbody>
+</table>
+<p>Student-<span class="math inline">\(t\)</span>の尺度は一般に標準偏差と異なり、自由度が2以下では有限な分散を持ちません。情報量には自然対数を使い、単位はnatです。<span class="math inline">\(D_{\mathrm{KL}}(p\|q)=E_p[\log p-\log q]\)</span> は向きによって変わります。相互情報量 <span class="math inline">\(I(Y;F)=H(Y)-E_F[H(Y\mid F)]\)</span> は条件付きラベル確率から計算でき、KLで表せば非負です。</p>
+</section>
+<section id="pytorchでの形状と予測" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="pytorchでの形状と予測">PyTorchでの形状と予測</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>量</th>
+<th>形状の例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>学習入力 <span class="math inline">\(X\)</span></td>
+<td><span class="math inline">\(n\times d\)</span></td>
+</tr>
+<tr class="even">
+<td>BoTorchの単一出力 <span class="math inline">\(Y\)</span></td>
+<td><span class="math inline">\(n\times 1\)</span></td>
+</tr>
+<tr class="odd">
+<td>一つの候補バッチ</td>
+<td><span class="math inline">\(q\times d\)</span></td>
+</tr>
+<tr class="even">
+<td>複数の候補バッチ</td>
+<td><span class="math inline">\(b\times q\times d\)</span></td>
+</tr>
+<tr class="odd">
+<td>事後平均、事後分散</td>
+<td><span class="math inline">\(b\times q\times m\)</span></td>
+</tr>
+<tr class="even">
+<td>事後標本</td>
+<td><span class="math inline">\(S\times b\times q\times m\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(b\)</span> は独立に並べた候補バッチ、<span class="math inline">\(m\)</span> は出力数、<span class="math inline">\(S\)</span> はMC標本数です。出力を一律に圧縮すると候補数1の軸も消えるため、消す軸を明示します。PyTorchの <code>.double()</code> または <code>dtype=torch.float64</code> で精度を揃えます。GPyTorchは学習時に <code>model.train()</code> と尤度の学習状態を使い、推論時は <code>model.eval()</code> と尤度の評価状態に切り替えます。BoTorchで公開の <code>model.posterior(X)</code> を使う前に、内部の入力・出力変換と予測を戻す単位を確認します。固定分散を渡す観測予測の形はN28で検算します。</p>
+</section>
+<section id="カーネル尤度推論の対応" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="カーネル尤度推論の対応">カーネル、尤度、推論の対応</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>予測量</th>
+<th>基本の共分散・尤度</th>
+<th>基本の推論</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>連続スカラー</td>
+<td>Matérn・正規</td>
+<td>Choleskyによる条件付け</td>
+</tr>
+<tr class="even">
+<td>多出力</td>
+<td>ICMまたはLMC・正規</td>
+<td>同時正規の条件付け</td>
+</tr>
+<tr class="odd">
+<td>二値・名義</td>
+<td>RBFなど・BernoulliまたはSoftmax</td>
+<td>Laplace、変分、MCMC</td>
+</tr>
+<tr class="even">
+<td>順序</td>
+<td>Matérnなど・順序probit</td>
+<td>Laplace、変分、MCMC</td>
+</tr>
+<tr class="odd">
+<td>件数</td>
+<td>RBFなど・Poisson</td>
+<td>非共役推論</td>
+</tr>
+</tbody>
+</table>
+<p>観測の種類から尤度を選び、滑らかさや交差相関から共分散を選びます。出力の相関を無視する独立モデルも、比較の基準として使えます。</p>
+</section>
+<section id="評価指標の対応" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="評価指標の対応">評価指標の対応</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>指標</th>
+<th>評価する量</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MAE、RMSE</td>
+<td>観測と点予測のずれ</td>
+</tr>
+<tr class="even">
+<td>NLPD、CRPS</td>
+<td>連続予測分布</td>
+</tr>
+<tr class="odd">
+<td>被覆率、区間幅</td>
+<td>区間と観測の関係</td>
+</tr>
+<tr class="even">
+<td>Log loss、Brier</td>
+<td>分類の確率</td>
+</tr>
+<tr class="odd">
+<td>RPS</td>
+<td>順序ラベルの累積確率</td>
+</tr>
+<tr class="even">
+<td>単純リグレット</td>
+<td>評価した条件で達した真値と最良値の差</td>
+</tr>
+</tbody>
+</table>
+<p>同じ単位・同じ分割で比較します。RPSは境界数による正規化の有無、Brierは二値陽性のみか全成分和かを明記します。区間幅は所定の被覆とあわせて読みます。</p>
+</section>
+<section id="記号と用語" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="記号と用語">記号と用語</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>記号</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\mathcal D\)</span></td>
+<td>取得目的ごとに利用可能な履歴</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(f\)</span>、<span class="math inline">\(Y\)</span></td>
+<td>潜在関数と観測</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(K\)</span>、<span class="math inline">\(\Sigma\)</span></td>
+<td>核行列と文脈で定義した共分散</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(s\)</span>、<span class="math inline">\(\tau\)</span></td>
+<td>潜在予測と観測ノイズの標準偏差</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(q\)</span>、<span class="math inline">\(S\)</span></td>
+<td>同時に提案する点数と標本数</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\alpha(Q)\)</span></td>
+<td>候補バッチの獲得関数値</td>
+</tr>
+</tbody>
+</table>
+<p><strong>校正</strong>は予測確率や予測区間と観測の度数の対応です。<strong>外挿</strong>は学習データがカバーしない条件への予測です。<strong>事後予測</strong>は観測モデルまで含めて未知の観測を予測する分布です。<strong>負の転移</strong>は、別装置・タスク等から情報を共有して対象タスクの性能が悪化することです。</p>
+</section>
+<section id="notebook対応表" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="notebook対応表">Notebook対応表</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Notebook</th>
+<th>テーマ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>N01〜N06</td>
+<td>N01〜03 確率・正確なGP回帰・数値計算、N04〜06 カーネル</td>
+</tr>
+<tr class="even">
+<td>N07〜N12</td>
+<td>N07〜09 学習・近似、N10〜12 観測モデル・不確実性</td>
+</tr>
+<tr class="odd">
+<td>N13〜N15</td>
+<td>混合・高次元、線形次元削減、疎な事前・潜在入力</td>
+</tr>
+<tr class="even">
+<td>N16〜N21</td>
+<td>N16〜18 多出力・複数情報源、N19〜21 分類・順序・非ガウス観測</td>
+</tr>
+<tr class="odd">
+<td>N22〜N24</td>
+<td>深層モデル、非GP、評価設計</td>
+</tr>
+<tr class="even">
+<td>N25〜N28</td>
+<td>コンクリート、Corn、ワイン、BOとAL</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="参考文献" class="level1 unnumbered">
+<h1 class="unnumbered">参考文献</h1>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-balandat2020" class="csl-entry" role="listitem">
+Balandat, Maximilian, Brian Karrer, Daniel Jiang, ほか. 2020年. <span>「<span>BoTorch</span>: A Framework for Efficient Monte-Carlo Bayesian Optimization」</span>. <em>Advances in Neural Information Processing Systems</em> 33: 21524–38. <a href="https://proceedings.neurips.cc/paper/2020/hash/f5b1b89d98b7286673128a5fb112cb9a-Abstract.html">https://proceedings.neurips.cc/paper/2020/hash/f5b1b89d98b7286673128a5fb112cb9a-Abstract.html</a>.
+</div>
+<div id="ref-steeldata" class="csl-entry" role="listitem">
+Buscema, M., S. Terzi, と W. Tastle. 2010年. <em>Steel Plates Faults</em>. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C5J88N">https://doi.org/10.24432/C5J88N</a>.
+</div>
+<div id="ref-cortezdata2009" class="csl-entry" role="listitem">
+Cortez, Paulo, A. Cerdeira, F. Almeida, T. Matos, と J. Reis. 2009年. <em>Wine Quality</em>. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C56S3T">https://doi.org/10.24432/C56S3T</a>.
+</div>
+<div id="ref-cornnir" class="csl-entry" role="listitem">
+Eigenvector Research, Inc. 日付なし. <em>Corn Data Set</em>. <a href="https://www.eigenvector.com/data/Corn/">https://www.eigenvector.com/data/Corn/</a>.
+</div>
+<div id="ref-gotovos2013" class="csl-entry" role="listitem">
+Gotovos, Alkis, Nathalie Casati, Gregory Hitz, と Andreas Krause. 2013年. <span>「Active Learning for Level Set Estimation」</span>. <em>Proceedings of the Twenty-Third International Joint Conference on Artificial Intelligence</em>, 1344–49. <a href="https://ijcai.org/proceedings/2013/202">https://ijcai.org/proceedings/2013/202</a>.
+</div>
+<div id="ref-hamidiehdata2018" class="csl-entry" role="listitem">
+Hamidieh, Kam. 2018年. <em>Superconductivty Data</em>. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C53P47">https://doi.org/10.24432/C53P47</a>.
+</div>
+<div id="ref-houlsby2011" class="csl-entry" role="listitem">
+Houlsby, Neil, Ferenc Huszár, Zoubin Ghahramani, と Máté Lengyel. 2011年. <em>Bayesian Active Learning for Classification and Preference Learning</em>. <a href="https://arxiv.org/abs/1112.5745">https://arxiv.org/abs/1112.5745</a>.
+</div>
+<div id="ref-jones1998" class="csl-entry" role="listitem">
+Jones, Donald R., Matthias Schonlau, と William J. Welch. 1998年. <span>「Efficient Global Optimization of Expensive Black-Box Functions」</span>. <em>Journal of Global Optimization</em> 13: 455–92. <a href="https://doi.org/10.1023/A:1008306431147">https://doi.org/10.1023/A:1008306431147</a>.
+</div>
+<div id="ref-titaniumdata2023" class="csl-entry" role="listitem">
+Luo, Qixiang, Lu Yin, Timothy W. Simpson, と Allison M. Beese. 2023年. <span>「Dataset of Process-Structure-Property Feature Relationship for Laser Powder Bed Fusion Additive Manufactured <span>Ti-6Al-4V</span> Material」</span>. <em>Data in Brief</em> 46: 108911. <a href="https://doi.org/10.1016/j.dib.2023.108911">https://doi.org/10.1016/j.dib.2023.108911</a>.
+</div>
+<div id="ref-yehdata1998" class="csl-entry" role="listitem">
+Yeh, I-Cheng. 1998年. <em>Concrete Compressive Strength</em>. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C5PK67">https://doi.org/10.24432/C5PK67</a>.
+</div>
+</div>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "コピーしました");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "コピーしました");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"スクロール可能なコード","output":"スクロール可能な出力"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

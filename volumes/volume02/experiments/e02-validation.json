@@ -1,0 +1,50 @@
+{
+  "kernel_gram_min_eigenvalues": {
+    "rbf": -2.338775423922993e-15,
+    "matern": -1.0503286666958349e-15,
+    "periodic": -2.6304731021489866e-15,
+    "period_wrong": -4.0899089490513494e-15,
+    "locally_periodic": -5.363801900323766e-16,
+    "spectral_mixture": -1.9573114162048738e-15,
+    "change_point": -5.96787227383767e-16,
+    "change_window": 6.482711096825491e-17,
+    "warp": -8.266617586016111e-16,
+    "gibbs": -1.539182753566084e-15,
+    "mat12": 1.2223295292601577e-15,
+    "mat52": 2.275402806960845e-16,
+    "rq": -5.219137793019063e-15,
+    "linear": -2.9802170322836153e-15,
+    "poly": -1.3234803004050271e-14,
+    "brownian": -6.312502451500833e-17
+  },
+  "invalid_min_eigenvalue": -0.17514956662318273,
+  "gpytorch_matern_max_abs": 1.6653345369377348e-16,
+  "spectral_quadrature_max_abs": 2.2898349882893854e-16,
+  "gibbs_quadrature_abs": 2.220446049250313e-16,
+  "additive_reconstruction_mean_max_abs": 7.438494264988549e-15,
+  "additive_reconstruction_cov_max_abs": 1.27675647831893e-15,
+  "component_cross_covariance": -0.09245714940850307,
+  "alias_sample_max_abs": 3.0010036385476035e-15,
+  "rff_mean_relative_error": {
+    "16": 0.341070715201264,
+    "64": 0.14509802370909544,
+    "256": 0.05535140602339186,
+    "1024": 0.03535725522408548
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8"
+  },
+  "total_trials": 1360,
+  "successes": 1360,
+  "book_examples": {
+    "07-kernel-foundations.qmd": 1,
+    "08-basic-kernels.qmd": 1,
+    "09-kernel-composition.qmd": 1,
+    "10-spectral-kernels.qmd": 1,
+    "11-nonstationary-kernels.qmd": 1
+  }
+}

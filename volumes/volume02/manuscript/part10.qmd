@@ -1,0 +1,83 @@
+---
+title: "Pythonで学ぶベイズ最適化と能動学習"
+subtitle: "第2巻　ガウス過程と確率的モデリング｜第X部　実践と意思決定"
+lang: ja
+author: tanakakao
+date: "2026-12-03"
+date-format: "YYYY年M月D日"
+number-sections: true
+number-offset: [45]
+top-level-division: chapter
+bibliography:
+  - ../references/part10.bib
+  - ../references/part5.bib
+  - ../references/phase2.bib
+crossref:
+  chapters: true
+  fig-title: 図
+  fig-prefix: 図
+  eq-prefix: 式
+  tbl-title: 表
+  tbl-prefix: 表
+language:
+  crossref-ch-prefix: "第"
+execute:
+  enabled: false
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    default-image-extension: svg
+    css: book.css
+  pdf:
+    documentclass: scrbook
+    top-level-division: chapter
+    pdf-engine: xelatex
+    mainfont: "Noto Serif"
+    CJKmainfont: "Noto Serif CJK JP"
+    CJKsansfont: "Noto Sans CJK JP"
+    CJKmonofont: "Noto Sans Mono CJK JP"
+    CJKoptions: [AutoFakeSlant=0.18]
+    sansfont: "Noto Sans"
+    monofont: "DejaVu Sans Mono"
+    geometry: [top=22mm, bottom=24mm, inner=23mm, outer=23mm]
+    papersize: a4
+    fontsize: 11pt
+    classoption: [oneside, openany, numbers=noenddot]
+    toc: true
+    toc-depth: 1
+    include-in-header: preamble.tex
+    latex-auto-install: false
+---
+
+# この部の読み方 {.unnumbered}
+
+公開データを使い、次の測定で改善したい量を具体的な分割と予測分布に落とします。材齢や装置が変わると、予測の評価条件も変わります。同じ確率モデルから、最大値探索と学習用のデータ取得にどう異なる候補が得られるかを、固定の観測予算で比べます。
+
+| 章 | 実習 |
+|---|---|
+| 第46章　実データによるモデリング | N25 コンクリート、N26 Corn、N27 赤ワイン |
+| 第47章　確率モデルとベイズ最適化 | N28 前半 |
+| 第48章　確率モデルと能動学習 | N28 後半 |
+| 終章・付録 | 実験設計の振り返り、演習解答、参照表 |
+
+~~~{=latex}
+\setcounter{chapter}{45}
+~~~
+
+{{< include chapters/46-modeling-public-data.qmd >}}
+
+{{< include chapters/47-probabilistic-models-and-bo.qmd >}}
+
+{{< include chapters/48-probabilistic-models-and-al.qmd >}}
+
+{{< include appendices/part10-conclusion.qmd >}}
+
+{{< include appendices/part10-answers.qmd >}}
+
+# 参考文献 {.unnumbered}
+
+::: {#refs}
+:::

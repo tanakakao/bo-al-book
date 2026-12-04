@@ -1,0 +1,181 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8",
+    "botorch": "0.18.1",
+    "gpytorch": "1.15.2",
+    "torch": "2.9.1+cpu"
+  },
+  "prediction_rows": 288,
+  "structured": [
+    {
+      "n": 8,
+      "m": 12,
+      "mask": "random",
+      "retained": 73,
+      "dense_bytes": 73728,
+      "axis_bytes": 1760,
+      "full_abs_diff": 1.580957587066223e-12,
+      "logdet_abs_diff": 7.958078640513122e-13,
+      "masked_rel_error": 1.0324757341872393e-10,
+      "masked_mean_max_abs": 1.4764411915280107e-10,
+      "dense_ms": 0.39336200006800937,
+      "kron_ms": 0.5707800000891439,
+      "iterative_ms": 3.0515989999457815,
+      "iterations": 159,
+      "info": 0,
+      "relative_residual": 5.862730122051522e-11
+    },
+    {
+      "n": 8,
+      "m": 12,
+      "mask": "band",
+      "retained": 69,
+      "dense_bytes": 73728,
+      "axis_bytes": 1760,
+      "full_abs_diff": 1.580957587066223e-12,
+      "logdet_abs_diff": 7.958078640513122e-13,
+      "masked_rel_error": 2.6794486498785337e-11,
+      "masked_mean_max_abs": 5.4475202126980093e-11,
+      "dense_ms": 0.39336200006800937,
+      "kron_ms": 0.5707800000891439,
+      "iterative_ms": 2.99814899994999,
+      "iterations": 168,
+      "info": 0,
+      "relative_residual": 2.7338078974185427e-11
+    },
+    {
+      "n": 14,
+      "m": 24,
+      "mask": "random",
+      "retained": 238,
+      "dense_bytes": 903168,
+      "axis_bytes": 6368,
+      "full_abs_diff": 2.6837199129658984e-11,
+      "logdet_abs_diff": 1.5916157281026244e-12,
+      "masked_rel_error": 1.964868556240727e-09,
+      "masked_mean_max_abs": 1.8384194860887604e-10,
+      "dense_ms": 2.5497839999388816,
+      "kron_ms": 0.23852300000726245,
+      "iterative_ms": 10.82256800009418,
+      "iterations": 488,
+      "info": 0,
+      "relative_residual": 9.888020821631864e-11
+    },
+    {
+      "n": 14,
+      "m": 24,
+      "mask": "band",
+      "retained": 286,
+      "dense_bytes": 903168,
+      "axis_bytes": 6368,
+      "full_abs_diff": 2.6837199129658984e-11,
+      "logdet_abs_diff": 1.5916157281026244e-12,
+      "masked_rel_error": 1.0606098574083587e-09,
+      "masked_mean_max_abs": 3.322289110485599e-10,
+      "dense_ms": 2.5497839999388816,
+      "kron_ms": 0.23852300000726245,
+      "iterative_ms": 12.292948000094839,
+      "iterations": 537,
+      "info": 0,
+      "relative_residual": 9.116209367310947e-11
+    },
+    {
+      "n": 22,
+      "m": 36,
+      "mask": "random",
+      "retained": 569,
+      "dense_bytes": 5018112,
+      "axis_bytes": 14528,
+      "full_abs_diff": 1.223843248965295e-10,
+      "logdet_abs_diff": 1.1823431123048067e-11,
+      "masked_rel_error": 6.988952782640274e-10,
+      "masked_mean_max_abs": 1.4391010605407928e-10,
+      "dense_ms": 30.953319999980522,
+      "kron_ms": 0.5102190000343398,
+      "iterative_ms": 18.268726000087554,
+      "iterations": 735,
+      "info": 0,
+      "relative_residual": 6.14746334383825e-11
+    },
+    {
+      "n": 22,
+      "m": 36,
+      "mask": "band",
+      "retained": 719,
+      "dense_bytes": 5018112,
+      "axis_bytes": 14528,
+      "full_abs_diff": 1.223843248965295e-10,
+      "logdet_abs_diff": 1.1823431123048067e-11,
+      "masked_rel_error": 6.641842719522978e-10,
+      "masked_mean_max_abs": 3.517264812735732e-10,
+      "dense_ms": 30.953319999980522,
+      "kron_ms": 0.5102190000343398,
+      "iterative_ms": 20.76359600005162,
+      "iterations": 799,
+      "info": 0,
+      "relative_residual": 7.589579419274493e-11
+    }
+  ],
+  "pathwise": {
+    "draws": 5000,
+    "mean_max_abs": 0.008196356134357374,
+    "cov_relative_frobenius": 0.019861797718205274
+  },
+  "examples": {
+    "27-multioutput-gp.qmd": 2,
+    "28-multitask-gp.qmd": 1,
+    "29-structured-output.qmd": 1,
+    "30-multi-fidelity.qmd": 1
+  },
+  "api": {
+    "long_example": {
+      "mean_shape": [
+        3,
+        2
+      ],
+      "sample_shape": [
+        4,
+        3,
+        2
+      ]
+    },
+    "aligned_example": {
+      "mean_shape": [
+        2,
+        8
+      ],
+      "sample_shape": [
+        4,
+        2,
+        8
+      ]
+    },
+    "masked_example": {
+      "mean_shape": [
+        2,
+        10
+      ],
+      "sample_shape": [
+        4,
+        2,
+        10
+      ],
+      "cg_mean_max_abs": 3.406297498687039e-05
+    },
+    "fidelity_example": {
+      "mean_shape": [
+        3,
+        1
+      ],
+      "sample_shape": [
+        4,
+        3,
+        1
+      ]
+    }
+  }
+}

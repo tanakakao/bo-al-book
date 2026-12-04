@@ -1,0 +1,163 @@
+# ガウス過程回帰 {#sec-regression}
+
+**学習目標**　平均関数、カーネル、観測ノイズからGP回帰の同時分布を組み立て、条件付き分布を導く。複数候補の同時サンプル、将来の観測、平均関数による外挿を実装で確認する。
+
+## 事前分布を二つの見方でつくる {#sec-index-04-01}
+
+入力 $x\in\mathcal X$ の既知の特徴を $\phi(x)\in\mathbb R^p$ とします。$w\sim\mathcal N(0,\Lambda)$ のもとで $F_x=m_f(x)+\phi(x)^\mathsf T w$ と定めると、有限点の関数値は同じガウス重みの線形変換です。従って同時ガウスで、共分散は $k(x,z)=\phi(x)^\mathsf T\Lambda\phi(z)$ です。特徴行列を $\Phi\in\mathbb R^{n\times p}$ とすれば、関数値共分散は $\Phi\Lambda\Phi^\mathsf T$ です。これがベイズ線形回帰からの**重み空間**の見方です。
+
+**関数空間**の見方では、$m_f$ と共分散関数 $k_\theta$ で直接、任意の有限入力列 $X=(x_1,\ldots,x_n)$ に
+
+$$
+F_X\sim\mathcal N\bigl(m_f(X),K_{XX}\bigr),\qquad
+(K_{XX})_{ij}=k_\theta(x_i,x_j)
+$$ {#eq-gp-definition}
+
+を与えます。平均の成分と共分散ブロックは入力順に並べます。$k_\theta$ が対称で全ての有限集合でGram行列がPSDなら、並べ替えと周辺化が同じカーネルによる分布と一致します。これをガウス過程 $F\sim\mathcal{GP}(m_f,k_\theta)$ と呼びます。ベイズ線形回帰のカーネルも使えますし、有限個の特徴で表し切れない共分散関数も直接使えます [@rasmussen2006, 第2章]。
+
+一つの例はRBFカーネルです。入力距離をユークリッド距離とすると
+
+$$
+k_\theta(x,z)
+=s_f^2\exp\!\left(-\frac{\lVert x-z\rVert^2}{2\ell^2}\right).
+$$ {#eq-rbf}
+
+$\ell$ は長さ尺度で入力と同じ単位、$s_f$ は信号標準偏差で応答と同じ単位です。$k(x,x)=s_f^2$ が事前分散です。温度を $x=(T-140)/40$ に変換するなら、$\ell=0.22$ は元の温度尺度で8.8 °Cに相当します。この例のカーネルの妥当性や、観測を入れる前に滑らかさをどう選ぶかは第II部で掘り下げます。
+
+## 潜在値と観測値を同じ行列に入れる {#sec-index-04-02}
+
+$X\in\mathbb R^{n\times d}$ を学習入力、$\boldsymbol y\in\mathbb R^n$ を観測値、$X_\star\in\mathbb R^{n_\star\times d}$ を予測入力とします。以下ではハイパーパラメータは固定し、観測は $Y=F_X+\varepsilon$、$\varepsilon\sim\mathcal N(0,R)$ は $F$ と独立とします。同分散・独立なら $R=\tau^2 I_n$、既知の異なる観測分散なら $R=\operatorname{diag}(\tau_1^2,\ldots,\tau_n^2)$ です。以下の導出自体は適切な既知の $R$ で成立します。
+
+$$
+\begin{pmatrix}Y\\ F_\star\end{pmatrix}
+\sim\mathcal N\!\left(
+\begin{pmatrix}m_f(X)\\m_f(X_\star)\end{pmatrix},
+\begin{pmatrix}
+ C_y & K_{X\star}\\
+ K_{\star X} & K_{\star\star}
+\end{pmatrix}\right),
+\qquad C_y=K_{XX}+R .
+$$ {#eq-gp-joint}
+
+$R$ が観測ブロックだけに加わるのは、予測対象が潜在値 $F_\star$ で、訓練誤差がこれと独立だからです。$K_{X\star}$ は $n\times n_\star$、$K_{\star X}=K_{X\star}^\mathsf T$ です。$C_y$ がSPDと仮定し、@eq-gaussian-condition の $A=Y$、$B=F_\star$ に当てはめます。
+
+$$
+\begin{aligned}
+\mu_\star&=m_f(X_\star)+K_{\star X} C_y^{-1}\{\boldsymbol y-m_f(X)\},\\
+\Sigma_\star&=K_{\star\star}-K_{\star X}C_y^{-1}K_{X\star}.
+\end{aligned}
+$$ {#eq-gp-posterior}
+
+事後平均は、事前平均に観測残差の重み付き和を足した形です。重みは $K_{\star X}$ と $C_y$ の両方に依存します。近くに複数の観測があれば情報が重複するため、重みを単純にカーネル値の比にする必要はありません。右辺の減算は、固定したモデルのもとで観測により取り除かれた共分散を表します。行列として $K_{\star\star}-\Sigma_\star$ はPSDです。ただし、再学習で $\theta$ を更新した二つのモデル間には、同じ大小関係をそのまま当てはめられません。
+
+新しい観測 $Y_\star=F_\star+\varepsilon_\star$ に独立な正規ノイズを加え、その共分散を $R_\star$ とすれば、予測平均は $\mu_\star$、予測共分散は $\Sigma_\star+R_\star$ です。共通の計測誤差が学習と予測をまたぐ場合、@eq-gp-joint の交差ブロック自体が変わるため、将来観測だけに $R_\star$ を足す式の前提を見直します。
+
+## 第1巻の小例を検算する
+
+第1巻第4章の無次元の例で $X=(0,1)$、$\boldsymbol y=(1,-0.5)^\mathsf T$、$X_\star=(0.25,0.75)$、$m_f=0$、$\ell=0.5$、$s_f^2=1$、$\tau^2=0.1$ とします。$C_y$ の対角は1.1、非対角は $e^{-2}$ です。例えば $K_{X\star}$ の第1行は $(e^{-0.125},e^{-1.125})$ になります。式の2本の連立方程式を解くと、次の値になります。
+
+$$
+\mu_\star\simeq\begin{pmatrix}0.6780\\-0.1894\end{pmatrix},\qquad
+\Sigma_\star\simeq
+\begin{pmatrix}
+0.2489&0.1780\\
+0.1780&0.2489
+\end{pmatrix}.
+$$ {#eq-gp-small-example}
+
+対角成分の平方根は潜在標準偏差です。二点の周辺分布だけを別々にサンプリングすると非対角成分が落ち、差 $F_{0.25}-F_{0.75}$ の分散を約0.498と見積もります。同時事後では約0.142です。平均が同じでも、二候補の比較と差の分布が変わります。
+
+![二候補のサンプル。両パネルで周辺平均と分散は同じ設定。左は共分散を保ち、右は独立を仮定している。](figures/ch04_joint){#fig-gp-joint-samples width=96%}
+
+各点の95%区間は周辺分位点から計算できます。二点がともに個別の95%区間に入る確率は同時分布で決まり、95%に固定されません。区間の集合を関数全体の信用帯として使うなら、評価したい点集合または領域と、同時被覆の構成を定めます。
+
+## 元の単位で、平均と区間と外挿を比較する {#sec-index-04-04}
+
+第1巻の六つの処理温度で、実験教材に保存されていた合成観測値を使います。応答のMPa尺度は維持します。比較用に $\ell=0.22$、$s_f=10$ MPa、$\tau=2$ MPaを固定し、定数平均 $72.5$ MPaと線形平均 $70+5x$ MPaを用います。線形平均は外挿時の仮定を調べる教材用の選択です。
+
+| 正規化温度 $x$ | 元の温度 [°C] | 合成観測 [MPa] |
+|---:|---:|---:|
+| 0.05 | 142.0 | 77.925 |
+| 0.25 | 150.0 | 83.063 |
+| 0.43 | 157.2 | 80.243 |
+| 0.62 | 164.8 | 65.729 |
+| 0.86 | 174.4 | 62.272 |
+| 0.96 | 178.4 | 74.108 |
+
+: 第1巻第4章の合成材料データ。丸め前の値で計算する。 {#tbl-material-observations}
+
+| 変数 | 数式での形状 | Pythonの例 |
+|---|---|---|
+| 学習入力 $X$ | $n\times d$ | NumPy、GPyTorch、BoTorchとも本例では `[6, 1]` |
+| 観測値 $\boldsymbol y$ | 長さ $n$ | NumPy、GPyTorchは `[6]`、BoTorchの `train_Y` は `[6, 1]` |
+| 予測平均 $\mu_\star$ | 長さ $n_\star$ | BoTorchの単一出力の `posterior.mean` は `[n_star, 1]` |
+| 予測共分散 $\Sigma_\star$ | $n_\star\times n_\star$ | 多変量正規分布オブジェクトの `covariance_matrix` |
+
+: 単一出力・バッチ次元を持たない場合の数式とAPIの対応。 {#tbl-gp-shapes}
+
+```{.python .p2-check}
+import numpy as np
+from examples import (
+    MATERIAL_X, MATERIAL_Y, linear_material_mean, material_kernel,
+)
+from gp_basics import predict_gp
+
+query = np.array([[0.24], [0.50], [0.81]])
+prediction = predict_gp(
+    MATERIAL_X, MATERIAL_Y, query, material_kernel,
+    linear_material_mean, train_noise_var=4.0,
+    query_noise_var=np.array([4.0, 9.0, 4.0]),
+)
+np.testing.assert_allclose(
+    prediction.observation_cov - prediction.latent_cov,
+    np.diag([4.0, 9.0, 4.0]),
+)
+```
+
+@fig-gp-prediction の上段では、将来観測の予測区間が潜在強度の信用区間より広くなります。外側の幅は、固定したモデルが仮定した観測分散に基づきます。下段では観測範囲を離れるに従い、二つの予測がそれぞれの事前平均に近付こうとします。RBFの交差共分散が離れた入力で小さくなるからです。実際の温度域の外に描いた曲線は、モデルの外挿挙動を示します。外側で合成の潜在真値を描いていないのは、外挿性能をこの図だけで評価できないためです。事前平均が異なるとどこで予測が分かれるかを確認し、根拠が弱い外挿は別の試験で検証します。
+
+![上は合成材料データでの潜在信用区間と将来観測の予測区間。下は定数平均と線形平均での外挿。縦の鎖線は140–180 °Cの教材上の検討範囲。](figures/ch04_prediction){#fig-gp-prediction width=94%}
+
+## 新しい一件が予測をどう変えるか
+
+最初の学習データを条件に、ある温度の次の観測 $Y_a$ と、予測したい入力集合での潜在値 $F_\star$ の同時事後を考えます。$\bar y_a=\mathbb E[Y_a\mid\mathcal D]$、$v_a=\operatorname{Var}(Y_a\mid\mathcal D)>0$、$c_a=\operatorname{Cov}(F_\star,Y_a\mid\mathcal D)$ とします。実際に $y_a$ が得られた後の更新は、@sec-multivariate-normal 章 の条件付けをもう一度使うと
+
+$$
+\begin{aligned}
+\mu_\star^\mathrm{new}&=\mu_\star+c_a\frac{y_a-\bar y_a}{v_a},\\
+\Sigma_\star^\mathrm{new}&=\Sigma_\star-\frac{c_a c_a^\mathsf T}{v_a}.
+\end{aligned}
+$$ {#eq-gp-sequential}
+
+になります。$c_a$ の符号と大きさは、残差 $y_a-\bar y_a$ が予測の各成分へ伝わる向きと重みを表します。更新で減るのは行列として高々階数1です。平均の補正は実際の測定値に依存しますが、共分散の補正は測定値を見る前に計算できます。標準偏差の小さい測定ほど同じ交差共分散に対して情報が多く、将来測定のノイズが大きいと $v_a$ が増えて縮小量は減ります。ハイパーパラメータを測定後に更新する場合は、これは固定設定内の部分に対応します。
+
+この性質から、「次に観測してどこを詳しく知りたいか」を予測対象に入れた観測計画を考えられます。候補点の分散が大きくても、関心のある領域との交差共分散が小さければ、その領域の誤差はあまり減りません。既存点の近くでも将来観測の誤差を減らせる条件なら、どの点を反復するかを検討できます。本章は固定設定の計算までを扱い、実際の候補選択の比較は後の部で行います。
+
+## 重み空間に戻って検算する
+
+有限特徴の例で観測ノイズ $R$ と重み共分散 $\Lambda$ がSPDなら、$w$ の事後の精度行列は $\Lambda^{-1}+\Phi^\mathsf TR^{-1}\Phi$ です。観測残差 $r=\boldsymbol y-m_f(X)$ を使うと、事後平均はこの精度の逆を $\Phi^\mathsf TR^{-1}r$ に作用させたものです。対して関数空間で先に観測の共分散 $C_y=R+\Phi\Lambda\Phi^\mathsf T$ を求めれば、重みの平均への補正は $\Lambda\Phi^\mathsf TC_y^{-1}r$ です。後者に精度行列を左から掛けると $\Phi^\mathsf TR^{-1}r$ が得られ、両式が同じであることを確かめられます。予測点で特徴を評価し事後の重みを通せば、@eq-gp-posterior の予測と一致します。
+
+特徴が少数で観測件数が大きいときは、重み空間の方が小さい連立を解けます。カーネルを直接定めるモデルでは、次元 $p$ の有限特徴がそもそも得られない場合があります。近似特徴を使って計算量を落とす場合は、どの共分散と予測がどの程度変わったかを確認します。
+
+## ライブラリと比較して契約を確かめる
+
+参照Notebook N02では、同じカーネル・平均・観測分散でGPyTorchの `ExactGP` と照合します。評価モードのモデルに入力して潜在分布を得た後、尤度に将来の測定分散を明示して観測分布を作ります。BoTorchでは固定ノイズの `SingleTaskGP` を使い、平均・カーネルを明示して変換を外し、`posterior` の `observation_noise` に将来の測定分散を渡します。暗黙の標準化、デフォルトの事前分布、ノイズの扱いが違えば、同じクラス名でも演算を直接比較できません。標準ライブラリと最小実装の対応は、利用版の公開APIと実行で確認します [@gardner2018; @balandat2020]。
+
+| 作業 | NumPyとSciPy | GPyTorchまたはBoTorch |
+|---|---|---|
+| 固定モデルを構築 | 平均、RBF、測定分散を指定 | `ExactGP` または `SingleTaskGP` に同じ設定 |
+| 複数点の潜在値を予測 | 平均と共分散を構成 | 評価モードのモデル、または `posterior` |
+| 将来の測定を予測 | 潜在共分散に $R_\star$ を加える | 尤度に将来ノイズ、または `observation_noise` を渡す |
+| 同時軌跡を引く | 多変量正規から一括抽出 | 同じ事後の `rsample` |
+
+: ライブラリで同じ予測対象を取り出すときの対応。 {#tbl-posterior-api}
+
+密な直接法では $n$ 点の学習共分散を保持し、SPDならCholesky分解できます。同じ学習行列の分解を用いて複数予測点へ展開できます。必要な計算とメモリは @sec-numerical 章 で数え、固定値を学習する方法は @sec-marginal-likelihood 章 で説明します。
+
+**章のまとめ**　GP回帰は観測と未知の潜在値の同時ガウス分布を作り、観測で条件付けます。共分散の非対角要素には候補間の依存が残り、将来測定の予測には観測モデルを組み合わせます。
+
+## 章末演習
+
+1. **確認。** @eq-gp-small-example の二点をそれぞれ分散0.1の独立ノイズで再測定する場合、二観測の差の分散を求めてください。
+2. **操作。** N02で予測点を一つ重複させます。潜在値と独立な将来観測で、二つの出力の差を比較してください。
+3. **発展。** トレンドが物理的に飽和すると考える場合、どのような平均関数と検証点を用意すべきか提案してください。

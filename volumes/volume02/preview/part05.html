@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="tanakakao">
+
+<title>Pythonで学ぶベイズ最適化と能動学習</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="part05_files/libs/clipboard/clipboard.min.js"></script>
+<script src="part05_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="part05_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="part05_files/libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="part05_files/libs/quarto-html/popper.min.js"></script>
+<script src="part05_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="part05_files/libs/quarto-html/anchor.min.js"></script>
+<link href="part05_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="part05_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="part05_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="part05_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="part05_files/libs/bootstrap/bootstrap-a6070dd52fdcf1a0956bcf5c0d8c9c42.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="book.css">
+</head>
+
+<body class="quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">メインコンテンツにスキップ</a>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">目次</h2>
+   
+  <ul class="collapse">
+  <li><a href="#この部の読み方" id="toc-この部の読み方" class="nav-link active" data-scroll-target="#この部の読み方">この部の読み方</a></li>
+  <li><a href="#sec-mixed-composition" id="toc-sec-mixed-composition" class="nav-link" data-scroll-target="#sec-mixed-composition"><span class="header-section-number">22</span> 混合変数と組成</a>
+  <ul class="collapse">
+  <li><a href="#工程条件の近さを設計する" id="toc-工程条件の近さを設計する" class="nav-link" data-scroll-target="#工程条件の近さを設計する"><span class="header-section-number">22.1</span> 工程条件の近さを設計する</a></li>
+  <li><a href="#sec-index-22-02" id="toc-sec-index-22-02" class="nav-link" data-scroll-target="#sec-index-22-02"><span class="header-section-number">22.2</span> 集合上の共分散を導く</a></li>
+  <li><a href="#sec-index-22-03" id="toc-sec-index-22-03" class="nav-link" data-scroll-target="#sec-index-22-03"><span class="header-section-number">22.3</span> 和と積で情報を共有する</a></li>
+  <li><a href="#sec-index-22-04" id="toc-sec-index-22-04" class="nav-link" data-scroll-target="#sec-index-22-04"><span class="header-section-number">22.4</span> 組成の単体と対数比</a></li>
+  <li><a href="#予測を実施可能な条件につなぐ" id="toc-予測を実施可能な条件につなぐ" class="nav-link" data-scroll-target="#予測を実施可能な条件につなぐ"><span class="header-section-number">22.5</span> 予測を実施可能な条件につなぐ</a></li>
+  <li><a href="#章末演習" id="toc-章末演習" class="nav-link" data-scroll-target="#章末演習"><span class="header-section-number">22.6</span> 章末演習</a></li>
+  </ul></li>
+  <li><a href="#sec-high-dimensional-gp" id="toc-sec-high-dimensional-gp" class="nav-link" data-scroll-target="#sec-high-dimensional-gp"><span class="header-section-number">23</span> 高次元GPの前提</a>
+  <ul class="collapse">
+  <li><a href="#距離の集中とカーネル" id="toc-距離の集中とカーネル" class="nav-link" data-scroll-target="#距離の集中とカーネル"><span class="header-section-number">23.1</span> 距離の集中とカーネル</a></li>
+  <li><a href="#有効次元を仮定まで言い換える" id="toc-有効次元を仮定まで言い換える" class="nav-link" data-scroll-target="#有効次元を仮定まで言い換える"><span class="header-section-number">23.2</span> 「有効次元」を仮定まで言い換える</a></li>
+  <li><a href="#sec-index-23-03" id="toc-sec-index-23-03" class="nav-link" data-scroll-target="#sec-index-23-03"><span class="header-section-number">23.3</span> ARDと相関のある入力</a></li>
+  <li><a href="#予測分布をどこで検証するか" id="toc-予測分布をどこで検証するか" class="nav-link" data-scroll-target="#予測分布をどこで検証するか"><span class="header-section-number">23.4</span> 予測分布をどこで検証するか</a></li>
+  <li><a href="#章末演習-1" id="toc-章末演習-1" class="nav-link" data-scroll-target="#章末演習-1"><span class="header-section-number">23.5</span> 章末演習</a></li>
+  </ul></li>
+  <li><a href="#sec-linear-reduction" id="toc-sec-linear-reduction" class="nav-link" data-scroll-target="#sec-linear-reduction"><span class="header-section-number">24</span> 線形次元削減</a>
+  <ul class="collapse">
+  <li><a href="#射影した入力上でガウス過程を定義する" id="toc-射影した入力上でガウス過程を定義する" class="nav-link" data-scroll-target="#射影した入力上でガウス過程を定義する"><span class="header-section-number">24.1</span> 射影した入力上でガウス過程を定義する</a></li>
+  <li><a href="#sec-index-24-02" id="toc-sec-index-24-02" class="nav-link" data-scroll-target="#sec-index-24-02"><span class="header-section-number">24.2</span> PCAは入力の再構成を最適化する</a></li>
+  <li><a href="#sec-index-24-03" id="toc-sec-index-24-03" class="nav-link" data-scroll-target="#sec-index-24-03"><span class="header-section-number">24.3</span> PLSは応答と共に変わる方向を探す</a></li>
+  <li><a href="#ランダム射影と距離の近似" id="toc-ランダム射影と距離の近似" class="nav-link" data-scroll-target="#ランダム射影と距離の近似"><span class="header-section-number">24.4</span> ランダム射影と距離の近似</a></li>
+  <li><a href="#sec-index-24-05" id="toc-sec-index-24-05" class="nav-link" data-scroll-target="#sec-index-24-05"><span class="header-section-number">24.5</span> Active Subspaceは微分の二乗を使う</a></li>
+  <li><a href="#合成データで応答方向の損失を測る" id="toc-合成データで応答方向の損失を測る" class="nav-link" data-scroll-target="#合成データで応答方向の損失を測る"><span class="header-section-number">24.6</span> 合成データで応答方向の損失を測る</a></li>
+  <li><a href="#corn-nirの水分予測" id="toc-corn-nirの水分予測" class="nav-link" data-scroll-target="#corn-nirの水分予測"><span class="header-section-number">24.7</span> Corn NIRの水分予測</a></li>
+  <li><a href="#章末演習-2" id="toc-章末演習-2" class="nav-link" data-scroll-target="#章末演習-2"><span class="header-section-number">24.8</span> 章末演習</a></li>
+  </ul></li>
+  <li><a href="#sec-sparse-prior" id="toc-sec-sparse-prior" class="nav-link" data-scroll-target="#sec-sparse-prior"><span class="header-section-number">25</span> 疎な事前分布と高次元推論</a>
+  <ul class="collapse">
+  <li><a href="#大域局所の縮小" id="toc-大域局所の縮小" class="nav-link" data-scroll-target="#大域局所の縮小"><span class="header-section-number">25.1</span> 大域・局所の縮小</a></li>
+  <li><a href="#sec-index-25-02" id="toc-sec-index-25-02" class="nav-link" data-scroll-target="#sec-index-25-02"><span class="header-section-number">25.2</span> SAASは逆二乗長さ尺度に事前を置く</a></li>
+  <li><a href="#事後積分と有限求積による照合" id="toc-事後積分と有限求積による照合" class="nav-link" data-scroll-target="#事後積分と有限求積による照合"><span class="header-section-number">25.3</span> 事後積分と有限求積による照合</a></li>
+  <li><a href="#sec-index-25-04" id="toc-sec-index-25-04" class="nav-link" data-scroll-target="#sec-index-25-04"><span class="header-section-number">25.4</span> MAPの座標と推定対象</a></li>
+  <li><a href="#軸疎の仮定が外れる場合" id="toc-軸疎の仮定が外れる場合" class="nav-link" data-scroll-target="#軸疎の仮定が外れる場合"><span class="header-section-number">25.5</span> 軸疎の仮定が外れる場合</a></li>
+  <li><a href="#章末演習-3" id="toc-章末演習-3" class="nav-link" data-scroll-target="#章末演習-3"><span class="header-section-number">25.6</span> 章末演習</a></li>
+  </ul></li>
+  <li><a href="#sec-nonlinear-reduction" id="toc-sec-nonlinear-reduction" class="nav-link" data-scroll-target="#sec-nonlinear-reduction"><span class="header-section-number">26</span> 非線形次元削減と潜在表現</a>
+  <ul class="collapse">
+  <li><a href="#入力の形が曲がっている場合" id="toc-入力の形が曲がっている場合" class="nav-link" data-scroll-target="#入力の形が曲がっている場合"><span class="header-section-number">26.1</span> 入力の形が曲がっている場合</a></li>
+  <li><a href="#オートエンコーダと再構成損失" id="toc-オートエンコーダと再構成損失" class="nav-link" data-scroll-target="#オートエンコーダと再構成損失"><span class="header-section-number">26.2</span> オートエンコーダと再構成損失</a></li>
+  <li><a href="#sec-index-26-03" id="toc-sec-index-26-03" class="nav-link" data-scroll-target="#sec-index-26-03"><span class="header-section-number">26.3</span> VAEは潜在を確率変数として扱う</a></li>
+  <li><a href="#sec-index-26-04" id="toc-sec-index-26-04" class="nav-link" data-scroll-target="#sec-index-26-04"><span class="header-section-number">26.4</span> GP-LVMは入力を生成するGPを使う</a></li>
+  <li><a href="#再構成できても応答を予測できない例" id="toc-再構成できても応答を予測できない例" class="nav-link" data-scroll-target="#再構成できても応答を予測できない例"><span class="header-section-number">26.5</span> 再構成できても応答を予測できない例</a></li>
+  <li><a href="#sec-index-26-06" id="toc-sec-index-26-06" class="nav-link" data-scroll-target="#sec-index-26-06"><span class="header-section-number">26.6</span> REMBO・ALEBOの埋め込みの考え方</a></li>
+  <li><a href="#章末演習-4" id="toc-章末演習-4" class="nav-link" data-scroll-target="#章末演習-4"><span class="header-section-number">26.7</span> 章末演習</a></li>
+  </ul></li>
+  <li><a href="#第v部の演習の解答例用語" id="toc-第v部の演習の解答例用語" class="nav-link" data-scroll-target="#第v部の演習の解答例用語">第V部の演習の解答例・用語</a>
+  <ul class="collapse">
+  <li><a href="#第22章の解答例" id="toc-第22章の解答例" class="nav-link" data-scroll-target="#第22章の解答例">第22章の解答例</a></li>
+  <li><a href="#第23章の解答例" id="toc-第23章の解答例" class="nav-link" data-scroll-target="#第23章の解答例">第23章の解答例</a></li>
+  <li><a href="#第24章の解答例" id="toc-第24章の解答例" class="nav-link" data-scroll-target="#第24章の解答例">第24章の解答例</a></li>
+  <li><a href="#第25章の解答例" id="toc-第25章の解答例" class="nav-link" data-scroll-target="#第25章の解答例">第25章の解答例</a></li>
+  <li><a href="#第26章の解答例" id="toc-第26章の解答例" class="nav-link" data-scroll-target="#第26章の解答例">第26章の解答例</a></li>
+  <li><a href="#用語と記号" id="toc-用語と記号" class="nav-link" data-scroll-target="#用語と記号">用語と記号</a></li>
+  </ul></li>
+  <li><a href="#参考文献" id="toc-参考文献" class="nav-link" data-scroll-target="#参考文献">参考文献</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>その他のフォーマット</h2><ul><li><a href="part05.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+</div>
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Pythonで学ぶベイズ最適化と能動学習</h1>
+<p class="subtitle lead">第2巻　ガウス過程と確率的モデリング｜第V部　構造化入力</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">作者</div>
+    <div class="quarto-title-meta-contents">
+             <p>tanakakao </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">公開</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">2026年12月2日</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="この部の読み方" class="level1 unnumbered">
+<h1 class="unnumbered">この部の読み方</h1>
+<p>材料の配合やスペクトルのように、入力の列数が多く、一部の列には順序や総和などの制約がある問題を扱います。入力表現と共分散の設計から始め、どの方向に応答の信号があるかを調べます。次に、線形射影、疎な事前分布、非線形表現を比べ、予測分布を点検します。ガウス過程回帰の条件付き正規分布と、対数周辺尤度の基礎を前提とします。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>読みたい内容</th>
+<th>章</th>
+<th>実習</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>カテゴリと配合比の近さ</td>
+<td>第22章</td>
+<td>N13</td>
+</tr>
+<tr class="even">
+<td>距離集中と相関入力の識別性</td>
+<td>第23章</td>
+<td>N13</td>
+</tr>
+<tr class="odd">
+<td>線形射影と実測スペクトル</td>
+<td>第24章</td>
+<td>N14</td>
+</tr>
+<tr class="even">
+<td>疎な事前と完全ベイズ・MAP</td>
+<td>第25章</td>
+<td>N15</td>
+</tr>
+<tr class="odd">
+<td>AE・VAE・GP-LVMと逆写像</td>
+<td>第26章</td>
+<td>N15</td>
+</tr>
+</tbody>
+</table>
+<p>E05では同じ学習・保留条件でモデルを比較します。合成では真値へのRMSEと観測への確率評価を分け、実測では保留観測との比較に限ります。点別予測区間の被覆、幅、NLPD、CRPSを合わせて確認します。</p>
+</section>
+<section id="sec-mixed-composition" class="level1" data-number="22">
+<h1 data-number="22"><span class="header-section-number">22</span> 混合変数と組成</h1>
+<p><strong>学習目標</strong>　連続量、整数、順序水準、名義カテゴリ、組成の違いをカーネルへ反映する。ラベルを付け替えた予測と、組成の対数比を検算する。</p>
+<section id="工程条件の近さを設計する" class="level2" data-number="22.1">
+<h2 data-number="22.1" class="anchored" data-anchor-id="工程条件の近さを設計する"><span class="header-section-number">22.1</span> 工程条件の近さを設計する</h2>
+<p>熱処理の温度は連続量、洗浄回数は整数、薬剤の種類は名義カテゴリです。処理の弱・中・強には順序があり、配合比には総和制約があります。どれも数値で記録できますが、引き算に意味があるかは変数ごとに決まります。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>入力</th>
+<th>隣接に関する仮定</th>
+<th>カーネルと入力集合</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>温度［°C］</td>
+<td>差が工程条件の差に対応</td>
+<td>スケールを調整したMatérnなど</td>
+</tr>
+<tr class="even">
+<td>洗浄回数［回］</td>
+<td>一回の差に意味がある</td>
+<td>整数格子で数値核を評価</td>
+</tr>
+<tr class="odd">
+<td>弱・中・強</td>
+<td>順序があり、刻み幅は未知</td>
+<td>物理量による配置、順序制約付き座標</td>
+</tr>
+<tr class="even">
+<td>薬剤の種類</td>
+<td>一致または性質に基づく類似性</td>
+<td>指示核、Hamming、PSDなカテゴリ共分散</td>
+</tr>
+<tr class="odd">
+<td>配合比</td>
+<td>三つの比率で自由度は二つ</td>
+<td>単体の候補、対数比、成分有無</td>
+</tr>
+</tbody>
+</table>
+<p>整数を数値核で扱うと、0回と1回の差を1回と2回の差と比べられます。初回洗浄だけ条件が変わるなら、洗浄の有無を別に表現できます。順序変数を <span class="math inline">\(0,1,2\)</span> で表すと、隣接差を等しいと仮定します。刻み幅が不明な場合は、例えば <span class="math inline">\(0=s_1&lt;s_2&lt;\cdots&lt;s_L=1\)</span> を満たす座標を推定します。尺度を固定しないと、位置の間隔とカーネルの長さ尺度を同時に伸ばしても同じ距離比になるため、学習から両方を識別できません。</p>
+</section>
+<section id="sec-index-22-02" class="level2" data-number="22.2">
+<h2 data-number="22.2" class="anchored" data-anchor-id="sec-index-22-02"><span class="header-section-number">22.2</span> 集合上の共分散を導く</h2>
+<p>名義カテゴリを <span class="math inline">\(c\in\{1,\ldots,L\}\)</span> とします。一致を示す <span class="math inline">\(\delta(c,c')\)</span> は指示ベクトル <span class="math inline">\(e_c\)</span> と <span class="math inline">\(e_{c'}\)</span> の内積なので正半定値です。単一カテゴリ列のHamming核を</p>
+<p><span id="eq-p6-hamming"><span class="math display">\[
+k_H(c,c')=\exp\{-\lambda\mathbf 1(c\ne c')\},
+\qquad \lambda\ge0
+\tag{22.1}\]</span></span></p>
+<p>と書きます。<span class="math inline">\(\eta=\exp(-\lambda)\)</span> とすれば <span class="math inline">\(k_H=\eta+(1-\eta)\delta(c,c')\)</span> です。定数核と指示核の非負和なので有効な共分散です。複数列の重み付き不一致の和を指数の中に入れると、列ごとのHamming核の積になります。大きな <span class="math inline">\(\lambda\)</span> は異水準間の共有を小さくします。</p>
+<p>全水準を残したone-hotなら <span class="math inline">\(\|e_c-e_{c'}\|^2=2\mathbf 1(c\ne c')\)</span> なので、等方RBFは上と同じ形です。基準水準を表す列を落とすと、その水準から他の水準までの距離二乗は1、他水準同士は2になります。カテゴリの記述子 <span class="math inline">\(a(c)\)</span> があれば <span class="math inline">\(k_a(a(c),a(c'))\)</span> を使えます。水準間の共分散を学習する方法として、<span class="math inline">\(B=UU^\mathsf T\)</span> の成分 <span class="math inline">\(B_{cc'}\)</span> を使う考え方もあります。少量データでは水準間の相関が識別しにくいので、外部記述子、因子の階数、保留水準を決めます。</p>
+</section>
+<section id="sec-index-22-03" class="level2" data-number="22.3">
+<h2 data-number="22.3" class="anchored" data-anchor-id="sec-index-22-03"><span class="header-section-number">22.3</span> 和と積で情報を共有する</h2>
+<p>数値入力を <span class="math inline">\(u\)</span>、カテゴリを <span class="math inline">\(c\)</span> とし、<span class="math inline">\(\alpha,\beta,\gamma\ge0\)</span> のとき、</p>
+<p><span id="eq-p6-mixed"><span class="math display">\[
+k((u,c),(u',c'))=\alpha k_u(u,u')+\beta k_H(c,c')
+                  +\gamma k_u(u,u')k_H(c,c')
+\tag{22.2}\]</span></span></p>
+<p>は有効なカーネルです。第一項が全水準の共通曲線、第二項が水準ごとの基準差、第三項がカテゴリごとに変わる数値入力の応答を表します。積項にも <span class="math inline">\(k_H\)</span> が入るので、<span class="math inline">\(\eta&gt;0\)</span> なら水準間で相互作用を部分的に共有します <span class="citation" data-cites="ru2020">(<a href="#ref-ru2020" role="doc-biblioref">Ru ほか 2020年</a>)</span>。</p>
+<p>同じ一対一のラベル置換を学習点と評価点へ適用すると、一致関係が保たれます。学習Gram、評価Gram、交差共分散が変わらないので、同じ平均とノイズのもとで同時事後は不変です。整数コードの差を使うRBFでは、<span class="math inline">\((0,1)\)</span> が <span class="math inline">\((2,0)\)</span> に変わると距離二乗が1から4になります。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python p6-check code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> input_experiments <span class="im">import</span> mixed_design, mixed_predictions</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>out <span class="op">=</span> mixed_predictions(mixed_design(<span class="dv">610</span>))</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>a, b <span class="op">=</span> out[<span class="st">"mixed"</span>], out[<span class="st">"mixed-relabel"</span>]</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>np.testing.assert_array_equal(a.mean, b.mean)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>np.testing.assert_array_equal(a.latent_cov, b.latent_cov)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.<span class="bu">max</span>(<span class="bu">abs</span>(out[<span class="st">"integer-code"</span>].mean</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>                  <span class="op">-</span> out[<span class="st">"integer-relabel"</span>].mean)) <span class="op">&gt;</span> <span class="fl">.05</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="fig-p6-mixed" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-p6-mixed-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/ch22_mixed.svg" class="img-fluid figure-img" style="width:94.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-p6-mixed-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;22.1: 三水準の合成実験で、水準1の保留点の予測平均をラベル変更の前後で比較。対角線は完全な一致。
+</figcaption>
+</figure>
+</div>
+<p>E05は連続量、水準を五つに離散化した回数、名義三水準を用い、乱数種ごとに同じ学習54件と保留90件を評価します。整数コードの並びによっては特定の指標が改善します。その距離を工程知識で説明できるかを調べます。N13ではBoTorchの公開モデルにも数値列とカテゴリ列を渡し、複数点の同時事後を求めます。ライブラリの学習済みモデルは、この節の固定係数と別の比較です。</p>
+</section>
+<section id="sec-index-22-04" class="level2" data-number="22.4">
+<h2 data-number="22.4" class="anchored" data-anchor-id="sec-index-22-04"><span class="header-section-number">22.4</span> 組成の単体と対数比</h2>
+<p>成分 <span class="math inline">\(c_i&gt;0\)</span> かつ <span class="math inline">\(\sum_i c_i=1\)</span> の組成 <span class="math inline">\(c\)</span> を考えます。各比率を独立に増減すると総和制約が崩れ、共分散も冗長な列を含みます。総投入量と比率の両方が物性に作用する仮説では、総量と組成を別の変数にします <span class="citation" data-cites="aitchison1982">(<a href="#ref-aitchison1982" role="doc-biblioref">Aitchison 1982年</a>)</span>。</p>
+<p>中心化対数比を <span class="math inline">\(r_i(c)=\log c_i-D^{-1}\sum_j\log c_j\)</span> とします。<span class="math inline">\(r\)</span> の総和は0で、<span class="math inline">\(D-1\)</span> 自由度です。行が正規直交で <span class="math inline">\(H\boldsymbol 1=0\)</span> となる <span class="math inline">\(H\in\mathbb R^{(D-1)\times D}\)</span> を使う等長対数比（ILR）は</p>
+<p><span id="eq-p6-ilr"><span class="math display">\[
+z=H\log c,\qquad
+c_i=\frac{\exp((H^\mathsf Tz)_i)}
+          {\sum_j\exp((H^\mathsf Tz)_j)}
+\tag{22.3}\]</span></span></p>
+<p>です。<span class="math inline">\(H^\mathsf T H\)</span> は総和0部分空間への直交射影です。従って <span class="math inline">\(\|H\log c-H\log c'\|=\|r(c)-r(c')\|\)</span> です。逆変換では指数を取って正規化すると、元の比率が得られます。三成分の一例は <span class="math inline">\(\log(c_1/c_2)/\sqrt2\)</span> と <span class="math inline">\(\log(c_1c_2/c_3^2)/\sqrt6\)</span> です。等方核は基底の直交回転に不変で、ARDの各尺度は採用した成分対比に依存します <span class="citation" data-cites="egozcue2003">(<a href="#ref-egozcue2003" role="doc-biblioref">Egozcue ほか 2003年</a>)</span>。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python p6-check code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> structured_inputs <span class="im">import</span> ilr, inverse_ilr</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>fractions <span class="op">=</span> np.array([[<span class="fl">.20</span>, <span class="fl">.30</span>, <span class="fl">.50</span>], [<span class="fl">.46</span>, <span class="fl">.42</span>, <span class="fl">.12</span>]])</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>coordinates <span class="op">=</span> ilr(fractions)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> coordinates.shape <span class="op">==</span> (<span class="dv">2</span>, <span class="dv">2</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(inverse_ilr(coordinates), fractions)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="fig-p6-ilr" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-p6-ilr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/ch22_composition.svg" class="img-fluid figure-img" style="width:90.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-p6-ilr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;22.2: 同じ四組成を単体（左）とILR座標（右）で表す。成分Aの少ない点4は、対数比の座標で離れる。
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="予測を実施可能な条件につなぐ" class="level2" data-number="22.5">
+<h2 data-number="22.5" class="anchored" data-anchor-id="予測を実施可能な条件につなぐ"><span class="header-section-number">22.5</span> 予測を実施可能な条件につなぐ</h2>
+<p>逆ILRで正の総和1は満たせます。実験機の最小秤量、成分上限、禁止組合せは元尺度で評価します。刻みを丸める場合は、例えば投入量を整数ロットで表し、丸め後の合計と元の候補点の予測を照合します。</p>
+<p>ゼロには検出限界未満と処方上の不使用があります。前者は観測機構に沿った補完や感度分析、後者は単体の面や成分有無を使う表現を検討します。任意の微小定数への置換では、その値が距離を支配することがあります。未知カテゴリは符号を割り当ててもその物性が推定できたわけではなく、未観測水準の事前共分散をどう設定したかに依存します。既知の水準の補間と、水準全体を保留した転移試験を使い分けます。</p>
+<p><strong>章のまとめ</strong>　入力の符号と共分散の仮定を対応付けます。ラベル置換、物理単位、組成の逆変換、候補の実行可能性を個別に点検できます。</p>
+</section>
+<section id="章末演習" class="level2" data-number="22.6">
+<h2 data-number="22.6" class="anchored" data-anchor-id="章末演習"><span class="header-section-number">22.6</span> 章末演習</h2>
+<ol type="1">
+<li>基準水準を省いた三水準one-hotで、各点対の距離二乗を求めてください。</li>
+<li>N13のカテゴリの符号を付け替え、同時予測の共分散を比較してください。</li>
+<li>各成分の下限0.15を持つ組成で、ILRから逆変換した候補をどう選別しますか。</li>
+</ol>
+</section>
+</section>
+<section id="sec-high-dimensional-gp" class="level1" data-number="23">
+<h1 data-number="23"><span class="header-section-number">23</span> 高次元GPの前提</h1>
+<p><strong>学習目標</strong>　次元と距離の関係を導く。軸疎、回転した部分空間、加法を区別し、強い入力相関下でARDを診断する。</p>
+<section id="距離の集中とカーネル" class="level2" data-number="23.1">
+<h2 data-number="23.1" class="anchored" data-anchor-id="距離の集中とカーネル"><span class="header-section-number">23.1</span> 距離の集中とカーネル</h2>
+<p>各軸を5段階にした格子は <span class="math inline">\(d\)</span> 次元で <span class="math inline">\(5^d\)</span> 点を持ちます。単位立方体の内部で一辺 <span class="math inline">\(h\)</span> の箱が占める体積は <span class="math inline">\(h^d\)</span> です。独立した各軸で同時に近い標本を得るのは急速に難しくなります。</p>
+<p>独立な <span class="math inline">\(X,Z\sim\mathrm U([0,1]^d)\)</span> について、<span class="math inline">\(U=X_1-Z_1\)</span> が <span class="math inline">\([-1,1]\)</span> 上で密度 <span class="math inline">\(1-|u|\)</span> を持ちます。従って <span class="math inline">\(\mathbb E[U^2]=2\int_0^1 u^2(1-u)du=1/6\)</span>、<span class="math inline">\(\mathbb E[U^4]=1/15\)</span> です。軸ごとの独立性より、<span class="math inline">\(D^2=\|X-Z\|^2\)</span> では</p>
+<p><span id="eq-p6-concentration"><span class="math display">\[
+\mathbb E[D^2]=\frac d6,\qquad
+\operatorname{Var}(D^2)=\frac{7d}{180},\qquad
+\frac{\operatorname{sd}(D^2)}{\mathbb E[D^2]}=\sqrt{\frac{7}{5d}}.
+\tag{23.1}\]</span></span></p>
+<p>二乗距離の相対的なばらつきは減りますが、絶対的な標準偏差は <span class="math inline">\(\sqrt d\)</span> に比例します。RBFの長さ尺度 <span class="math inline">\(\ell\)</span> を固定した場合、距離が平均に近い点対の事前相関は <span class="math inline">\(\exp(-d/(12\ell^2))\)</span> 程度です。<span class="math inline">\(\ell^2\)</span> を <span class="math inline">\(d\)</span> に比例させると典型的相関は保ちやすく、一軸の変化の寄与は小さくなります。相関入力、非一様分布、非等方の尺度では、この例の数値をそのまま使えません。最近傍までの距離とカーネル相関の実測値も確認します。</p>
+<div id="fig-p6-distance" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-p6-distance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/ch23_concentration.svg" class="img-fluid figure-img" style="width:94.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-p6-distance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;23.1: 独立一様分布の2,500点対。左は二乗距離の変動係数、右は長さ尺度0.4のRBF相関の中央値。
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="有効次元を仮定まで言い換える" class="level2" data-number="23.2">
+<h2 data-number="23.2" class="anchored" data-anchor-id="有効次元を仮定まで言い換える"><span class="header-section-number">23.2</span> 「有効次元」を仮定まで言い換える</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>構造</th>
+<th>応答例</th>
+<th>モデル化</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>軸疎</td>
+<td><span class="math inline">\(g(x_1,x_3)\)</span></td>
+<td>元の列に対する軸選択、疎な距離重み</td>
+</tr>
+<tr class="even">
+<td>回転した部分空間</td>
+<td><span class="math inline">\(g(d^{-1/2}\sum_jx_j)\)</span></td>
+<td>線形射影、勾配の部分空間</td>
+</tr>
+<tr class="odd">
+<td>低次数の加法・交互作用</td>
+<td><span class="math inline">\(\sum_j g_j(x_j)+g_{12}(x_1,x_2)\)</span></td>
+<td>和と少数の積</td>
+</tr>
+<tr class="even">
+<td>観測が低次元多様体上にある</td>
+<td>連動した工程条件や測定波形</td>
+<td>制約座標、潜在表現</td>
+</tr>
+</tbody>
+</table>
+<p>第一と第二の差は、学ぶ方向が元の軸に沿うかです。全列が応答に関わっても、線形結合一つで説明できる場合があります。第三では各成分が一次元でも、全体を一方向に写せるとは限りません。第四は入力の分布についての性質で、応答に必要な方向とは別です。</p>
+<p>加法GPで各成分を独立に置くと <span class="math inline">\(k(x,z)=\sum_j k_j(x_j,z_j)\)</span> になります。観測が少ない状況で軸の効果を共有できますが、重要な効果が交互作用に集中すると不足します。例えば <span class="math inline">\(f=x_1x_2\)</span> で平均0の独立入力なら <span class="math inline">\(\mathbb E[f\mid x_j]=0\)</span> で、加法射影の主効果には信号がありません。少数の積核を加える場合は、主効果を中心化する条件と、交互作用を同定できる組合せの観測を検討します <span class="citation" data-cites="duvenaud2011">(<a href="#ref-duvenaud2011" role="doc-biblioref">Duvenaud ほか 2011年</a>)</span>。</p>
+</section>
+<section id="sec-index-23-03" class="level2" data-number="23.3">
+<h2 data-number="23.3" class="anchored" data-anchor-id="sec-index-23-03"><span class="header-section-number">23.3</span> ARDと相関のある入力</h2>
+<p>RBFの軸別逆二乗長さ尺度を <span class="math inline">\(\rho_j=\ell_j^{-2}\ge0\)</span> と書くと、</p>
+<p><span id="eq-p6-ard"><span class="math display">\[
+k(x,z)=s_f^2\exp\!\left[-\frac12
+            \sum_{j=1}^d\rho_j(x_j-z_j)^2\right].
+\tag{23.2}\]</span></span></p>
+<p><span class="math inline">\(\rho_j=0\)</span> はその軸によらないモデルの極限です。<span class="math inline">\(x'_j=ax_j\)</span> と換算した場合、同じカーネルの重みは <span class="math inline">\(\rho'_j=\rho_j/a^2\)</span> です。推定尺度を軸間で比較する前に、単位と前処理を明記します。短い尺度は、他の軸を固定したときのGPの相関が速く下がることを意味します。</p>
+<p>学習条件が <span class="math inline">\(x_2=x_1\)</span> の直線上なら、学習Gramは <span class="math inline">\(\rho_1+\rho_2\)</span> だけで決まります。二つの重みを入れ替えても同じ観測モデルで尤度が一致します。評価点が <span class="math inline">\(x_2=0\)</span> の断面にあると交差共分散は一般に異なるため、予測が変わります。観測データの統計的な識別性と、どちらの要因が実際に応答を生むかという実験上の問いを区別します。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python p6-check code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> input_experiments <span class="im">import</span> proxy_example</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>train, query, kernels, outcomes <span class="op">=</span> proxy_example()</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>np.testing.assert_array_equal(kernels[<span class="dv">0</span>](train, train),</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>                              kernels[<span class="dv">1</span>](train, train))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.<span class="bu">max</span>(<span class="bu">abs</span>(outcomes[<span class="dv">0</span>].mean <span class="op">-</span> outcomes[<span class="dv">1</span>].mean)) <span class="op">&gt;</span> <span class="fl">.9</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="fig-p6-proxy" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-p6-proxy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/ch23_proxy.svg" class="img-fluid figure-img" style="width:94.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-p6-proxy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;23.2: 完全に連動する二軸。左は学習条件と評価断面、右は学習Gramが等しい二つのGPの予測平均。
+</figcaption>
+</figure>
+</div>
+<p>ほぼ共線という状況では、複数初期値の尤度が似たまま軸尺度が変わることがあります。シード、ブートストラップ、変数群を落とした対照を使います。相関が異なる設備条件を取得できる場合は、その条件を保留して予測を比べます。運用上動かせない軸に沿った外挿は、感度を仮定した参考として扱います。</p>
+</section>
+<section id="予測分布をどこで検証するか" class="level2" data-number="23.4">
+<h2 data-number="23.4" class="anchored" data-anchor-id="予測分布をどこで検証するか"><span class="header-section-number">23.4</span> 予測分布をどこで検証するか</h2>
+<p>交差共分散が一様に小さいと、平均と分散は事前へ近付きます。小さい信号分散の事前を使えば、高次元でも区間が広いとは限りません。長い尺度は未観測方向へ情報を強く共有し、過度に狭い区間を与えることがあります。固定テストで、RMSEに加え、観測のNLPD、CRPS、点別区間の被覆、平均幅を調べます。実験域・組成帯・設備・時期に応じた分割も想定します。</p>
+<p>E05は同じ12次元で、軸1と4だけが応答に効く例と、全軸の符号付き方向および二乗項が効く例を比較します。前者で妥当な疎性が後者に合うかは <a href="#sec-sparse-prior" class="quarto-xref">第&nbsp;25</a> で確認します。ベイズ最適化や能動学習で未観測の方向を調べる場合、学習域内での平均誤差だけでなく、候補間の共分散の仮定が重要です。</p>
+<p><strong>章のまとめ</strong>　入力の幾何と応答の方向を点検してから、距離の尺度と低次元構造を選びます。ARDの適合が安定していても、比較域外の変数効果は別に評価します。</p>
+</section>
+<section id="章末演習-1" class="level2" data-number="23.5">
+<h2 data-number="23.5" class="anchored" data-anchor-id="章末演習-1"><span class="header-section-number">23.5</span> 章末演習</h2>
+<ol type="1">
+<li>同じ点対について、RBFの <span class="math inline">\(\ell^2\)</span> を二倍にしたときの相関を求めてください。</li>
+<li>訓練点が <span class="math inline">\(x_2=ax_1\)</span> を満たす場合、学習Gramはどの重みの組に依存しますか。</li>
+<li>応答が <span class="math inline">\(g(x_1+x_2)\)</span> のとき、軸削除、加法、線形射影の仮定を比較してください。</li>
+</ol>
+</section>
+</section>
+<section id="sec-linear-reduction" class="level1" data-number="24">
+<h1 data-number="24"><span class="header-section-number">24</span> 線形次元削減</h1>
+<p><strong>学習目標</strong>　PCA、PLS、ランダム射影、Active Subspaceが保存する量を説明する。分割内で写像を学習し、低分散の信号と実測スペクトルを比べる。</p>
+<section id="射影した入力上でガウス過程を定義する" class="level2" data-number="24.1">
+<h2 data-number="24.1" class="anchored" data-anchor-id="射影した入力上でガウス過程を定義する"><span class="header-section-number">24.1</span> 射影した入力上でガウス過程を定義する</h2>
+<p><span class="math inline">\(x\in\mathbb R^d\)</span> を <span class="math inline">\(z=W^\mathsf T(x-\bar x)\in\mathbb R^r\)</span> に写します。<span class="math inline">\(\bar x\)</span> は訓練平均、<span class="math inline">\(W\in\mathbb R^{d\times r}\)</span> は射影係数です。低次元のカーネル <span class="math inline">\(k_z\)</span> から元空間での有効な共分散を構成できます。</p>
+<p><span id="eq-p6-projected"><span class="math display">\[
+k_x(x,x')=k_z(W^\mathsf T(x-\bar x),W^\mathsf T(x'-\bar x)).
+\tag{24.1}\]</span></span></p>
+<p>任意の入力集合のGramは、写像後の点に対する <span class="math inline">\(k_z\)</span> のGramそのものです。等方RBFの距離は <span class="math inline">\((x-x')^\mathsf T WW^\mathsf T(x-x')\)</span>。行列 <span class="math inline">\(WW^\mathsf T\)</span> は階数が高々 <span class="math inline">\(r\)</span> で、<span class="math inline">\(W^\mathsf T v=0\)</span> の方向の変化は予測へ現れません。同じ <span class="math inline">\(z\)</span> に写る二点の潜在値をモデルは同じと置くので、落とした方向に実際の応答差があっても、固定写像後の信用区間には反映されません。</p>
+</section>
+<section id="sec-index-24-02" class="level2" data-number="24.2">
+<h2 data-number="24.2" class="anchored" data-anchor-id="sec-index-24-02"><span class="header-section-number">24.2</span> PCAは入力の再構成を最適化する</h2>
+<p>中心化した学習行列 <span class="math inline">\(X_c\in\mathbb R^{n\times d}\)</span> を <span class="math inline">\(X_c=USV^\mathsf T\)</span> と特異値分解し、右特異ベクトル上位 <span class="math inline">\(r\)</span> 本を <span class="math inline">\(W\)</span> にします。<span class="math inline">\(W^\mathsf T W=I_r\)</span> の下で <span class="math inline">\(\|X_cW\|_F^2\)</span> が最大になる選択です。直交射影による再構成の残差は</p>
+<p><span id="eq-p6-pca"><span class="math display">\[
+\|X_c-X_cWW^\mathsf T\|_F^2=\sum_{j&gt;r}s_j^2
+\tag{24.2}\]</span></span></p>
+<p>になります。<span class="math inline">\(W\)</span> の列と直交補空間を合わせた固有基底で残差を計算すると、上位の成分が消えて残りの二乗が残ります。累積説明分散比は入力の近似の指標です。ベースラインずれが支配的なスペクトルでは、主成分が光量の差をよく保存しても特定成分の弱い吸収を落とすことがあります。</p>
+<p>共分散PCAでは、入力の物理単位や測定レンジが方向推定に作用します。相関PCAでは各列を訓練標準偏差で割ります。微弱な信号を強調できる場合と、ほぼ雑音の列の重みも上がる場合があります。</p>
+</section>
+<section id="sec-index-24-03" class="level2" data-number="24.3">
+<h2 data-number="24.3" class="anchored" data-anchor-id="sec-index-24-03"><span class="header-section-number">24.3</span> PLSは応答と共に変わる方向を探す</h2>
+<p>部分最小二乗法（PLS）の単一応答の最初の方向は、中心化した応答 <span class="math inline">\(y_c\)</span> に対して</p>
+<p><span id="eq-p6-pls"><span class="math display">\[
+w_1\in \arg\max_{\|w\|=1}(w^\mathsf T X_c^\mathsf T y_c)^2
+\tag{24.3}\]</span></span></p>
+<p>です。<span class="math inline">\(X_c^\mathsf T y_c\ne0\)</span> ならCauchy–Schwarzにより、その向きが解です。第一方向のスコアから、その成分の寄与を <span class="math inline">\(X\)</span> と <span class="math inline">\(y\)</span> から除いて次へ進みます。反復や直交化には方式差があります。N14では scikit-learnのPLSRegressionで新点のスコアを計算し、その上でGPを適合します。PLS自体の線形回帰予測と区別します <span class="citation" data-cites="wold2001">(<a href="#ref-wold2001" role="doc-biblioref">Wold ほか 2001年</a>)</span>。</p>
+</section>
+<section id="ランダム射影と距離の近似" class="level2" data-number="24.4">
+<h2 data-number="24.4" class="anchored" data-anchor-id="ランダム射影と距離の近似"><span class="header-section-number">24.4</span> ランダム射影と距離の近似</h2>
+<p><span class="math inline">\(W\)</span> の各要素が独立に <span class="math inline">\(\mathcal N(0,1/r)\)</span> のとき、固定した <span class="math inline">\(v\ne0\)</span> に対して各射影成分は独立な <span class="math inline">\(\mathcal N(0,\|v\|^2/r)\)</span> です。よって <span class="math inline">\(\|W^\mathsf T v\|^2/\|v\|^2\sim\chi_r^2/r\)</span>。平均1、分散 <span class="math inline">\(2/r\)</span> です。同じ <span class="math inline">\(W\)</span> を有限集合の全点に使うと、高確率で点対の距離を保存するには <span class="math inline">\(r\)</span> が概ね <span class="math inline">\(\varepsilon^{-2}\log n\)</span> の次数になります。保証は有限集合と射影の乱数について成立し、応答方向を保存する保証にはなりません <span class="citation" data-cites="dasgupta2003">(<a href="#ref-dasgupta2003" role="doc-biblioref">Dasgupta と Gupta 2003年</a>)</span>。小さい <span class="math inline">\(r\)</span> では複数の乱数で予測の感度を調べます。</p>
+</section>
+<section id="sec-index-24-05" class="level2" data-number="24.5">
+<h2 data-number="24.5" class="anchored" data-anchor-id="sec-index-24-05"><span class="header-section-number">24.5</span> Active Subspaceは微分の二乗を使う</h2>
+<p>入力分布 <span class="math inline">\(\pi\)</span> のもとで勾配が二乗可積分であるとき、</p>
+<p><span id="eq-p6-active"><span class="math display">\[
+C_g=\mathbb E_{x\sim\pi}[\nabla f(x)\nabla f(x)^\mathsf T]
+\tag{24.4}\]</span></span></p>
+<p>の最大固有ベクトルは、単位方向の方向微分の平均二乗を最大にします。上位 <span class="math inline">\(r\)</span> 本を残した後、補空間に残る平均勾配エネルギーは残りの固有値の和です。予測誤差に結び付けるときは、補空間の条件付き入力分布についてPoincaré型の条件などを要します <span class="citation" data-cites="constantine2015">(<a href="#ref-constantine2015" role="doc-biblioref">Constantine 2015年</a>)</span>。入力分布を変えれば平均を取る領域も変わります。</p>
+<p>シミュレータなどで解析勾配、自動微分、随伴が使えます。有限差分は追加実験を要し、ノイズを増幅します。サロゲートの勾配には学習誤差があるので、固有値の間隔と部分空間を分割ごとに点検します。符号が反転しても、射影行列やなす角で比較すれば同じ部分空間を同定できます。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python p6-check code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> structured_inputs <span class="im">import</span> active_directions, reduction</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.array([[<span class="fl">2.</span>, <span class="op">-</span><span class="fl">.1</span>], [<span class="fl">2.</span>, <span class="fl">.1</span>], [<span class="op">-</span><span class="fl">2.</span>, <span class="op">-</span><span class="fl">.1</span>], [<span class="op">-</span><span class="fl">2.</span>, <span class="fl">.1</span>]])</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>pc <span class="op">=</span> reduction(<span class="st">"pca"</span>, x, x[:, <span class="dv">1</span>], <span class="dv">1</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(<span class="bu">abs</span>(pc.axes[:, <span class="dv">0</span>]), [<span class="fl">1.</span>, <span class="fl">0.</span>])</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>gradient <span class="op">=</span> np.tile([<span class="fl">0.</span>, <span class="fl">1.</span>], (<span class="bu">len</span>(x), <span class="dv">1</span>))</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(<span class="bu">abs</span>(active_directions(gradient, <span class="dv">1</span>)[:, <span class="dv">0</span>]),</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>                           [<span class="fl">0.</span>, <span class="fl">1.</span>])</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="合成データで応答方向の損失を測る" class="level2" data-number="24.6">
+<h2 data-number="24.6" class="anchored" data-anchor-id="合成データで応答方向の損失を測る"><span class="header-section-number">24.6</span> 合成データで応答方向の損失を測る</h2>
+<p>E05の32次元例では、応答の主要信号を最小分散方向に置きます。訓練85・保留140の八分割で全入力、PCA、PLS、ランダム射影、Active Subspaceを評価します。縮約は2次元で、訓練中心と総RMSで正規化し、同じ等方RBFの長さ尺度を学習します。Active Subspaceは合成関数の真の勾配を訓練位置で利用した<strong>勾配参照</strong>です。この特別な情報を価格や計算予算の公平な比較と混同しません。</p>
+<div id="fig-p6-reduction" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-p6-reduction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/ch24_reduction.svg" class="img-fluid figure-img" style="width:93.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-p6-reduction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;24.1: 低分散方向に信号を置いた32次元合成例。八分割の中央値と四分位範囲。勾配参照は訓練点での解析勾配を使う。
+</figcaption>
+</figure>
+</div>
+<p>保留でのNLPDは観測値に割り当てた対数密度、CRPSは予測累積分布と観測の累積指示関数の二乗差積分です。NLPDの値は測定単位にも依存します。被覆率と平均幅は点別95%区間について計算します。目標と同じ区間幅で比較するのではなく、同じデータと観測尺度で全指標を確認します。</p>
+</section>
+<section id="corn-nirの水分予測" class="level2" data-number="24.7">
+<h2 data-number="24.7" class="anchored" data-anchor-id="corn-nirの水分予測"><span class="header-section-number">24.7</span> Corn NIRの水分予測</h2>
+<p>配布元のCornデータから、一台のM5分光器で測定した80試料を使います。波長は1,100〜2,498 nmの2 nm刻みで、入力は700チャネル、出力は配布ファイルの水分列です <span class="citation" data-cites="cornnir">(<a href="#ref-cornnir" role="doc-biblioref">Eigenvector Research, Inc., 日付なし</a>)</span>。同じ80試料から訓練60・保留20の八つの再分割を作ります。PCA・PLS・ランダム射影は4成分とし、全入力モデルも対照に置きます。</p>
+<p>PCAとPLSを全試料に適合してから分割すると、未知の評価点の情報が入力変換へ入ります。PLSでは保留側の応答まで使うことになります。八分割のそれぞれで訓練側の入力と必要な訓練応答だけで射影を学び、中心・総RMSも訓練側に固定します。RBFの長さ尺度とノイズは訓練周辺尤度（ノイズ6候補）で評価します。残差尺度として選んだノイズ値は、分光器の純粋な反復誤差の測定値とは異なります。</p>
+<div id="fig-p6-corn" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-p6-corn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/ch24_corn.svg" class="img-fluid figure-img" style="width:93.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-p6-corn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;24.2: Corn M5の観測水分予測。八分割の中央値と四分位範囲。試料20件の一分割で被覆率の刻みは5ポイント。
+</figcaption>
+</figure>
+</div>
+<div id="tbl-p6-reduction" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-p6-reduction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+表&nbsp;24.1: 低分散の合成信号とCorn M5。指標ごとの中央値。
+</figcaption>
+<div aria-describedby="tbl-p6-reduction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>ケース</th>
+<th>方法</th>
+<th style="text-align: right;">RMSE</th>
+<th style="text-align: right;">NLPD</th>
+<th style="text-align: right;">CRPS</th>
+<th style="text-align: right;">被覆</th>
+<th style="text-align: right;">幅</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>低分散信号</td>
+<td>勾配参照</td>
+<td style="text-align: right;">0.193</td>
+<td style="text-align: right;">-0.239</td>
+<td style="text-align: right;">0.122</td>
+<td style="text-align: right;">93.9%</td>
+<td style="text-align: right;">0.747</td>
+</tr>
+<tr class="even">
+<td>低分散信号</td>
+<td>全入力</td>
+<td style="text-align: right;">0.799</td>
+<td style="text-align: right;">1.223</td>
+<td style="text-align: right;">0.462</td>
+<td style="text-align: right;">96.1%</td>
+<td style="text-align: right;">3.393</td>
+</tr>
+<tr class="odd">
+<td>低分散信号</td>
+<td>PCA</td>
+<td style="text-align: right;">0.875</td>
+<td style="text-align: right;">1.534</td>
+<td style="text-align: right;">0.515</td>
+<td style="text-align: right;">90.0%</td>
+<td style="text-align: right;">3.094</td>
+</tr>
+<tr class="even">
+<td>低分散信号</td>
+<td>PLS</td>
+<td style="text-align: right;">0.843</td>
+<td style="text-align: right;">1.497</td>
+<td style="text-align: right;">0.494</td>
+<td style="text-align: right;">90.4%</td>
+<td style="text-align: right;">3.137</td>
+</tr>
+<tr class="odd">
+<td>低分散信号</td>
+<td>ランダム</td>
+<td style="text-align: right;">0.849</td>
+<td style="text-align: right;">1.505</td>
+<td style="text-align: right;">0.499</td>
+<td style="text-align: right;">90.4%</td>
+<td style="text-align: right;">3.059</td>
+</tr>
+<tr class="even">
+<td>Corn M5</td>
+<td>全入力</td>
+<td style="text-align: right;">0.248</td>
+<td style="text-align: right;">0.057</td>
+<td style="text-align: right;">0.144</td>
+<td style="text-align: right;">95.0%</td>
+<td style="text-align: right;">0.893</td>
+</tr>
+<tr class="odd">
+<td>Corn M5</td>
+<td>PCA</td>
+<td style="text-align: right;">0.267</td>
+<td style="text-align: right;">0.127</td>
+<td style="text-align: right;">0.154</td>
+<td style="text-align: right;">92.5%</td>
+<td style="text-align: right;">0.881</td>
+</tr>
+<tr class="even">
+<td>Corn M5</td>
+<td>PLS</td>
+<td style="text-align: right;">0.227</td>
+<td style="text-align: right;">-0.070</td>
+<td style="text-align: right;">0.129</td>
+<td style="text-align: right;">97.5%</td>
+<td style="text-align: right;">0.850</td>
+</tr>
+<tr class="odd">
+<td>Corn M5</td>
+<td>ランダム</td>
+<td style="text-align: right;">0.253</td>
+<td style="text-align: right;">0.148</td>
+<td style="text-align: right;">0.148</td>
+<td style="text-align: right;">92.5%</td>
+<td style="text-align: right;">0.879</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>PCAは合成例で主要信号を落とし、PLSも十分に回復しません。一方、Corn M5では水分の保留RMSEの中央値がPLS 0.227、全入力0.248、PCA 0.267でした。これらは同じ80試料の繰り返し分割の結果です。異機器、異なる収穫時期、別の試料母集団への性能には対応した検証が必要です。次元数を探索する場合は内側の分割だけで決めます。</p>
+<p><strong>章のまとめ</strong>　射影が残すのは、入力の分散、応答との共分散、距離、方向微分のいずれかです。入力の再構成精度、応答予測、予測分布の検証を合わせて採用を決めます。</p>
+</section>
+<section id="章末演習-2" class="level2" data-number="24.8">
+<h2 data-number="24.8" class="anchored" data-anchor-id="章末演習-2"><span class="header-section-number">24.8</span> 章末演習</h2>
+<ol type="1">
+<li><span class="math inline">\(W^\mathsf T v=0\)</span> なら、潜在値の差 <span class="math inline">\(F(x+v)-F(x)\)</span> の分散はいくつですか。</li>
+<li>PCAの累積説明分散が高いのに保留RMSEが悪い場合、捨てた方向との関係を調べる方法を述べてください。</li>
+<li>PLS次元数を2、4、8から選ぶとき、前処理・選定・最終評価の順序を説明してください。</li>
+</ol>
+</section>
+</section>
+<section id="sec-sparse-prior" class="level1" data-number="25">
+<h1 data-number="25"><span class="header-section-number">25</span> 疎な事前分布と高次元推論</h1>
+<p><strong>学習目標</strong>　大域・局所の縮小を理解する。SAASの事後積分と条件付きMAPを区別し、軸疎の仮定が外れたときの予測を調べる。</p>
+<section id="大域局所の縮小" class="level2" data-number="25.1">
+<h2 data-number="25.1" class="anchored" data-anchor-id="大域局所の縮小"><span class="header-section-number">25.1</span> 大域・局所の縮小</h2>
+<p>列を使うか使わないかの二択は <span class="math inline">\(d\)</span> 軸で <span class="math inline">\(2^d\)</span> 通りあります。連続的な重みの事前を使う場合は、多くの軸を小さくしながら、強い効果を持つ軸を残すことを目指します。線形回帰のhorseshoe事前の基本形は</p>
+<p><span id="eq-p6-horseshoe"><span class="math display">\[
+\beta_j\mid\tau,\lambda_j\sim\mathcal N(0,\tau^2\lambda_j^2),
+\qquad \lambda_j\sim\mathrm{HalfCauchy}(1).
+\tag{25.1}\]</span></span></p>
+<p><span class="math inline">\(\tau\)</span> が全体の縮小、<span class="math inline">\(\lambda_j\)</span> が軸ごとの重みです。Half-Cauchyの密度は尺度 <span class="math inline">\(a\)</span> に対し正の領域で <span class="math inline">\(2/(\pi a(1+(u/a)^2))\)</span>。厚い裾が大きな局所尺度を許します。連続事前で0の近くへ縮める考え方は、係数0に点質量を置くモデルと異なる対象です <span class="citation" data-cites="carvalho2010">(<a href="#ref-carvalho2010" role="doc-biblioref">Carvalho ほか 2010年</a>)</span>。</p>
+</section>
+<section id="sec-index-25-02" class="level2" data-number="25.2">
+<h2 data-number="25.2" class="anchored" data-anchor-id="sec-index-25-02"><span class="header-section-number">25.2</span> SAASは逆二乗長さ尺度に事前を置く</h2>
+<p><a href="#eq-p6-ard" class="quarto-xref">式&nbsp;23.2</a> の <span class="math inline">\(\rho_j=\ell_j^{-2}\)</span> が小さいと、第 <span class="math inline">\(j\)</span> 軸で距離が広がってもカーネルの変化は小さくなります。SAAS（Sparse Axis-Aligned Subspace）の基本形は</p>
+<p><span id="eq-p6-saas-prior"><span class="math display">\[
+\tau\sim\mathrm{HalfCauchy}(a),\qquad
+\rho_j\mid\tau\sim\mathrm{HalfCauchy}(\tau)
+\tag{25.2}\]</span></span></p>
+<p>です。独立な <span class="math inline">\(u_j\sim\mathrm{HalfCauchy}(1)\)</span> に対して <span class="math inline">\(\rho_j=\tau u_j\)</span> と生成できます。<span class="math inline">\(\tau\)</span> が小さいと多くの軸が縮み、<span class="math inline">\(u_j\)</span> が大きい少数の軸には短い尺度を許します。ここで縮める対象は正の距離の重みで、符号付きの線形回帰係数とは役割が違います。原著のSAASBOはこの事前によるGP推論を逐次意思決定に用います <span class="citation" data-cites="eriksson2021">(<a href="#ref-eriksson2021" role="doc-biblioref">Eriksson と Jankowiak 2021年</a>)</span>。</p>
+<p>事後で <span class="math inline">\(\rho_j\)</span> が小さいことは、観測域、カーネル、単位、事前を固定したモデル内での解釈です。回転すると軸疎の仮定が変わります。入力を正規化するときは既知の物理的範囲を使うか、訓練側のみから換算します。</p>
+</section>
+<section id="事後積分と有限求積による照合" class="level2" data-number="25.3">
+<h2 data-number="25.3" class="anchored" data-anchor-id="事後積分と有限求積による照合"><span class="header-section-number">25.3</span> 事後積分と有限求積による照合</h2>
+<p>未知量を <span class="math inline">\(\theta\)</span> にまとめると新規観測の事後予測は、固定 <span class="math inline">\(\theta\)</span> の条件付き正規分布を <span class="math inline">\(p(\theta\mid\mathcal D)\)</span> で混合した分布です。その平均と分散は、条件付き平均 <span class="math inline">\(m_\theta\)</span>、観測分散 <span class="math inline">\(v_\theta\)</span> から</p>
+<p><span id="eq-p6-saas-moments"><span class="math display">\[
+\mathbb E[Y_*\mid\mathcal D]=\mathbb E_\theta[m_\theta],
+\qquad
+\operatorname{Var}(Y_*\mid\mathcal D)
+   =\mathbb E_\theta[v_\theta]+\operatorname{Var}_\theta[m_\theta]
+\tag{25.3}\]</span></span></p>
+<p>です。複数候補なら、同じ <span class="math inline">\(\theta\)</span> の下でまとめて予測し、条件付き共分散に条件付き平均ベクトルの共分散を足します。</p>
+<p>N15は訓練11点の二軸問題で <span class="math inline">\(\rho_1,\rho_2,\tau\)</span> を積分します。積分を <span class="math inline">\(\eta_j=\log\rho_j\)</span> と <span class="math inline">\(\xi=\log\tau\)</span> に変換し、<span class="math inline">\(e^{\eta_1+\eta_2+\xi}\)</span> を密度に掛けます。台形則の端点を半分にし、対数和指数で規格化した重みを使います。<span class="math inline">\(\tau\)</span> はGP尤度に直接入らないため、同じ <span class="math inline">\(\rho\)</span> の組を再利用し事前だけを <span class="math inline">\(\tau\)</span> で先に積分できます。29と41の軸格子の予測平均差は最大約0.00018でした。有限区間の台形則なので、解像度とは別に積分端の裾を確認します。軸が増えると直積格子の組合せが急増し、MCMC等を使います。</p>
+<div id="fig-p6-saas" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-p6-saas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/ch25_saas.svg" class="img-fluid figure-img" style="width:94.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-p6-saas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;25.1: 合成二軸の有限格子周辺と、固定大域尺度での条件付きMAP。端の縦線は最適化の下限。
+</figcaption>
+</figure>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python p6-check code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> input_experiments <span class="im">import</span> saas_example</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>grid, rho_map, prediction, _ <span class="op">=</span> saas_example()</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> grid[<span class="st">"weights"</span>].shape <span class="op">==</span> (<span class="dv">29</span>, <span class="dv">29</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(grid[<span class="st">"weights"</span>].<span class="bu">sum</span>(), <span class="fl">1.</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.<span class="bu">all</span>(grid[<span class="st">"between"</span>] <span class="op">&gt;=</span> <span class="dv">0</span>)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> (</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    (grid[<span class="st">"within"</span>] <span class="op">+</span> grid[<span class="st">"between"</span>])[<span class="dv">0</span>]</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">&gt;</span> prediction.observation_cov[<span class="dv">0</span>, <span class="dv">0</span>]</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="sec-index-25-04" class="level2" data-number="25.4">
+<h2 data-number="25.4" class="anchored" data-anchor-id="sec-index-25-04"><span class="header-section-number">25.4</span> MAPの座標と推定対象</h2>
+<p><span class="math inline">\(\tau\)</span> を固定し、<span class="math inline">\(\rho\)</span> の座標の密度を最大にする条件付きMAPを考えます。定数を除いた最小化目的は</p>
+<p><span id="eq-p6-saas-map"><span class="math display">\[
+J(\rho)=-\log p(\boldsymbol y\mid X,\rho)
+      +\sum_j\log\{1+(\rho_j/\tau)^2\}.
+\tag{25.4}\]</span></span></p>
+<p><span class="math inline">\(\log\rho\)</span> を数値探索に使っても、最大化したい密度は <span class="math inline">\(\rho\)</span> のままならJacobianを加えません。<span class="math inline">\(\log\rho\)</span> の密度のモードが目的ならJacobianを加えます。<span class="math inline">\(\tau\)</span> を未知量として最適化する場合は、条件付き密度の正規化項 <span class="math inline">\(d\log\tau\)</span> と <span class="math inline">\(\tau\)</span> の事前が加わります。境界近くの共同MAPでは、パラメータ化や下限を明記します。</p>
+<p>実習ではBoTorchの公開モデルでも、Matérn 5/2、既知ノイズ、固定大域尺度を設定します。複数の固定値で適合して混合する発展版もあります。混合に使う重みをどう決めたかによって、階層事前の事後積分との関係が変わります <span class="citation" data-cites="daulton2026">(<a href="#ref-daulton2026" role="doc-biblioref">Daulton ほか 2026年</a>)</span>。</p>
+</section>
+<section id="軸疎の仮定が外れる場合" class="level2" data-number="25.5">
+<h2 data-number="25.5" class="anchored" data-anchor-id="軸疎の仮定が外れる場合"><span class="header-section-number">25.5</span> 軸疎の仮定が外れる場合</h2>
+<p>E05の12次元・学習54・保留140の八分割では、等方RBF、ARD、各軸の核を平均する加法、<span class="math inline">\(\tau=0.2\)</span> を固定したSAASの点推定を比較します。二つの生成条件で、訓練規格化、既知観測ノイズ、学習条件を共通にします。</p>
+<div id="fig-p6-high" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-p6-high-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/ch25_sparse_comparison.svg" class="img-fluid figure-img" style="width:94.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-p6-high-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;25.2: 潜在真値へのRMSEと、観測の点別95%区間の被覆率。合成データ八分割の中央値と四分位範囲。
+</figcaption>
+</figure>
+</div>
+<div id="tbl-p6-high" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-p6-high-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+表&nbsp;25.1: 12次元合成の軸疎と混合方向。指標ごとの中央値。
+</figcaption>
+<div aria-describedby="tbl-p6-high-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>ケース</th>
+<th>方法</th>
+<th style="text-align: right;">RMSE</th>
+<th style="text-align: right;">NLPD</th>
+<th style="text-align: right;">CRPS</th>
+<th style="text-align: right;">被覆</th>
+<th style="text-align: right;">幅</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>軸疎</td>
+<td>加法</td>
+<td style="text-align: right;">0.141</td>
+<td style="text-align: right;">-0.252</td>
+<td style="text-align: right;">0.106</td>
+<td style="text-align: right;">95.4%</td>
+<td style="text-align: right;">0.763</td>
+</tr>
+<tr class="even">
+<td>軸疎</td>
+<td>ARD</td>
+<td style="text-align: right;">0.096</td>
+<td style="text-align: right;">-0.478</td>
+<td style="text-align: right;">0.084</td>
+<td style="text-align: right;">93.9%</td>
+<td style="text-align: right;">0.586</td>
+</tr>
+<tr class="odd">
+<td>軸疎</td>
+<td>等方</td>
+<td style="text-align: right;">0.401</td>
+<td style="text-align: right;">0.569</td>
+<td style="text-align: right;">0.241</td>
+<td style="text-align: right;">94.3%</td>
+<td style="text-align: right;">1.561</td>
+</tr>
+<tr class="even">
+<td>軸疎</td>
+<td>固定SAAS</td>
+<td style="text-align: right;">0.095</td>
+<td style="text-align: right;">-0.475</td>
+<td style="text-align: right;">0.084</td>
+<td style="text-align: right;">93.6%</td>
+<td style="text-align: right;">0.565</td>
+</tr>
+<tr class="odd">
+<td>混合方向</td>
+<td>加法</td>
+<td style="text-align: right;">0.698</td>
+<td style="text-align: right;">1.111</td>
+<td style="text-align: right;">0.410</td>
+<td style="text-align: right;">91.4%</td>
+<td style="text-align: right;">2.335</td>
+</tr>
+<tr class="even">
+<td>混合方向</td>
+<td>ARD</td>
+<td style="text-align: right;">0.682</td>
+<td style="text-align: right;">1.298</td>
+<td style="text-align: right;">0.416</td>
+<td style="text-align: right;">77.9%</td>
+<td style="text-align: right;">1.683</td>
+</tr>
+<tr class="odd">
+<td>混合方向</td>
+<td>等方</td>
+<td style="text-align: right;">0.574</td>
+<td style="text-align: right;">0.923</td>
+<td style="text-align: right;">0.328</td>
+<td style="text-align: right;">93.6%</td>
+<td style="text-align: right;">2.087</td>
+</tr>
+<tr class="even">
+<td>混合方向</td>
+<td>固定SAAS</td>
+<td style="text-align: right;">0.672</td>
+<td style="text-align: right;">1.620</td>
+<td style="text-align: right;">0.417</td>
+<td style="text-align: right;">69.3%</td>
+<td style="text-align: right;">1.417</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>軸疎の潜在RMSEは固定SAAS 0.095、ARD 0.096、等方0.401でした。この条件では事前を追加した利点はARDに対して小さく、軸ごとの尺度を使えたことが重要です。応答が混合方向に依存する例では、固定SAASの被覆率が69.3%、等方が93.6%、区間の平均幅の中央値は1.417と2.087です。固定SAASの狭い区間は予測の確かさを過大に表したことが分かります。</p>
+<p><strong>章のまとめ</strong>　大域尺度と軸別の重みを何に条件付けたか記録し、疎でない対照と保留分布を比較します。事後積分、条件付き点推定、複数点推定の混合には、それぞれの不確実性があります。</p>
+</section>
+<section id="章末演習-3" class="level2" data-number="25.6">
+<h2 data-number="25.6" class="anchored" data-anchor-id="章末演習-3"><span class="header-section-number">25.6</span> 章末演習</h2>
+<ol type="1">
+<li>入力を100倍したとき、<span class="math inline">\(\rho\)</span> と固定大域尺度 <span class="math inline">\(\tau\)</span> をどう換算すれば同じ条件になりますか。</li>
+<li>条件付きMAPと事後積分の予測分散を比べるとき、どの項を別々に記録しますか。</li>
+<li>応答が全入力の平均に依存する場合、一次元射影が使える根拠と軸疎が有効になりにくい理由を説明してください。</li>
+</ol>
+</section>
+</section>
+<section id="sec-nonlinear-reduction" class="level1" data-number="26">
+<h1 data-number="26"><span class="header-section-number">26</span> 非線形次元削減と潜在表現</h1>
+<p><strong>学習目標</strong>　AE、VAE、GP-LVMの学習目的と新入力の扱いを区別する。潜在表現での誤差、下流GPの不確かさ、元の設計への逆写像を評価する。</p>
+<section id="入力の形が曲がっている場合" class="level2" data-number="26.1">
+<h2 data-number="26.1" class="anchored" data-anchor-id="入力の形が曲がっている場合"><span class="header-section-number">26.1</span> 入力の形が曲がっている場合</h2>
+<p>センサの応答が一つの制御パラメータに従って変わっても、入力で見える形は直線とは限りません。例えば <span class="math inline">\((t,t^2,\sin(\pi t))\)</span> は一次元のパラメータから生成できますが、直線では表せません。非線形写像 <span class="math inline">\(h_\phi\)</span> で <span class="math inline">\(z=h_\phi(x)\)</span> を作り、低次元のカーネル <span class="math inline">\(k_z\)</span> を <span class="math inline">\(k_z(h_\phi(x),h_\phi(x'))\)</span> として使えます。有効なカーネルの合成なので、写像を固定すればGramは正半定値です。異なる入力が同じ <span class="math inline">\(z\)</span> に写れば、潜在GPは差を表せません。</p>
+</section>
+<section id="オートエンコーダと再構成損失" class="level2" data-number="26.2">
+<h2 data-number="26.2" class="anchored" data-anchor-id="オートエンコーダと再構成損失"><span class="header-section-number">26.2</span> オートエンコーダと再構成損失</h2>
+<p>Autoencoder（AE）のエンコーダ <span class="math inline">\(h_\phi\colon\mathbb R^d\to\mathbb R^r\)</span> とデコーダ <span class="math inline">\(g_\psi\colon\mathbb R^r\to\mathbb R^d\)</span> を、</p>
+<p><span id="eq-p6-ae"><span class="math display">\[
+\min_{\phi,\psi}\sum_{i=1}^n
+       \|x_i-g_\psi(h_\phi(x_i))\|^2
+\tag{26.1}\]</span></span></p>
+<p>のように学習します。<span class="math inline">\(r&lt;d\)</span> のボトルネックで、入力の大きな変化へ容量を配分しやすくなります。尺度ごとに再構成誤差の影響が違い、単位を変えた場合に学習する特徴も変わります。入力の再構成を目的にすると、応答 <span class="math inline">\(y\)</span> に効く弱い成分を保存する理由はありません <span class="citation" data-cites="hinton2006">(<a href="#ref-hinton2006" role="doc-biblioref">Hinton と Salakhutdinov 2006年</a>)</span>。</p>
+<p>潜在軸は通常、回転や反転で同等の再構成を与えます。座標の符号を物理的な影響の正負とみなすには、別途解釈できる対応が必要です。少量データでは、ネットワークの初期値、訓練時間、潜在次元、正則化を変え、保留で再構成と予測を測ります。目的変数の残差を見て写像を調整する場合は検証分割だけで行います。</p>
+</section>
+<section id="sec-index-26-03" class="level2" data-number="26.3">
+<h2 data-number="26.3" class="anchored" data-anchor-id="sec-index-26-03"><span class="header-section-number">26.3</span> VAEは潜在を確率変数として扱う</h2>
+<p>Variational Autoencoder（VAE）では、事前 <span class="math inline">\(p(z)=\mathcal N(0,I_r)\)</span>、観測モデル <span class="math inline">\(p_\psi(x\mid z)\)</span>、エンコーダ <span class="math inline">\(q_\phi(z\mid x)\)</span> を定めます。スケールが正の対角正規の例では <span class="math inline">\(z=\mu_\phi(x)+s_\phi(x)\odot\epsilon\)</span>、<span class="math inline">\(\epsilon\sim\mathcal N(0,I_r)\)</span> と再パラメータ化できます。最大化するELBOは</p>
+<p><span id="eq-p6-vae"><span class="math display">\[
+\mathcal L(x)=
+\mathbb E_{q_\phi(z\mid x)}[\log p_\psi(x\mid z)]
+-\operatorname{KL}(q_\phi(z\mid x)\|p(z)).
+\tag{26.2}\]</span></span></p>
+<p>事後KLの展開に <span class="math inline">\(p(x,z)=p_\psi(x\mid z)p(z)\)</span> を代入すると得られます。固定分散のGaussianデコーダなら、第一項は期待二乗再構成誤差の負の定数倍です。<span class="math inline">\(q_\phi\)</span> が対角正規の場合、第二項は <span class="math inline">\(\tfrac12\sum_j(\mu_j^2+s_j^2-1-\log s_j^2)\)</span> と解析的に計算できます。デコーダが入力の主要部分を <span class="math inline">\(z\)</span> なしで説明できると、エンコーダが事前に近付き、情報をほとんど伝えないことがあります。KLの小ささだけで適合を判断せず、サンプルでの再構成、潜在平均と分散、下流予測を確認します <span class="citation" data-cites="kingma2014">(<a href="#ref-kingma2014" role="doc-biblioref">Kingma と Welling 2014年</a>)</span>。</p>
+<section id="潜在の不確かさを伝える" class="level3" data-number="26.3.1">
+<h3 data-number="26.3.1" class="anchored" data-anchor-id="潜在の不確かさを伝える"><span class="header-section-number">26.3.1</span> 潜在の不確かさを伝える</h3>
+<p>写像の平均だけをGPに入力する方式は簡潔ですが、<span class="math inline">\(q_\phi(z\mid x)\)</span> のばらつきが伝わりません。<span class="math inline">\(z\)</span> をサンプルして予測を混合する場合は、<span class="math inline">\(p(y_*\mid z,\mathcal D)\)</span> の条件付き予測を平均します。平均を <span class="math inline">\(m(z)\)</span>、観測分散を <span class="math inline">\(v(z)\)</span> とすれば、全分散は <span class="math inline">\(\mathbb E[v(z)]+\operatorname{Var}[m(z)]\)</span> です。エンコーダ平均で学習したGPに評価時だけサンプルを入れる手順は、訓練入力の潜在不確かさまで積分した学習と異なります。学習と評価でどの量を固定したか記録します。</p>
+<p>逆写像で <span class="math inline">\(g_\psi(z)\)</span> の平均だけを設計案とみなすと、列ごとの上下限や組成の総和を破る場合があります。元の候補集合から符号化して評価する、出力に制約を組み込む、復号後に測定可能性を照合するなど、運用に合う方法を設計します。潜在の距離が近いことは、制約付きの元設計が近いことを保証しません。</p>
+</section>
+</section>
+<section id="sec-index-26-04" class="level2" data-number="26.4">
+<h2 data-number="26.4" class="anchored" data-anchor-id="sec-index-26-04"><span class="header-section-number">26.4</span> GP-LVMは入力を生成するGPを使う</h2>
+<p>Gaussian Process Latent Variable Model（GP-LVM）は潜在点 <span class="math inline">\(z_i\)</span> を未知量にし、観測行列 <span class="math inline">\(X\in\mathbb R^{n\times d}\)</span> の列をGPの出力と見ます。列 <span class="math inline">\(X_{:j}\)</span> を独立とし、共分散行列 <span class="math inline">\(C_Z=K(Z,Z)+\sigma_x^2I\)</span> を共有する例では、</p>
+<p><span id="eq-p6-gplvm"><span class="math display">\[
+\log p(X\mid Z)=
+   -\tfrac12\operatorname{tr}(X^\mathsf T C_Z^{-1}X)
+   -\tfrac d2\log\det C_Z-\tfrac{nd}{2}\log(2\pi)
+\tag{26.3}\]</span></span></p>
+<p>です。各列の正規対数密度を足すとTraceの二乗項が得られます。教材では標準正規の位置事前を置き、ゼロ平均になるよう列を中心化し、カーネルとノイズを固定して <span class="math inline">\(Z\)</span> を最適化します。PCA方向を初期値に使いますが、各潜在点は直接推定されます。共分散の分解に <span class="math inline">\(O(n^3)\)</span>、全列の三角解法に <span class="math inline">\(O(dn^2)\)</span> が目安です。大規模では誘導点による近似も使われます <span class="citation" data-cites="lawrence2005 titsias2010">(<a href="#ref-lawrence2005" role="doc-biblioref">Lawrence 2005年</a>; <a href="#ref-titsias2010" role="doc-biblioref">Titsias と Lawrence 2010年</a>)</span>。</p>
+<p>新しい <span class="math inline">\(x_*\)</span> に対し、古典的GP-LVMにはエンコーダが自動的には付きません。学習したデコーダを固定し <span class="math inline">\(p(z_*\mid x_*,X)\)</span> を推論するか、別に逆写像を学びます。潜在点をMAPで固定すると、潜在の不確かさは伝播しません。ベイズGP-LVMでは <span class="math inline">\(Z\)</span> の変分分布を取り、潜在位置を積分した下限を使う方法があります。応答予測のサロゲートは、生成側の <span class="math inline">\(X\mid Z\)</span> のGPと区別して設計します。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python p6-check code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> latent_inputs <span class="im">import</span> fit_gplvm</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>torch.set_num_threads(<span class="dv">1</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> np.linspace(<span class="op">-</span><span class="fl">1.</span>, <span class="fl">1.</span>, <span class="dv">26</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.column_stack((t, t<span class="op">**</span><span class="dv">2</span>, np.sin(np.pi<span class="op">*</span>t)))</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>z, history <span class="op">=</span> fit_gplvm(x, steps<span class="op">=</span><span class="dv">85</span>)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> z.shape <span class="op">==</span> (<span class="dv">26</span>, <span class="dv">1</span>)</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.isfinite(history).<span class="bu">all</span>()</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> history[<span class="op">-</span><span class="dv">1</span>] <span class="op">&lt;</span> history[<span class="dv">0</span>]</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="再構成できても応答を予測できない例" class="level2" data-number="26.5">
+<h2 data-number="26.5" class="anchored" data-anchor-id="再構成できても応答を予測できない例"><span class="header-section-number">26.5</span> 再構成できても応答を予測できない例</h2>
+<p>E05は5列のうち3列を同じ曲線パラメータ <span class="math inline">\(t\)</span>、低振幅の1列を別の変数 <span class="math inline">\(s\)</span>、残りを観測の揺れから作ります。応答 <span class="math inline">\(\sin(2.4s)\)</span> は小さな列にしか情報がありません。学習110点、保留140点を4種ずつ作り、全入力のARDと、AE・VAEの潜在平均1次元のGPを比べました。AEとVAEは訓練入力から再構成を学び、同じ340ステップの予算を使います。VAEのGPにはエンコーダの平均を渡す方式を採用しました。</p>
+<div id="fig-p6-latent" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-p6-latent-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/ch26_latent.svg" class="img-fluid figure-img" style="width:93.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-p6-latent-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;26.1: 合成例の再構成と予測。左はAEとVAEの保留再構成・潜在応答RMSE、右は新規観測の点別95%区間の被覆率。各点は一分割。
+</figcaption>
+</figure>
+</div>
+<div id="tbl-p6-latent" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-p6-latent-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+表&nbsp;26.1: 非線形合成の予測。指標ごとの中央値。
+</figcaption>
+<div aria-describedby="tbl-p6-latent-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>ケース</th>
+<th>方法</th>
+<th style="text-align: right;">RMSE</th>
+<th style="text-align: right;">NLPD</th>
+<th style="text-align: right;">CRPS</th>
+<th style="text-align: right;">被覆</th>
+<th style="text-align: right;">幅</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>合成</td>
+<td>AE</td>
+<td style="text-align: right;">1.059</td>
+<td style="text-align: right;">20.679</td>
+<td style="text-align: right;">0.766</td>
+<td style="text-align: right;">26.8%</td>
+<td style="text-align: right;">0.877</td>
+</tr>
+<tr class="even">
+<td>合成</td>
+<td>全入力</td>
+<td style="text-align: right;">0.021</td>
+<td style="text-align: right;">-0.756</td>
+<td style="text-align: right;">0.063</td>
+<td style="text-align: right;">93.2%</td>
+<td style="text-align: right;">0.405</td>
+</tr>
+<tr class="odd">
+<td>合成</td>
+<td>VAE</td>
+<td style="text-align: right;">1.031</td>
+<td style="text-align: right;">19.232</td>
+<td style="text-align: right;">0.749</td>
+<td style="text-align: right;">30.0%</td>
+<td style="text-align: right;">0.877</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>この例では、小さい再構成誤差が良い応答予測を意味しません。観測区間の中央値の被覆は全入力93.2%、AE 26.8%、VAE 30.0%です。同じ潜在座標に異なる応答が対応するのに、既知測定ノイズ0.1だけを観測ノイズとして使いました。これは潜在情報を落としたモデルが出す狭い区間の失敗例です。潜在次元の増加、応答を使う表現、元の入力や弱い成分を直接入れる残差経路が比較候補です。この小実験では、他の訓練目的の性能を推定していません。</p>
+</section>
+<section id="sec-index-26-06" class="level2" data-number="26.6">
+<h2 data-number="26.6" class="anchored" data-anchor-id="sec-index-26-06"><span class="header-section-number">26.6</span> REMBO・ALEBOの埋め込みの考え方</h2>
+<p>BOで元の <span class="math inline">\(d\)</span> 次元領域を扱うとき、低次元の変数 <span class="math inline">\(u\in\mathbb R^r\)</span> から <span class="math inline">\(x=Au\)</span> と候補を構成する線形埋め込みがあります。ここで <span class="math inline">\(A\in\mathbb R^{d\times r}\)</span> です。応答が <span class="math inline">\(B^\mathsf T x\)</span> にのみ依存していて、<span class="math inline">\(B^\mathsf T A\)</span> が必要な階数を持てば、顕在設計の制約を無視した線形空間では必要な方向を探索できます。領域の上下限がある場合、可行な点がその埋め込みで到達可能かを別に確認します。</p>
+<p>REMBOはランダムな線形写像と箱への投影を用います。箱にクリップすると異なる <span class="math inline">\(u\)</span> が同一の設計へ対応したり、局所距離が歪んだりします <span class="citation" data-cites="wang2016">(<a href="#ref-wang2016" role="doc-biblioref">Wang ほか 2016年</a>)</span>。ALEBOは線形埋め込みの可行条件と、埋め込み座標における距離の扱いを見直します <span class="citation" data-cites="letham2020">(<a href="#ref-letham2020" role="doc-biblioref">Letham ほか 2020年</a>)</span>。簡単な原理例として <span class="math inline">\(x=A u\)</span> を箱 <span class="math inline">\(\ell\le x\le h\)</span> に収めるには、<span class="math inline">\(\ell\le Au\le h\)</span> の線形不等式が必要です。潜在に等方な距離を課す前に、元空間での距離 <span class="math inline">\(u^\mathsf T A^\mathsf T A u\)</span> と応答の有効方向を確認します。候補最適化や獲得関数の詳細は第3巻以降で扱います。</p>
+<p><strong>章のまとめ</strong>　潜在表現の適用には、応答に必要な情報、潜在の不確かさ、元空間での実行可能性の三つを検証します。小標本では全入力、線形射影、非線形射影を同じ保留分割で比較します。</p>
+</section>
+<section id="章末演習-4" class="level2" data-number="26.7">
+<h2 data-number="26.7" class="anchored" data-anchor-id="章末演習-4"><span class="header-section-number">26.7</span> 章末演習</h2>
+<ol type="1">
+<li><span class="math inline">\(h_\phi(x)=h_\phi(x')\)</span> でも応答が違う場合、GPのモデル仮定がどこで破れますか。</li>
+<li>VAEを固定し、潜在平均で予測した場合と潜在標本を混合した場合の分散を比較する実験を組んでください。</li>
+<li><span class="math inline">\(A=(1,-2)^\mathsf T\)</span>、<span class="math inline">\(x\in[-1,1]^2\)</span> のとき、線形埋め込みの可行な <span class="math inline">\(u\)</span> を求めてください。</li>
+</ol>
+</section>
+</section>
+<section id="第v部の演習の解答例用語" class="level1 unnumbered">
+<h1 class="unnumbered">第V部の演習の解答例・用語</h1>
+<section id="第22章の解答例" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="第22章の解答例">第22章の解答例</h2>
+<ol type="1">
+<li>基準は <span class="math inline">\((0,0)\)</span>、ほかは <span class="math inline">\((1,0)\)</span> と <span class="math inline">\((0,1)\)</span>。基準との距離二乗は1、ほかの点対では2です。</li>
+<li>同じ置換を両集合に適用すれば一致関係は不変です。数値差で作る核では距離が変わり得ます。平均に加え、潜在の予測共分散全体を比較します。</li>
+<li>逆ILRした成分が全て0.15以上かを検査します。下限外なら候補集合から外すか、元尺度の制約付き候補生成を使います。</li>
+</ol>
+</section>
+<section id="第23章の解答例" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="第23章の解答例">第23章の解答例</h2>
+<ol type="1">
+<li><span class="math inline">\(r=\exp(-D^2/(2\ell^2))\)</span> が <span class="math inline">\(r^{1/2}\)</span> になります。</li>
+<li><span class="math inline">\(x_2-x'_2=a(x_1-x'_1)\)</span> なので和 <span class="math inline">\(\rho_1+a^2\rho_2\)</span> だけに依存します。</li>
+<li>どちらか一軸を捨てると和が作れません。<span class="math inline">\(g\)</span> が非線形なら一般に加法でも表しにくく、<span class="math inline">\((1,1)\)</span> 方向の射影で和を保存できます。</li>
+</ol>
+</section>
+<section id="第24章の解答例" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="第24章の解答例">第24章の解答例</h2>
+<ol type="1">
+<li>両点は同じ潜在GP評価ですから、予測値の差は0で分散も0です。二つの独立な測定ノイズが加わる観測の差では、各ノイズの分散が加算されます。</li>
+<li>訓練内で捨てた成分と応答の関係を調べ、保留ではPCAの保持数を変えたモデルやPLS、全入力と誤差を照合します。前処理と成分選択は各内側分割で行います。</li>
+<li>外側の訓練をさらに分け、内側ごとに中心・射影・GPを適合します。内側で成分数を選び、外側の訓練全体で適合し直して、外側の保留を一度だけ評価します。</li>
+</ol>
+</section>
+<section id="第25章の解答例" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="第25章の解答例">第25章の解答例</h2>
+<ol type="1">
+<li>100倍した入力の重みは元の <span class="math inline">\(\rho/10^4\)</span>。その軸のHalf-Cauchyの尺度も <span class="math inline">\(1/10^4\)</span> です。一軸だけ単位を変えると、共通の大域尺度を全軸で同じ値にする仮定も変わります。</li>
+<li>MAP点での条件付き分散、事後で平均した条件付き分散、条件付き平均の事後分散を記録します。MAP分散と最初の平均項も一般には一致しません。</li>
+<li>全列の重みが非零であれば元の座標では軸疎ではありません。平均の向きへ射影すれば必要な情報を一座標で保存できます。</li>
+</ol>
+</section>
+<section id="第26章の解答例" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="第26章の解答例">第26章の解答例</h2>
+<ol type="1">
+<li>写像が等しい場合は潜在関数の値も同じです。その入力差に沿った系統的な応答差は畳み込まれます。測定ノイズの推定値と混同しないようにします。</li>
+<li>訓練側でエンコーダとGPを適合し、保留点で潜在平均と潜在からの乱数を使います。乱数ごとの条件付き平均分散と、各条件付き平均の分散を計算し、保留における被覆と幅も比較します。</li>
+<li><span class="math inline">\(|u|\le1\)</span> かつ <span class="math inline">\(|-2u|\le1\)</span> より <span class="math inline">\(-1/2\le u\le1/2\)</span> です。</li>
+</ol>
+</section>
+<section id="用語と記号" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="用語と記号">用語と記号</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>表記</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(H,z\)</span></td>
+<td>ILRの直交対比基底と座標</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(W,X_c\)</span></td>
+<td>射影係数と、中心化した学習入力行列</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(C_g\)</span></td>
+<td>勾配の二次モーメント</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\rho,\tau\)</span></td>
+<td>第25章での逆二乗長さ尺度とSAASの大域尺度</td>
+</tr>
+<tr class="odd">
+<td>NLPD・CRPS</td>
+<td>新規観測の予測分布に対するスコア</td>
+</tr>
+<tr class="even">
+<td>AE・VAE</td>
+<td>決定論的・確率的なエンコーダを用いる再構成モデル</td>
+</tr>
+<tr class="odd">
+<td>GP-LVM</td>
+<td>潜在位置を入力とするGPで観測特徴を生成するモデル</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="参考文献" class="level1 unnumbered">
+<h1 class="unnumbered">参考文献</h1>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-aitchison1982" class="csl-entry" role="listitem">
+Aitchison, John. 1982年. <span>「The Statistical Analysis of Compositional Data」</span>. <em>Journal of the Royal Statistical Society: Series B (Methodological)</em> 44 (2): 139–60. <a href="https://doi.org/10.1111/j.2517-6161.1982.tb01195.x">https://doi.org/10.1111/j.2517-6161.1982.tb01195.x</a>.
+</div>
+<div id="ref-carvalho2010" class="csl-entry" role="listitem">
+Carvalho, Carlos M., Nicholas G. Polson, と James G. Scott. 2010年. <span>「The Horseshoe Estimator for Sparse Signals」</span>. <em>Biometrika</em> 97 (2): 465–80. <a href="https://doi.org/10.1093/biomet/asq017">https://doi.org/10.1093/biomet/asq017</a>.
+</div>
+<div id="ref-constantine2015" class="csl-entry" role="listitem">
+Constantine, Paul G. 2015年. <em>Active Subspaces: Emerging Ideas for Dimension Reduction in Parameter Studies</em>. Society for Industrial; Applied Mathematics. <a href="https://doi.org/10.1137/1.9781611973860">https://doi.org/10.1137/1.9781611973860</a>.
+</div>
+<div id="ref-dasgupta2003" class="csl-entry" role="listitem">
+Dasgupta, Sanjoy, と Anupam Gupta. 2003年. <span>「An Elementary Proof of a Theorem of <span>Johnson</span> and <span>Lindenstrauss</span>」</span>. <em>Random Structures and Algorithms</em> 22: 60–65. <a href="https://doi.org/10.1002/rsa.10073">https://doi.org/10.1002/rsa.10073</a>.
+</div>
+<div id="ref-daulton2026" class="csl-entry" role="listitem">
+Daulton, Samuel, David Eriksson, Maximilian Balandat, と Eytan Bakshy. 2026年. <em><span>BONSAI</span>: Bayesian Optimization with Natural Simplicity and Interpretability</em>. <a href="https://arxiv.org/abs/2602.07144">https://arxiv.org/abs/2602.07144</a>.
+</div>
+<div id="ref-duvenaud2011" class="csl-entry" role="listitem">
+Duvenaud, David K., Hannes Nickisch, と Carl Edward Rasmussen. 2011年. <span>「Additive Gaussian Processes」</span>. <em>Advances in Neural Information Processing Systems</em> 24. <a href="https://papers.neurips.cc/paper_files/paper/2011/hash/4c5bde74a8f110656874902f07378009-Abstract.html">https://papers.neurips.cc/paper_files/paper/2011/hash/4c5bde74a8f110656874902f07378009-Abstract.html</a>.
+</div>
+<div id="ref-egozcue2003" class="csl-entry" role="listitem">
+Egozcue, Juan José, Vera Pawlowsky-Glahn, Glòria Mateu-Figueras, と Carles Barceló-Vidal. 2003年. <span>「Isometric Logratio Transformations for Compositional Data Analysis」</span>. <em>Mathematical Geology</em> 35: 279–300. <a href="https://doi.org/10.1023/A:1023818214614">https://doi.org/10.1023/A:1023818214614</a>.
+</div>
+<div id="ref-cornnir" class="csl-entry" role="listitem">
+Eigenvector Research, Inc. 日付なし. <em>Corn Data Set</em>. <a href="https://www.eigenvector.com/data/Corn/">https://www.eigenvector.com/data/Corn/</a>.
+</div>
+<div id="ref-eriksson2021" class="csl-entry" role="listitem">
+Eriksson, David, と Martin Jankowiak. 2021年. <span>「High-Dimensional Bayesian Optimization with Sparse Axis-Aligned Subspaces」</span>. <em>Proceedings of the Thirty-Seventh Conference on Uncertainty in Artificial Intelligence</em>, Proceedings of Machine Learning Research, vol. 161: 493–503. <a href="https://proceedings.mlr.press/v161/eriksson21a.html">https://proceedings.mlr.press/v161/eriksson21a.html</a>.
+</div>
+<div id="ref-hinton2006" class="csl-entry" role="listitem">
+Hinton, Geoffrey E., と Ruslan R. Salakhutdinov. 2006年. <span>「Reducing the Dimensionality of Data with Neural Networks」</span>. <em>Science</em> 313 (5786): 504–7. <a href="https://doi.org/10.1126/science.1127647">https://doi.org/10.1126/science.1127647</a>.
+</div>
+<div id="ref-kingma2014" class="csl-entry" role="listitem">
+Kingma, Diederik P., と Max Welling. 2014年. <span>「Auto-Encoding Variational Bayes」</span>. <em>International Conference on Learning Representations</em>. <a href="https://arxiv.org/abs/1312.6114">https://arxiv.org/abs/1312.6114</a>.
+</div>
+<div id="ref-lawrence2005" class="csl-entry" role="listitem">
+Lawrence, Neil D. 2005年. <span>「Probabilistic Non-linear Principal Component Analysis with Gaussian Process Latent Variable Models」</span>. <em>Journal of Machine Learning Research</em> 6: 1783–816. <a href="https://www.jmlr.org/papers/v6/lawrence05a.html">https://www.jmlr.org/papers/v6/lawrence05a.html</a>.
+</div>
+<div id="ref-letham2020" class="csl-entry" role="listitem">
+Letham, Benjamin, Roberto Calandra, Akshara Rai, と Eytan Bakshy. 2020年. <span>「Re-Examining Linear Embeddings for High-Dimensional Bayesian Optimization」</span>. <em>Advances in Neural Information Processing Systems</em> 33. <a href="https://proceedings.neurips.cc/paper/2020/hash/10fb6cfa4c990d2bad5ddef4f70e8ba2-Abstract.html">https://proceedings.neurips.cc/paper/2020/hash/10fb6cfa4c990d2bad5ddef4f70e8ba2-Abstract.html</a>.
+</div>
+<div id="ref-ru2020" class="csl-entry" role="listitem">
+Ru, Binxin, Ahsan Alvi, Vu Nguyen, Michael A. Osborne, と Stephen Roberts. 2020年. <span>「Bayesian Optimisation over Multiple Continuous and Categorical Inputs」</span>. <em>Proceedings of the 37th International Conference on Machine Learning</em>, Proceedings of Machine Learning Research, vol. 119: 8276–85. <a href="https://proceedings.mlr.press/v119/ru20a.html">https://proceedings.mlr.press/v119/ru20a.html</a>.
+</div>
+<div id="ref-titsias2010" class="csl-entry" role="listitem">
+Titsias, Michalis K., と Neil D. Lawrence. 2010年. <span>「Bayesian Gaussian Process Latent Variable Model」</span>. <em>Proceedings of the Thirteenth International Conference on Artificial Intelligence and Statistics</em>, Proceedings of Machine Learning Research, vol. 9: 844–51. <a href="https://proceedings.mlr.press/v9/titsias10a.html">https://proceedings.mlr.press/v9/titsias10a.html</a>.
+</div>
+<div id="ref-wang2016" class="csl-entry" role="listitem">
+Wang, Ziyu, Frank Hutter, Masrour Zoghi, David Matheson, と Nando de Freitas. 2016年. <span>「Bayesian Optimization in a Billion Dimensions via Random Embeddings」</span>. <em>Journal of Artificial Intelligence Research</em> 55: 361–87. <a href="https://doi.org/10.1613/jair.4806">https://doi.org/10.1613/jair.4806</a>.
+</div>
+<div id="ref-wold2001" class="csl-entry" role="listitem">
+Wold, Svante, Michael Sjöström, と Lennart Eriksson. 2001年. <span>「<span>PLS</span>-Regression: A Basic Tool of Chemometrics」</span>. <em>Chemometrics and Intelligent Laboratory Systems</em> 58 (2): 109–30. <a href="https://doi.org/10.1016/S0169-7439(01)00155-1">https://doi.org/10.1016/S0169-7439(01)00155-1</a>.
+</div>
+</div>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "コピーしました");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "コピーしました");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"スクロール可能なコード","output":"スクロール可能な出力"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

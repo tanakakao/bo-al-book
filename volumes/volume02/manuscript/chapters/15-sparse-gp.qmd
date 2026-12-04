@@ -1,0 +1,123 @@
+# 疎なガウス過程 {#sec-sparse-gp}
+
+**学習目標**　誘導変数による共分散の近似を導き、DTC、FITC、VFE、SVGPでモデル化または最適化のどこが変わるかを説明する。誘導点を増やした効果を、厳密GPとの差と保留データ上の性能の両方で調べる。
+
+## 少数の潜在値を介して学習する {#sec-index-15-01}
+
+入力が $n$ 件あると、密なGram行列の保存に $O(n^2)$、Cholesky分解に $O(n^3)$ がかかります。観測から任意に $m$ 件選んで残りを捨てる方法もあります。しかし、関数の形は少数の位置で表現しながら、尤度には全件を使うことができます。
+
+ゼロ平均のGPを考え、学習入力 $X$ の潜在値を $F$、誘導位置 $Z=(z_1,ldots,z_m)$ の潜在値を $u=f(Z)$ とします。固定平均がある場合は先に引きます。$K=K_{XX}$、$K_{uu}=K_{ZZ}$、$K_{fu}=K_{XZ}$ をそれぞれ $n\times n$、$m\times m$、$n\times m$ とし、$K_{uu}=LL^\mathsf T$ を分解します。$v=L^{-1}u$ は標準正規です。各入力で $a(x)=L^{-1}k(Z,x)$ を三角解法で求め、その転置を並べた行列を $A\in\mathbb R^{n\times m}$ とします。
+
+$$
+Q=K_{fu}K_{uu}^{-1}K_{uf}=AA^\mathsf T,\qquad
+F\mid v\sim\mathcal N(Av,K-Q).
+$$ {#eq-sparse-conditioning}
+
+これは多変量正規の条件付き分布です。残差 $K-Q$ はSchur補行列なので正半定値です。$Q$ は列空間の次元が最大 $m$ のNyström近似です。$Q_{ii}$ は誘導変数で説明される事前分散、$K_{ii}-Q_{ii}$ は誘導変数を固定しても残る事前分散です。後者はカーネルの相関長に対して誘導点が疎な領域で大きくなることがあります。
+
+## DTCとFITCの学習分布 {#sec-index-15-02}
+
+以後の観測モデルを $\boldsymbol y=F+\epsilon$、$\epsilon\sim\mathcal N(0,\tau^2 I)$、$\tau^2>0$ とします。DTC（Deterministic Training Conditional）は、訓練条件付き分布で $F=Av$ と置きます。このとき観測の周辺共分散は $Q+\tau^2 I$ です。訓練で残差を落とすため、誘導点が少ないと訓練点の事前分散も縮みます。テスト側には元のGPの残差を含める流儀を使います。
+
+FITC（Fully Independent Training Conditional）は、訓練点間の条件付き残差の相関を落とし、各点の分散 $d_i=K_{ii}-Q_{ii}$ を残します。観測の共分散は $Q+\operatorname{diag}(d_i)+\tau^2 I$ です。$d_i$ は入力ごとに違い、訓練尤度では観測ノイズのように効きます。誘導点やカーネルを同時に学習すると、残差と観測ノイズの組み合わせが推定を左右します。DTC・FITCの比較では、テスト点間に元の条件付き共分散を使う流儀や、既観測入力と同じ場所の予測をどう扱うかも明示します [@quinonero2005]。
+
+## 変分法で残差に対価を課す
+
+VFE（Variational Free Energy）では、元のGPの条件付き分布 $p(F\mid v)$ を使って $q(F,v)=p(F\mid v)q(v)$ と置きます。ELBOにこの形を代入すると、同じ $p(F\mid v)$ が密度比から消え、事前に対するKLは誘導空間の $\mathrm{KL}(q(v)\|p(v))$ だけになります。Gaussian尤度の二乗誤差を $F\mid v$ で平均すると、
+
+$$
+\mathbb E_{F\mid v}\!\left[\|\boldsymbol y-F\|^2\right]
+=\|\boldsymbol y-Av\|^2+\operatorname{tr}(K-Q)
+$$ {#eq-sparse-trace}
+
+です。したがってELBOは
+
+$$
+\begin{aligned}
+\mathcal L(q)&=\mathbb E_q[\log\mathcal N(\boldsymbol y;Av,\tau^2 I)]
+          -\mathrm{KL}(q(v)\|\mathcal N(0,I))\\
+ &\quad -\frac{\operatorname{tr}(K-Q)}{2\tau^2}.
+\end{aligned}
+$$ {#eq-sparse-uncollapsed}
+
+前半の2項は、事前 $\mathcal N(0,I)$ と補助尤度 $\mathcal N(\boldsymbol y;Av,\tau^2 I)$ を持つ線形ガウスモデルのELBOです。前章のKL分解を適用すると、そのモデルでの正確な事後が最適な $q(v)$ になります。平方完成から、$B=I+A^\mathsf TA/\tau^2$ として
+
+$$
+q(v)=\mathcal N(\mu_v,\Sigma_v),\qquad
+\mu_v=B^{-1}A^\mathsf T\boldsymbol y/\tau^2,\quad
+\Sigma_v=B^{-1}
+$$ {#eq-sparse-q}
+
+です。この解を戻すと、$q$ を消去した下限は
+
+$$
+\mathcal L_\mathrm{VFE}=
+\log\mathcal N(\boldsymbol y;0,Q+\tau^2 I)
+ -\frac{\operatorname{tr}(K-Q)}{2\tau^2}.
+$$ {#eq-sparse-collapsed}
+
+第1項が良くても、誘導変数で説明されない潜在分散の総量が大きいほど下限は下がります。その影響は $\tau^2$ が小さいほど強くなります。カーネルと誘導点が同じなら、VFEの最適な $q(v)$ はDTCの事後と一致します。誘導点やカーネルを学習する際の目的はトレース項の分だけ違います。$Z=X$、$K$ が正定値でjitterを使わない場合には $Q=K$ となり、下限と厳密な周辺尤度が一致します [@titsias2009]。
+
+## 誘導変数から予測する
+
+新しい入力群を $X_*$ とし、$a(x_*)^\mathsf T$ を並べて $A_*$ を作ります。条件付き平均と全分散から、
+
+$$
+\begin{aligned}
+\mathbb E[F_*\mid\boldsymbol y]&\approx A_*\mu_v,\\
+\operatorname{cov}(F_*\mid\boldsymbol y)
+&\approx K_{**}-A_*A_*^\mathsf T+A_*\Sigma_v A_*^\mathsf T.
+\end{aligned}
+$$ {#eq-sparse-predict}
+
+独立な新規測定の予測では $\tau^2 I$ を足します。下のコードは各点の分散を返す実装で、FITCの場合は学習の $\tau^2 I$ を $\operatorname{diag}(d_i+\tau^2)$ に置き換えて $q(v)$ を計算します。バッチ候補の評価や事後標本に使う場合は、式の非対角共分散も保持します。
+
+```{.python .p4-check}
+import numpy as np
+from inference_experiments import RbfCovariance, sparse_design
+from sparse_gp import fit_sparse
+
+x, y, query, _, _ = sparse_design(72, 2040)
+z = np.linspace(0., 1., 15)[:, None]
+kernel = RbfCovariance(.075, 1.)
+dtc = fit_sparse(x, y, z, kernel, .01, "dtc")
+vfe = fit_sparse(x, y, z, kernel, .01, "vfe")
+np.testing.assert_allclose(dtc.predict(query)[0], vfe.predict(query)[0])
+assert vfe.log_objective <= dtc.log_objective
+```
+
+![12点・48点のVFEと厳密GPの潜在予測。合成信号256点で学習し、帯はVFEの点別95%潜在区間。](figures/ch15_sparse_prediction){#fig-p4-sparse-prediction width=96%}
+
+## ミニバッチで学習するSVGP {#sec-index-15-05}
+
+全件のGram行列は作らなくても、VFEで毎回 $A^\mathsf TA$ を計算すればデータ件数に比例した処理がいります。SVGP（Sparse Variational Gaussian Process）では $q(v)=\mathcal N(\mu_v,\Sigma_v)$ を直接学習します。バッチ内で必要な $q(f_i)$ の周辺を計算し、@eq-elbo-minibatch で全データELBOの推定勾配を作ります。非Gaussian尤度を用いるときにも、この学習の形式を使えます。Gaussianの場合、$K_{ii}$ と $a_i$ から $q(f_i)$ の分散を求め、期待対数尤度を解析的に評価できます [@hensman2013]。
+
+密な $m\times m$ の誘導共分散と、対角を効率的に計算できるカーネルを想定します。全データのVFEは、$O(nm^2+m^3)$ の計算と $O(nm+m^2)$ の記憶を目安とします。ミニバッチSVGPはバッチ件数を $b$ とすると、誘導の分解を作り直す場合に1更新 $O(bm^2+m^3)$、記憶 $O(bm+m^2)$ が目安です。カーネルと誘導点が固定なら誘導の分解を再利用できる場合があります。これらは1回の評価または更新の量です。収束までの更新数や、予測時に同時共分散を作るコストは別に見積もります。
+
+N08ではGPyTorchの `VariationalStrategy`、`CholeskyVariationalDistribution`、`VariationalELBO` を使います。120件、18誘導点、バッチ24件でカーネル・ノイズ・誘導点を固定し、55エポックで変分分布を学習しました。1件当たり全データELBOは最初のエポック後の約 $-31.23$ から $-1.37$に改善しました。同条件の解析的VFE最適値は $-0.906$ で、予測平均のRMSE差は約0.094でした。有限回の学習で残る差を、同じ近似族で求めた参照解に対して測れます。
+
+![ミニバッチSVGPの予測平均・潜在区間と、同じ誘導点での解析的VFE。左は各エポック後に全データで評価したELBO。右の帯はSVGPの点別95%潜在区間。](figures/ch15_svgp){#fig-p4-svgp width=95%}
+
+## 誘導点の数と配置を決める {#sec-index-15-06}
+
+配置の出発点として、均等格子、学習入力のクラスタ中心、学習入力の部分集合を使えます。単位をそろえた入力上で、短い長さ尺度、データが少ない領域、候補が集中する領域がどこか調べます。下限で誘導点を学習する場合も、初期配置を変えて、行列の条件、保留対数密度、予測区間を照合します。誘導点同士が接近して $K_{uu}$ が悪条件になった場合は、配置と桁落ちから調べます。jitterは観測ノイズと別に記録します。
+
+E03は学習件数256、768、1,536件、3シード、誘導点12・24・48点の設定で比較します。モデル間でRBF、観測分散、データを固定しました。潜在RMSEは合成の真値に対する差、厳密GPとのRMSEは近似誤差、被覆率は新しい雑音を含む保留観測が点別95%区間に入った割合です。時間は学習行列の作成、分解、予測を含むCPUの実測値です。
+
+```{=latex}
+\Needspace{15\baselineskip}
+```
+
+{{< include ../generated/e03-sparse.qmd >}}
+
+1,536件ではVFEで誘導点を12点から48点に増やすと、厳密GPとの平均RMSEが約0.205から $2.2\times 10^{-7}$ へ下がります。一方48点の被覆率は厳密GPとほぼ同じ71.7%です。ここでは短周期成分を含む真値に対して固定RBFを用いており、近似誤差の小ささだけでは予測区間の妥当性を判断できません。データ数や入力の分布、カーネル・誘導点の学習条件を変えれば、速度と精度の関係も変わります。
+
+![3シードでの近似誤差とCPU時間。左の対数スケールの時間には固定パラメータでの学習用行列の構築と同じ点での予測を含む。](figures/ch15_scaling){#fig-p4-sparse-scaling width=96%}
+
+**章のまとめ**　誘導変数で説明できる共分散と残差を分けると、DTC、FITC、VFEの違いを追えます。SVGPは誘導空間の分布を直接学習してミニバッチを活用します。探索や能動学習に進む前に、対象領域の予測分散と、候補間の同時事後を検証します。
+
+## 章末演習
+
+1. **確認。** 誘導点から離れ、$a(x)$ がほぼ0になる場合の予測平均・潜在分散を答えてください。
+2. **操作。** N08で誘導点を均等から偏った配置に変え、各領域の $k(x,x)-a(x)^\mathsf Ta(x)$ を比べてください。
+3. **発展。** $X=Z$、jitterなし、$K$ 正定値という条件でVFEのトレース項が0になることを示してください。

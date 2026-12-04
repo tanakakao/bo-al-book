@@ -1,0 +1,62 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "torch": "2.9.1+cpu",
+    "gpytorch": "1.15.2",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8"
+  },
+  "comparison_records": 432,
+  "sensitivity_records": 12,
+  "warning_trials": 0,
+  "numerical_checks": {
+    "crps_quadrature_abs": 4.996003610813204e-16,
+    "nngp_covariance_max_abs": 0.01412923754387957,
+    "ntk_max_abs": 0.015690853184569864,
+    "blr_mean_max_abs": 8.553463493043978e-11,
+    "blr_variance_max_abs": 4.55067396959441e-10,
+    "dkl_min_eigenvalue": 1.2802851108038866e-07
+  },
+  "deep_mc_checks": {
+    "12": {
+      "shape": [
+        12,
+        9
+      ],
+      "mean_abs": 0.06870084329001384,
+      "variance_abs": 0.019241171143754274
+    },
+    "48": {
+      "shape": [
+        48,
+        9
+      ],
+      "mean_abs": 0.04629382245454171,
+      "variance_abs": 0.006213859688472274
+    },
+    "192": {
+      "shape": [
+        192,
+        9
+      ],
+      "mean_abs": 0.056230790535679843,
+      "variance_abs": 0.007707890334278933
+    },
+    "768": {
+      "shape": [
+        768,
+        9
+      ],
+      "mean_abs": 0.0,
+      "variance_abs": 0.0
+    }
+  },
+  "book_examples": {
+    "37-deep-kernel-learning.qmd": 1,
+    "38-deep-gaussian-process.qmd": 1,
+    "39-bnn-nngp-ntk.qmd": 1,
+    "40-non-gp-surrogates.qmd": 1
+  }
+}

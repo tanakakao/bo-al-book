@@ -1,0 +1,80 @@
+{
+  "records": {
+    "noise": 54,
+    "robust": 36,
+    "input": 18,
+    "calibration": 48
+  },
+  "exchangeable_check": 0.9031,
+  "fixed_noise_checks": {
+    "gpytorch": {
+      "mean": 9.43689570931383e-16,
+      "latent_cov": 1.9984014443252818e-15,
+      "observation_cov": 1.9984014443252818e-15
+    },
+    "botorch": {
+      "mean": 9.43689570931383e-16,
+      "latent_cov": 2.6645352591003757e-15,
+      "observation_cov": 2.6645352591003757e-15
+    }
+  },
+  "technical_examples": {
+    "log_variance_sampling_var": 0.6449340668482266,
+    "student_t_modes": {
+      "positive_mode": 2.839723201624037,
+      "negative_mode": -2.839723201624037,
+      "exact_mean": 0.0,
+      "exact_variance": 6.929145135918421,
+      "local_variance": 0.113130472027037,
+      "exact_negative_mass": 0.5,
+      "positive_laplace_negative_mass": 1.5491998638429588e-17
+    },
+    "latent_training_input": {
+      "designs": [
+        [
+          0.05,
+          0.53
+        ],
+        [
+          0.05,
+          0.92
+        ],
+        [
+          0.43,
+          0.53
+        ],
+        [
+          0.43,
+          0.92
+        ]
+      ],
+      "input_weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "updated_weights": [
+        0.17158626759724163,
+        0.16048076672460332,
+        0.4974264018551566,
+        0.17050656382299856
+      ],
+      "exact_mean": 0.784995675876445,
+      "exact_variance": 0.2352020055393636,
+      "gaussian_mean": 0.760850982915487,
+      "gaussian_variance": 0.5148153172328629
+    },
+    "balanced_repeat_variance": {
+      "eight_same_batch": 0.47500000000000003,
+      "four_batches_two_repeats": 0.25
+    }
+  },
+  "book_examples": {
+    "17-observation-noise.qmd": 2,
+    "18-robust-observation-models.qmd": 2,
+    "19-uncertain-inputs.qmd": 2,
+    "20-variance-decomposition.qmd": 2,
+    "21-predictive-calibration.qmd": 1
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "starred_chapter_links_checked": 10,
+  "misplaced_bookmarks": [],
+  "pages": 241,
+  "bookmarks": 72,
+  "chapters": 48,
+  "index_first_page": 239,
+  "index_links": 174,
+  "bad_index_links": [],
+  "page_label_mismatches": [],
+  "page_labels": [
+    {
+      "startpage": 0,
+      "prefix": "",
+      "firstpagenum": 1,
+      "style": "r"
+    },
+    {
+      "startpage": 4,
+      "prefix": "",
+      "firstpagenum": 1,
+      "style": "D"
+    }
+  ],
+  "unresolved": 0,
+  "wide_or_low": [],
+  "sparse": [
+    [
+      1,
+      73,
+      ""
+    ],
+    [
+      6,
+      14,
+      "数学的基礎とGP回帰"
+    ],
+    [
+      36,
+      18,
+      "カーネル理論とモデル設計"
+    ],
+    [
+      59,
+      14,
+      "学習と近似推論"
+    ],
+    [
+      81,
+      16,
+      "観測モデルと不確実性"
+    ],
+    [
+      100,
+      17,
+      "構造化入力と高次元モデル"
+    ],
+    [
+      120,
+      32,
+      "多出力・マルチタスク・Multi-Fidelity"
+    ],
+    [
+      138,
+      22,
+      "非ガウス観測と分類・順序回帰"
+    ],
+    [
+      161,
+      18,
+      "発展的な確率モデル"
+    ],
+    [
+      177,
+      18,
+      "モデル評価・診断・選択"
+    ],
+    [
+      195,
+      13,
+      "実践と意思決定"
+    ]
+  ]
+}

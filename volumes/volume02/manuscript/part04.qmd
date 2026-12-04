@@ -1,0 +1,83 @@
+---
+title: "Pythonで学ぶベイズ最適化と能動学習"
+subtitle: "第2巻　ガウス過程と確率的モデリング｜第IV部　観測モデルと不確実性"
+lang: ja
+author: tanakakao
+date: "2026-12-03"
+date-format: "YYYY年M月D日"
+number-sections: true
+number-offset: [16]
+top-level-division: chapter
+bibliography:
+  - ../references/part4.bib
+  - ../references/part7.bib
+crossref:
+  chapters: true
+  fig-title: 図
+  fig-prefix: 図
+  eq-prefix: 式
+  tbl-title: 表
+  tbl-prefix: 表
+language:
+  crossref-ch-prefix: "第"
+execute:
+  enabled: false
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    default-image-extension: svg
+    css: book.css
+  pdf:
+    documentclass: scrbook
+    top-level-division: chapter
+    pdf-engine: xelatex
+    mainfont: "Noto Serif"
+    CJKmainfont: "Noto Serif CJK JP"
+    CJKsansfont: "Noto Sans CJK JP"
+    CJKmonofont: "Noto Sans Mono CJK JP"
+    CJKoptions: [AutoFakeSlant=0.18]
+    sansfont: "Noto Sans"
+    monofont: "DejaVu Sans Mono"
+    geometry: [top=22mm, bottom=24mm, inner=23mm, outer=23mm]
+    papersize: a4
+    fontsize: 11pt
+    classoption: [oneside, openany, numbers=noenddot]
+    toc: true
+    toc-depth: 1
+    include-in-header: preamble.tex
+    latex-auto-install: false
+---
+
+# この部の読み方 {.unnumbered}
+
+第17〜21章では観測誤差、外れ値、入力誤差を分け、将来の観測に対する予測区間を検証します。数式と実習は同じ固定条件を共有します。
+
+| 章 | 実習 |
+|---|---|
+| 第17・18章　観測ノイズとロバストな尤度 | N10 |
+| 第19・20章　入力不確実性、分散の分解と外挿 | N11 |
+| 第21章　確率スコアと区間の校正 | N12 |
+
+~~~{=latex}
+\setcounter{chapter}{16}
+~~~
+
+{{< include chapters/17-observation-noise.qmd >}}
+
+{{< include chapters/18-robust-observation-models.qmd >}}
+
+{{< include chapters/19-uncertain-inputs.qmd >}}
+
+{{< include chapters/20-variance-decomposition.qmd >}}
+
+{{< include chapters/21-predictive-calibration.qmd >}}
+
+{{< include appendices/part04-answers.qmd >}}
+
+# 参考文献 {.unnumbered}
+
+::: {#refs}
+:::

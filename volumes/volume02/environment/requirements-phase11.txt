@@ -1,0 +1,2 @@
+-r requirements-phase6.txt
+xlrd==2.0.2

@@ -1,0 +1,375 @@
+{
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8",
+    "torch": "2.9.1+cpu",
+    "gpytorch": "1.15.2",
+    "botorch": "0.18.1"
+  },
+  "settings": {
+    "base_seed": 2026,
+    "mc_samples": 64000,
+    "gradient_step": 1e-05,
+    "dense_absolute_tolerance": 1e-10,
+    "gradient_absolute_tolerance": 1e-05,
+    "library_absolute_tolerance": 1e-08,
+    "timing_sizes": [
+      64,
+      128,
+      256,
+      512
+    ],
+    "timing_repetitions": 20,
+    "jitter_values": [
+      0.0,
+      1e-10,
+      1e-08,
+      1e-07,
+      1e-06,
+      1e-05,
+      0.0001
+    ],
+    "ill_conditioned_noise_variance": 2e-08
+  },
+  "basics": {
+    "decision": [
+      [
+        0.9772498680518208,
+        0.09100052779271683,
+        0.9772498680518208,
+        "accept"
+      ],
+      [
+        0.6554217416103242,
+        1.3783130335587033,
+        0.6554217416103242,
+        "reject"
+      ]
+    ],
+    "normal_mean": 76.23076923076923,
+    "normal_var": 1.2307692307692308,
+    "quadrature_error": 2.842170943040401e-14
+  },
+  "posterior": {
+    "dense_mean_max_abs": 1.4210854715202004e-14,
+    "dense_covariance_max_abs": 2.842170943040401e-14,
+    "gpytorch_mean_max_abs": 1.4210854715202004e-14,
+    "gpytorch_covariance_max_abs": 8.526512829121202e-14,
+    "gpytorch_observation_covariance_max_abs": 8.526512829121202e-14,
+    "gpytorch_total_log_marginal_abs": 0.0,
+    "botorch_mean_max_abs": 1.4210854715202004e-14,
+    "botorch_covariance_max_abs": 8.526512829121202e-14,
+    "botorch_observation_covariance_max_abs": 8.526512829121202e-14,
+    "scaled_mean_max_abs": 1.4210854715202004e-14,
+    "scaled_covariance_max_abs": 4.973799150320701e-14,
+    "sequential_mean_max_abs": 1.4210854715202004e-14,
+    "sequential_covariance_max_abs": 2.842170943040401e-14,
+    "mc_covariance_max_abs": 0.0011559025968236047,
+    "mc_fixed_correlation": 0.7156562364353858,
+    "fixed_mean": [
+      0.6780044386522549,
+      -0.18941264243148317
+    ],
+    "fixed_covariance": [
+      [
+        0.24890212379855137,
+        0.17802197797968905
+      ],
+      [
+        0.17802197797968905,
+        0.24890212379855148
+      ]
+    ]
+  },
+  "learning": {
+    "fits": {
+      "ml": [
+        {
+          "objective": -20.64630319027171,
+          "success": true,
+          "iterations": 13,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "lengthscale": 0.025,
+          "signal_sd": 6.747576912228518,
+          "noise_sd": 3.3966482658923383,
+          "mean": 73.89063859363499
+        },
+        {
+          "objective": -20.28495238582119,
+          "success": true,
+          "iterations": 16,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "lengthscale": 0.1925869801578043,
+          "signal_sd": 6.505059715304276,
+          "noise_sd": 4.385112421034236,
+          "mean": 74.28884986373035
+        },
+        {
+          "objective": -20.284952385819217,
+          "success": true,
+          "iterations": 35,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "lengthscale": 0.19258675154360652,
+          "signal_sd": 6.505058821040538,
+          "noise_sd": 4.385111543339061,
+          "mean": 74.28884365259238
+        },
+        {
+          "objective": -20.67241098329545,
+          "success": true,
+          "iterations": 13,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "lengthscale": 0.20007245855530734,
+          "signal_sd": 11.147589483225763,
+          "noise_sd": 1.879643962694937,
+          "mean": 76.00981247202229
+        }
+      ],
+      "map": [
+        {
+          "objective": -20.632374970673208,
+          "success": true,
+          "iterations": 17,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "lengthscale": 0.20200052381527253,
+          "signal_sd": 9.256638214459407,
+          "noise_sd": 2.2709256275315894,
+          "mean": 74.34317868164655
+        },
+        {
+          "objective": -20.632374970673236,
+          "success": true,
+          "iterations": 17,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "lengthscale": 0.20200051037937483,
+          "signal_sd": 9.256638130977137,
+          "noise_sd": 2.2709254277285047,
+          "mean": 74.34317829907677
+        },
+        {
+          "objective": -20.63237497067322,
+          "success": true,
+          "iterations": 13,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "lengthscale": 0.2020005220818145,
+          "signal_sd": 9.256638807089782,
+          "noise_sd": 2.270925596261284,
+          "mean": 74.34317855973372
+        },
+        {
+          "objective": -20.632374970673208,
+          "success": true,
+          "iterations": 20,
+          "status": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "lengthscale": 0.2020005234279069,
+          "signal_sd": 9.25663843131407,
+          "noise_sd": 2.27092558194276,
+          "mean": 74.34317870892397
+        }
+      ]
+    },
+    "hyperparameter_mixture": {
+      "lengthscales": [
+        0.1,
+        0.33
+      ],
+      "weights": [
+        0.9021647190648832,
+        0.09783528093511709
+      ],
+      "conditional_means": [
+        74.9625048641096,
+        74.06550626718838
+      ],
+      "conditional_variances": [
+        31.1536562580297,
+        6.215640746803274
+      ],
+      "mean": 74.87474675438143,
+      "within_variance": 28.71383850452456,
+      "between_variance": 0.0710174154715826,
+      "quadrature_max_abs": 1.4210854715202004e-14
+    },
+    "fixed_log_marginal": -20.771952209992982,
+    "analytic_gradient": [
+      -1.5032132504460831,
+      0.2748091040535936,
+      0.6085259981662023,
+      0.08345303909087376
+    ],
+    "finite_difference_max_abs": 1.206285515920058e-09,
+    "autograd_max_abs": 3.6637359812630166e-15,
+    "scipy_log_marginal_abs": 0.0
+  },
+  "stability": {
+    "condition_number": 153265839.99633655,
+    "rows": [
+      {
+        "dtype": "float64",
+        "jitter": 0.0,
+        "relative_solution_error": 5.522273634822801e-09,
+        "original_relative_residual": 3.7748504124286697e-16,
+        "regularized_relative_residual": 3.7748504124286697e-16
+      },
+      {
+        "dtype": "float64",
+        "jitter": 1e-10,
+        "relative_solution_error": 0.0048444204558143935,
+        "original_relative_residual": 1.6512449192691997e-10,
+        "regularized_relative_residual": 3.4731923483817424e-16
+      },
+      {
+        "dtype": "float64",
+        "jitter": 1e-08,
+        "relative_solution_error": 0.3245762944450875,
+        "original_relative_residual": 1.1413285110754834e-08,
+        "regularized_relative_residual": 1.2582834708095565e-16
+      },
+      {
+        "dtype": "float64",
+        "jitter": 1e-07,
+        "relative_solution_error": 0.8114408019523536,
+        "original_relative_residual": 4.63915141517601e-08,
+        "regularized_relative_residual": 1.577341806514002e-16
+      },
+      {
+        "dtype": "float64",
+        "jitter": 1e-06,
+        "relative_solution_error": 0.9546362592226683,
+        "original_relative_residual": 3.79112329303254e-07,
+        "regularized_relative_residual": 1.980024281133613e-16
+      },
+      {
+        "dtype": "float64",
+        "jitter": 1e-05,
+        "relative_solution_error": 0.9717854162461965,
+        "original_relative_residual": 3.777973669550672e-06,
+        "regularized_relative_residual": 1.2878941919730454e-16
+      },
+      {
+        "dtype": "float64",
+        "jitter": 0.0001,
+        "relative_solution_error": 0.9735342809649881,
+        "original_relative_residual": 3.7775298422229375e-05,
+        "regularized_relative_residual": 1.2878941919730454e-16
+      },
+      {
+        "dtype": "float32",
+        "jitter": 0.0,
+        "relative_solution_error": null,
+        "original_relative_residual": null,
+        "regularized_relative_residual": null
+      },
+      {
+        "dtype": "float32",
+        "jitter": 1e-10,
+        "relative_solution_error": null,
+        "original_relative_residual": null,
+        "regularized_relative_residual": null
+      },
+      {
+        "dtype": "float32",
+        "jitter": 1e-08,
+        "relative_solution_error": null,
+        "original_relative_residual": null,
+        "regularized_relative_residual": null
+      },
+      {
+        "dtype": "float32",
+        "jitter": 1e-07,
+        "relative_solution_error": 0.6219369703807783,
+        "original_relative_residual": 2.8178429539759457e-08,
+        "regularized_relative_residual": 1.2991070960370416e-07
+      },
+      {
+        "dtype": "float32",
+        "jitter": 1e-06,
+        "relative_solution_error": 0.9379813893577729,
+        "original_relative_residual": 3.697062569626347e-07,
+        "regularized_relative_residual": 7.416285278492915e-08
+      },
+      {
+        "dtype": "float32",
+        "jitter": 1e-05,
+        "relative_solution_error": 0.9715412664563682,
+        "original_relative_residual": 3.8005076268584478e-06,
+        "regularized_relative_residual": 3.788721948496613e-08
+      },
+      {
+        "dtype": "float32",
+        "jitter": 0.0001,
+        "relative_solution_error": 0.9733316819107709,
+        "original_relative_residual": 3.7734652157033225e-05,
+        "regularized_relative_residual": 7.692044912668704e-08
+      }
+    ],
+    "cg_iterations": 18,
+    "cg_relative_residual": 1.8220367872624682e-11,
+    "cg_solution_max_abs": 7.26925186711469e-11,
+    "timings": [
+      {
+        "n": 64,
+        "factor_ms_quartiles": [
+          0.01858050001146694,
+          0.018666499954633764,
+          0.018910500045876688
+        ],
+        "solve_ms_quartiles": [
+          0.009742249858391006,
+          0.009879000003820693,
+          0.010380499986695213
+        ]
+      },
+      {
+        "n": 128,
+        "factor_ms_quartiles": [
+          0.08864525000262802,
+          0.08911550003176671,
+          0.0932610000177192
+        ],
+        "solve_ms_quartiles": [
+          0.01764324997566291,
+          0.017855999999483174,
+          0.01883775013311606
+        ]
+      },
+      {
+        "n": 256,
+        "factor_ms_quartiles": [
+          0.4624982501013619,
+          0.4759554999509419,
+          0.5147142500163682
+        ],
+        "solve_ms_quartiles": [
+          0.056447500014655816,
+          0.06072099995435565,
+          0.0694229999567142
+        ]
+      },
+      {
+        "n": 512,
+        "factor_ms_quartiles": [
+          2.9561677499145844,
+          3.0551810000361,
+          3.2470192500113626
+        ],
+        "solve_ms_quartiles": [
+          0.22686075010369677,
+          0.23712249992513534,
+          0.255286750018513
+        ]
+      }
+    ]
+  },
+  "book_examples": {
+    "01-surrogate.qmd": 1,
+    "02-multivariate-normal.qmd": 1,
+    "03-bayes-processes.qmd": 1,
+    "04-gp-regression.qmd": 1,
+    "05-marginal-likelihood.qmd": 1,
+    "06-numerical-gp.qmd": 1
+  }
+}

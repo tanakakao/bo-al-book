@@ -1,0 +1,45 @@
+{
+  "regression_seeds": [
+    1101,
+    1102,
+    1103,
+    1104,
+    1105,
+    1106
+  ],
+  "classification_seeds": [
+    801,
+    802,
+    803,
+    804,
+    805,
+    806
+  ],
+  "lots": 24,
+  "replicates": 8,
+  "outer_folds": 4,
+  "inner_folds": 3,
+  "gaussian_noise_sd": 0.16,
+  "gp_lengths": [
+    0.35,
+    1.0,
+    2.8
+  ],
+  "ridge_alphas": [
+    0.1,
+    1.0,
+    10.0
+  ],
+  "lot_relative_sd": 0.7,
+  "sd_calibration_bounds": [
+    0.25,
+    4.0
+  ],
+  "false_positive_cost": 1.0,
+  "false_negative_cost": 5.0,
+  "selection": {
+    "min_coverage": 0.85,
+    "max_width": 2.75,
+    "final_seed": 1199
+  }
+}

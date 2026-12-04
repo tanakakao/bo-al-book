@@ -1,0 +1,93 @@
+# ベイズニューラルネットワーク、NNGP、NTK {#sec-p9-bnn}
+
+**学習目標**　重みの事前から関数の事前を導きます。有限幅のベイズ推論、無限幅のGP極限、勾配学習を記述するNTKの関係を説明します。
+
+## 重みの不確実性を予測へ伝える
+
+ベイズニューラルネットワーク（BNN）では、重みとバイアスをまとめた $w$ に事前 $p(w)$ を置き、尤度 $p(y_i\mid f_w(x_i))$ で更新します [@neal1996]。予測は
+
+$$
+ p(y_*\mid x_*,X,y)=\int p(y_*\mid f_w(x_*))p(w\mid X,y)\,dw
+$$ {#eq-p9-bnn-predict}
+
+です。隠れユニットと対応する読み出し重みを同じ順に入れ替えると出力は変わりません。重み事後に複数のモードがあっても同じ関数を表す場合があるので、サンプラーの診断とともに関数値の標本を調べます。小規模ではHMC、大規模では変分近似などを使い、予測に必要な裾や重みの相関を点検します。
+
+## 一層の無限幅極限 {#sec-index-39-02}
+
+入力次元を $d$、隠れ幅を $m$ とし、$\psi$ をReLUとします。$u_j,b_j,v_j$ の成分は互いに独立な標準正規です。$\sigma_w,\sigma_b$ は固定の標準偏差とします。
+
+$$
+ \begin{aligned}
+ a_j(x)&=\sigma_w u_j^\mathsf T x/\sqrt d+\sigma_b b_j,\\
+ f_m(x)&=\frac1{\sqrt m}\sum_{j=1}^m v_j\psi(a_j(x)).
+ \end{aligned}
+$$ {#eq-p9-bnn-width}
+
+固定した有限入力集合 $x_{1:N}$ の関数値を考えます。隠れユニットごとのベクトル $(v_j\psi(a_j(x_i)))_{i=1}^N$ は独立同分布、平均0、有限共分散です。多変量中心極限定理により $m\to\infty$ で関数値ベクトルは同時正規に収束します。$1/\sqrt m$ が出力の分散を保ちます。$A,B$ をゼロ平均の同時正規とし、交差共分散を
+$C_1(x,z)=\sigma_b^2+\sigma_w^2 x^\mathsf T z/d$、周辺分散を対応する対角とすると、極限の共分散は $K_1(x,z)=\mathbb E[\psi(A)\psi(B)]$ です。
+
+## ReLU核を求める
+
+標準偏差を $s_x,s_z$、相関を $\cos\vartheta$ とします。二次元標準正規の極座標で方向は一様、半径二乗の期待値は2です。両方の射影が正の区間 $\varphi\in[\vartheta-\pi/2,\pi/2]$ で $\cos\varphi\cos(\varphi-\vartheta)$ を積分すると、
+
+$$
+ K_1(x,z)=\frac{s_x s_z}{2\pi}
+ \{\sin\vartheta+(\pi-\vartheta)\cos\vartheta\}
+$$ {#eq-p9-relu}
+
+を得ます。同一点の対角は $C_1(x,x)/2$ です。多層では
+$K_0(x,z)=x^\mathsf Tz/d$、
+$C_\ell(x,z)=\sigma_b^2+\sigma_w^2 K_{\ell-1}(x,z)$
+を使って同じ積分を繰り返します。これは固定深さ、独立重み、適切なfan-inスケーリングで各層の幅を増やす関数事前の極限です [@lee2018]。幅を固定して深さだけ増やす場合や、特徴をデータから学習した有限ネットワークには別の議論が必要です。
+
+## 有限幅の形と事後
+
+一つの入力で隠れ値を固定すると、線形読み出しの分散は $V=m^{-1}\sum_j\psi(a_j(x))^2$。隠れ値まで積分すると分散混合になります。前活性の分散を $\nu>0$ とすると、正規の対称性から $\mathbb E[\psi(A)^2]=\nu/2$、$\mathbb E[\psi(A)^4]=3\nu^2/2$ です。したがって
+
+$$
+ \frac{\mathbb E[f_m(x)^4]}{\mathbb E[f_m(x)^2]^2}-3
+ =\frac{3\operatorname{Var}(V)}{\mathbb E[V]^2}
+ =\frac{15}{m}.
+$$ {#eq-p9-excess}
+
+一層例では有限幅でも共分散は極限と同じですが、尖度は幅とともに変化します。有限個の標本で尖度を推定すると、幅を増やしても標本推定は単調に改善するとは限りません。
+
+![各幅で1万個の関数を独立に初期化した事前実験。左は固定入力の関数値、右は標本尖度と理論値です。](figures/ch39_width){#fig-p9-width width=94%}
+
+N23では有限幅の事後も計算します。隠れ値から特徴行列 $\Phi$ を作って固定すると、線形読み出しを積分した訓練共分散は $\Phi\Phi^\mathsf T+\tau^2 I$ です。事前から隠れ重みを引き、この周辺尤度で重み付けすれば、有限幅の事後に対する自己正規化重要度サンプリングになります。各成分はGaussian条件付けし、分散は全分散の法則で合成します。正規化済み重み $\omega_s$ から実効数 $1/\sum_s\omega_s^2$ を確認します。件数や入力次元が増えると事前を提案にした重みが少数の標本に集中しやすくなります。
+
+## NTKが表す勾配学習 {#sec-index-39-05}
+
+Neural Tangent Kernel（NTK）は $\Theta_w(x,z)=\nabla_w f_w(x)^\mathsf T\nabla_w f_w(z)$ です [@jacot2018]。二乗損失 $\tfrac12\sum_i(f_w(x_i)-y_i)^2$ の勾配流では、連鎖律より
+
+$$
+ \frac{d}{dt} f_{w(t)}(x)=
+ -\sum_i\Theta_{w(t)}(x,x_i)\{f_{w(t)}(x_i)-y_i\}
+$$ {#eq-p9-ntk-flow}
+
+です。式 @eq-p9-bnn-width の生の重みをすべて同じ学習率で動かす場合、読み出しの勾配内積は極限で $K_1$、隠れ層の勾配内積は $C_1\mathbb E[\psi'(A)\psi'(B)]$ です。ReLUでは二つの正領域の共通確率が $(\pi-\vartheta)/(2\pi)$ なので、
+
+$$
+ \Theta(x,z)=K_1(x,z)+C_1(x,z)\frac{\pi-\vartheta}{2\pi}.
+$$ {#eq-p9-ntk}
+
+読み出しだけを学習する場合は第2項が消えます。適切なスケーリングと固定深さなどの条件で、幅が大きいと学習中のNTKを定数に近似できる場合があります。NNGPは初期関数の共分散、NTKは勾配学習の運動を表します。NTKを別途GPの核として使うなら、事前と観測尤度を定め直します。
+
+~~~{.python .p9-check}
+import numpy as np
+from neural_priors import finite_ntk_samples, relu_kernels
+
+x = np.array([[.60, -.75], [-.4, .8], [.5, .4]])
+prior, tangent = relu_kernels(x, x, depth=1)
+np.testing.assert_allclose(tangent.diagonal(), 2*prior.diagonal())
+estimate = finite_ntk_samples(x, width=48, draws=500, seed=402)
+np.testing.assert_allclose(estimate, tangent, atol=.045)
+~~~
+
+E08のNNGPは2層のReLU核とGaussian尤度で厳密なGP条件付けをします。核係数とノイズは固定です。入力スケールによって事前の相関は変化し、核の半正定値性だけで段差や周期に適したモデルとは判断できません。
+
+## 章末演習
+
+1. 隠れ活性を恒等写像とし、バイアスを0にした場合の一層の核を求めてください。
+2. 幅12と48での理論の超過尖度を比較してください。
+3. 式 @eq-p9-ntk-flow で訓練点以外の出力を動かすのに必要な量を挙げ、GPの予測分布との違いを説明してください。

@@ -1,0 +1,83 @@
+---
+title: "Pythonで学ぶベイズ最適化と能動学習"
+subtitle: "第2巻　ガウス過程と確率的モデリング｜第VI部　複数出力・情報源"
+lang: ja
+author: tanakakao
+date: "2026-12-02"
+date-format: "YYYY年M月D日"
+number-sections: true
+number-offset: [26]
+top-level-division: chapter
+bibliography:
+  - ../references/part6.bib
+crossref:
+  chapters: true
+  fig-title: 図
+  fig-prefix: 図
+  eq-prefix: 式
+  tbl-title: 表
+  tbl-prefix: 表
+language:
+  crossref-ch-prefix: "第"
+execute:
+  enabled: false
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    default-image-extension: svg
+    css: book.css
+  pdf:
+    documentclass: scrbook
+    top-level-division: chapter
+    pdf-engine: xelatex
+    mainfont: "Noto Serif"
+    CJKmainfont: "Noto Serif CJK JP"
+    CJKsansfont: "Noto Sans CJK JP"
+    CJKmonofont: "Noto Sans Mono CJK JP"
+    CJKoptions: [AutoFakeSlant=0.18]
+    sansfont: "Noto Sans"
+    monofont: "DejaVu Sans Mono"
+    geometry: [top=22mm, bottom=24mm, inner=23mm, outer=23mm]
+    papersize: a4
+    fontsize: 11pt
+    classoption: [oneside, openany, numbers=noenddot]
+    toc: true
+    toc-depth: 1
+    include-in-header: preamble.tex
+    latex-auto-install: false
+---
+
+# この部の読み方 {.unnumbered}
+
+同じ条件から得る強度と導電率、製造ラインごとの測定、スペクトル、粗い計算と精密な計算を考えます。観測間の依存を共分散で表すと、ある測定が別の応答の予測を変えます。この部では、どう共有するか、観測の整列や欠測が計算をどう変えるか、低忠実度から得た情報が高忠実度をいつ助けるかを調べます。多変量正規分布とGP回帰を前提とし、Kronecker積の計算はこの部で必要な範囲を復習します。
+
+| 読みたい内容 | 章 | 実習 |
+|---|---|---|
+| 出力どうしの共分散の作り方 | 第27章 | N16 |
+| 不整列な観測、ノイズ、負の転移 | 第28章 | N16 |
+| 波長方向の関数、欠測、同時標本 | 第29章 | N17 |
+| 低・高忠実度の共有と系統差 | 第30章 | N18 |
+
+実験E06では同じ乱数種を比較方式で対応させています。RMSEは合成の潜在真値、NLPDとCRPSは将来観測の予測分布、被覆率と幅は将来観測に対する点別95%予測区間の評価です。タスク間・波長間の同時分布は、共同標本と交差共分散を別途確認します。
+
+~~~{=latex}
+\setcounter{chapter}{26}
+~~~
+
+{{< include chapters/27-multioutput-gp.qmd >}}
+
+{{< include chapters/28-multitask-gp.qmd >}}
+
+{{< include chapters/29-structured-output.qmd >}}
+
+{{< include chapters/30-multi-fidelity.qmd >}}
+
+{{< include appendices/part06-answers.qmd >}}
+
+# 参考文献 {.unnumbered}
+
+::: {#refs}
+:::

@@ -1,0 +1,272 @@
+# 事項索引 {#sec-subject-index}
+
+欧文・略語はアルファベット順、和文は読み順に並べています。PDFのページ番号とHTMLの節番号から該当箇所へ移動できます。
+
+~~~{=latex}
+\begingroup\small
+\renewcommand{\arraystretch}{1.02}
+~~~
+
+## 欧文・略語
+
+::: {.content-visible when-format="pdf"}
+
+| 用語 | ページ |
+|---|---|
+| Active Subspace | \hyperref[sec-index-24-05]{\pageref*{sec-index-24-05}} |
+| Adam | \hyperref[sec-index-12-03]{\pageref*{sec-index-12-03}} |
+| ALEBO・REMBO | \hyperref[sec-index-26-06]{\pageref*{sec-index-26-06}} |
+| ARD（自動関連度決定） | \hyperref[sec-index-08-06]{\pageref*{sec-index-08-06}}、\hyperref[sec-index-23-03]{\pageref*{sec-index-23-03}} |
+| AUPRC（適合率・再現率曲線の面積） | \hyperref[sec-index-42-02]{\pageref*{sec-index-42-02}} |
+| AUROC（ROC曲線の面積） | \hyperref[sec-index-42-02]{\pageref*{sec-index-42-02}} |
+| BALD | \hyperref[sec-index-48-03]{\pageref*{sec-index-48-03}} |
+| Bochnerの定理 | \hyperref[sec-index-07-06]{\pageref*{sec-index-07-06}}、\hyperref[sec-index-10-01]{\pageref*{sec-index-10-01}} |
+| Bootstrap | \hyperref[sec-index-40-02]{\pageref*{sec-index-40-02}} |
+| Brierスコア | \hyperref[sec-index-42-03]{\pageref*{sec-index-42-03}} |
+| Change Point・Change Window | \hyperref[sec-index-11-02]{\pageref*{sec-index-11-02}}、\hyperref[sec-index-11-03]{\pageref*{sec-index-11-03}} |
+| Cholesky分解 | \hyperref[sec-index-06-01]{\pageref*{sec-index-06-01}}、\hyperref[sec-index-44-03]{\pageref*{sec-index-44-03}} |
+| Co-Kriging | \hyperref[sec-index-30-02]{\pageref*{sec-index-30-02}} |
+| CRPS | \hyperref[sec-index-41-03]{\pageref*{sec-index-41-03}} |
+| Deep Gaussian Process（DGP） | \hyperref[sec-index-38-01]{\pageref*{sec-index-38-01}}、\hyperref[sec-index-38-02]{\pageref*{sec-index-38-02}} |
+| Deep Kernel Learning（DKL） | \hyperref[sec-index-37-02]{\pageref*{sec-index-37-02}}、\hyperref[sec-index-37-03]{\pageref*{sec-index-37-03}} |
+| DTC・FITC | \hyperref[sec-index-15-02]{\pageref*{sec-index-15-02}} |
+| ELBO（変分下限） | \hyperref[sec-index-14-02]{\pageref*{sec-index-14-02}}、\hyperref[sec-index-15-05]{\pageref*{sec-index-15-05}} |
+| EP（期待値伝播） | \hyperref[sec-index-31-03]{\pageref*{sec-index-31-03}} |
+| ESS（有効サンプルサイズ） | \hyperref[sec-index-13-04]{\pageref*{sec-index-13-04}} |
+| Gibbsカーネル | \hyperref[sec-index-11-05]{\pageref*{sec-index-11-05}} |
+| GP-LVM | \hyperref[sec-index-26-04]{\pageref*{sec-index-26-04}} |
+| Gram行列 | \hyperref[sec-index-07-01]{\pageref*{sec-index-07-01}} |
+| HMC（Hamiltonian Monte Carlo） | \hyperref[sec-index-13-03]{\pageref*{sec-index-13-03}} |
+| ICM（Intrinsic Coregionalization Model） | \hyperref[sec-index-27-03]{\pageref*{sec-index-27-03}} |
+| Input Warping | \hyperref[sec-index-11-04]{\pageref*{sec-index-11-04}} |
+| jitter | \hyperref[sec-index-06-04]{\pageref*{sec-index-06-04}} |
+| Kronecker積 | \hyperref[sec-index-16-02]{\pageref*{sec-index-16-02}}、\hyperref[sec-index-29-02]{\pageref*{sec-index-29-02}} |
+| Laplace近似 | \hyperref[sec-index-31-02]{\pageref*{sec-index-31-02}}、\hyperref[sec-index-18-04]{\pageref*{sec-index-18-04}} |
+| L-BFGS | \hyperref[sec-index-12-04]{\pageref*{sec-index-12-04}} |
+| LMC（Linear Model of Coregionalization） | \hyperref[sec-index-27-04]{\pageref*{sec-index-27-04}} |
+| MAP推定 | \hyperref[sec-index-05-04]{\pageref*{sec-index-05-04}}、\hyperref[sec-index-25-04]{\pageref*{sec-index-25-04}} |
+| Matérnカーネル | \hyperref[sec-index-08-02]{\pageref*{sec-index-08-02}} |
+| MCMC | \hyperref[sec-index-13-02]{\pageref*{sec-index-13-02}} |
+| Mercerの定理 | \hyperref[sec-index-07-04]{\pageref*{sec-index-07-04}} |
+| Multi-Fidelity（複数の忠実度） | \hyperref[sec-index-30-01]{\pageref*{sec-index-30-01}}、\hyperref[sec-index-30-03]{\pageref*{sec-index-30-03}} |
+| NLPD（負の対数予測密度） | \hyperref[sec-index-41-03]{\pageref*{sec-index-41-03}} |
+| NNGP・NTK | \hyperref[sec-index-39-02]{\pageref*{sec-index-39-02}}、\hyperref[sec-index-39-05]{\pageref*{sec-index-39-05}} |
+| NUTS | \hyperref[sec-index-13-03]{\pageref*{sec-index-13-03}} |
+| One-vs-Rest | \hyperref[sec-index-33-04]{\pageref*{sec-index-33-04}} |
+| PCA（主成分分析） | \hyperref[sec-index-24-02]{\pageref*{sec-index-24-02}}、\hyperref[sec-index-46-03]{\pageref*{sec-index-46-03}} |
+| PIT（確率積分変換） | \hyperref[sec-index-21-02]{\pageref*{sec-index-21-02}}、\hyperref[sec-index-41-04]{\pageref*{sec-index-41-04}} |
+| PLS（部分最小二乗法） | \hyperref[sec-index-24-03]{\pageref*{sec-index-24-03}} |
+| Poisson・NB2（件数の尤度） | \hyperref[sec-index-35-02]{\pageref*{sec-index-35-02}}、\hyperref[sec-index-35-03]{\pageref*{sec-index-35-03}} |
+| Probitリンク | \hyperref[sec-index-32-02]{\pageref*{sec-index-32-02}}、\hyperref[sec-index-34-03]{\pageref*{sec-index-34-03}} |
+| qNEI（ノイズを考慮するバッチ期待改善） | \hyperref[sec-index-47-03]{\pageref*{sec-index-47-03}} |
+| Rational Quadraticカーネル | \hyperref[sec-index-08-03]{\pageref*{sec-index-08-03}} |
+| RBFカーネル | \hyperref[sec-index-08-02]{\pageref*{sec-index-08-02}}、\hyperref[sec-index-19-04]{\pageref*{sec-index-19-04}} |
+| RFF（ランダムFourier特徴） | \hyperref[sec-index-10-04]{\pageref*{sec-index-10-04}} |
+| RKHS（再生核Hilbert空間） | \hyperref[sec-index-07-05]{\pageref*{sec-index-07-05}} |
+| RPS（順位確率スコア） | \hyperref[sec-index-42-04]{\pageref*{sec-index-42-04}} |
+| SAAS・MAP-SAAS | \hyperref[sec-index-25-02]{\pageref*{sec-index-25-02}}、\hyperref[sec-index-25-04]{\pageref*{sec-index-25-04}} |
+| Schur補行列 | \hyperref[sec-index-02-05]{\pageref*{sec-index-02-05}} |
+| SKI（構造化カーネル補間） | \hyperref[sec-index-16-04]{\pageref*{sec-index-16-04}} |
+| SLQ（確率的Lanczos求積） | \hyperref[sec-index-16-06]{\pageref*{sec-index-16-06}} |
+| Softmaxリンク | \hyperref[sec-index-33-01]{\pageref*{sec-index-33-01}}、\hyperref[sec-index-33-02]{\pageref*{sec-index-33-02}} |
+| Split conformal予測 | \hyperref[sec-index-21-03]{\pageref*{sec-index-21-03}} |
+| Student-t尤度 | \hyperref[sec-index-18-02]{\pageref*{sec-index-18-02}}、\hyperref[sec-index-18-03]{\pageref*{sec-index-18-03}} |
+| SVGP（疎な変分GP） | \hyperref[sec-index-15-05]{\pageref*{sec-index-15-05}} |
+| Toeplitz構造 | \hyperref[sec-index-16-03]{\pageref*{sec-index-16-03}} |
+| VAE（変分オートエンコーダ） | \hyperref[sec-index-26-03]{\pageref*{sec-index-26-03}} |
+
+:::
+
+::: {.content-visible when-format="html"}
+
+| 用語 | 章・節 |
+|---|---|
+| Active Subspace | [第24章 24.5](../chapters/24-linear-reduction.qmd#sec-index-24-05) |
+| Adam | [第12章 12.3](../chapters/12-optimization-training.qmd#sec-index-12-03) |
+| ALEBO・REMBO | [第26章 26.6](../chapters/26-nonlinear-reduction.qmd#sec-index-26-06) |
+| ARD（自動関連度決定） | [第8章 8.6](../chapters/08-basic-kernels.qmd#sec-index-08-06)、[第23章 23.3](../chapters/23-high-dimensional-gp.qmd#sec-index-23-03) |
+| AUPRC（適合率・再現率曲線の面積） | [第42章 42.2](../chapters/42-classification-and-ordinal-evaluation.qmd#sec-index-42-02) |
+| AUROC（ROC曲線の面積） | [第42章 42.2](../chapters/42-classification-and-ordinal-evaluation.qmd#sec-index-42-02) |
+| BALD | [第48章 48.3](../chapters/48-probabilistic-models-and-al.qmd#sec-index-48-03) |
+| Bochnerの定理 | [第7章 7.6](../chapters/07-kernel-foundations.qmd#sec-index-07-06)、[第10章 10.1](../chapters/10-spectral-kernels.qmd#sec-index-10-01) |
+| Bootstrap | [第40章 40.2](../chapters/40-non-gp-surrogates.qmd#sec-index-40-02) |
+| Brierスコア | [第42章 42.3](../chapters/42-classification-and-ordinal-evaluation.qmd#sec-index-42-03) |
+| Change Point・Change Window | [第11章 11.2](../chapters/11-nonstationary-kernels.qmd#sec-index-11-02)、[第11章 11.3](../chapters/11-nonstationary-kernels.qmd#sec-index-11-03) |
+| Cholesky分解 | [第6章 6.1](../chapters/06-numerical-gp.qmd#sec-index-06-01)、[第44章 44.3](../chapters/44-comparison-and-failure-diagnosis.qmd#sec-index-44-03) |
+| Co-Kriging | [第30章 30.2](../chapters/30-multi-fidelity.qmd#sec-index-30-02) |
+| CRPS | [第41章 41.3](../chapters/41-regression-and-distribution-evaluation.qmd#sec-index-41-03) |
+| Deep Gaussian Process（DGP） | [第38章 38.1](../chapters/38-deep-gaussian-process.qmd#sec-index-38-01)、[第38章 38.2](../chapters/38-deep-gaussian-process.qmd#sec-index-38-02) |
+| Deep Kernel Learning（DKL） | [第37章 37.2](../chapters/37-deep-kernel-learning.qmd#sec-index-37-02)、[第37章 37.3](../chapters/37-deep-kernel-learning.qmd#sec-index-37-03) |
+| DTC・FITC | [第15章 15.2](../chapters/15-sparse-gp.qmd#sec-index-15-02) |
+| ELBO（変分下限） | [第14章 14.2](../chapters/14-variational-inference.qmd#sec-index-14-02)、[第15章 15.5](../chapters/15-sparse-gp.qmd#sec-index-15-05) |
+| EP（期待値伝播） | [第31章 31.3](../chapters/31-nonconjugate-gp.qmd#sec-index-31-03) |
+| ESS（有効サンプルサイズ） | [第13章 13.4](../chapters/13-mcmc-full-bayes.qmd#sec-index-13-04) |
+| Gibbsカーネル | [第11章 11.5](../chapters/11-nonstationary-kernels.qmd#sec-index-11-05) |
+| GP-LVM | [第26章 26.4](../chapters/26-nonlinear-reduction.qmd#sec-index-26-04) |
+| Gram行列 | [第7章 7.1](../chapters/07-kernel-foundations.qmd#sec-index-07-01) |
+| HMC（Hamiltonian Monte Carlo） | [第13章 13.3](../chapters/13-mcmc-full-bayes.qmd#sec-index-13-03) |
+| ICM（Intrinsic Coregionalization Model） | [第27章 27.3](../chapters/27-multioutput-gp.qmd#sec-index-27-03) |
+| Input Warping | [第11章 11.4](../chapters/11-nonstationary-kernels.qmd#sec-index-11-04) |
+| jitter | [第6章 6.4](../chapters/06-numerical-gp.qmd#sec-index-06-04) |
+| Kronecker積 | [第16章 16.2](../chapters/16-structured-gp.qmd#sec-index-16-02)、[第29章 29.2](../chapters/29-structured-output.qmd#sec-index-29-02) |
+| Laplace近似 | [第31章 31.2](../chapters/31-nonconjugate-gp.qmd#sec-index-31-02)、[第18章 18.4](../chapters/18-robust-observation-models.qmd#sec-index-18-04) |
+| L-BFGS | [第12章 12.4](../chapters/12-optimization-training.qmd#sec-index-12-04) |
+| LMC（Linear Model of Coregionalization） | [第27章 27.4](../chapters/27-multioutput-gp.qmd#sec-index-27-04) |
+| MAP推定 | [第5章 5.4](../chapters/05-marginal-likelihood.qmd#sec-index-05-04)、[第25章 25.4](../chapters/25-sparse-priors.qmd#sec-index-25-04) |
+| Matérnカーネル | [第8章 8.2](../chapters/08-basic-kernels.qmd#sec-index-08-02) |
+| MCMC | [第13章 13.2](../chapters/13-mcmc-full-bayes.qmd#sec-index-13-02) |
+| Mercerの定理 | [第7章 7.4](../chapters/07-kernel-foundations.qmd#sec-index-07-04) |
+| Multi-Fidelity（複数の忠実度） | [第30章 30.1](../chapters/30-multi-fidelity.qmd#sec-index-30-01)、[第30章 30.3](../chapters/30-multi-fidelity.qmd#sec-index-30-03) |
+| NLPD（負の対数予測密度） | [第41章 41.3](../chapters/41-regression-and-distribution-evaluation.qmd#sec-index-41-03) |
+| NNGP・NTK | [第39章 39.2](../chapters/39-bnn-nngp-ntk.qmd#sec-index-39-02)、[第39章 39.5](../chapters/39-bnn-nngp-ntk.qmd#sec-index-39-05) |
+| NUTS | [第13章 13.3](../chapters/13-mcmc-full-bayes.qmd#sec-index-13-03) |
+| One-vs-Rest | [第33章 33.4](../chapters/33-multiclass-gp.qmd#sec-index-33-04) |
+| PCA（主成分分析） | [第24章 24.2](../chapters/24-linear-reduction.qmd#sec-index-24-02)、[第46章 46.3](../chapters/46-modeling-public-data.qmd#sec-index-46-03) |
+| PIT（確率積分変換） | [第21章 21.2](../chapters/21-predictive-calibration.qmd#sec-index-21-02)、[第41章 41.4](../chapters/41-regression-and-distribution-evaluation.qmd#sec-index-41-04) |
+| PLS（部分最小二乗法） | [第24章 24.3](../chapters/24-linear-reduction.qmd#sec-index-24-03) |
+| Poisson・NB2（件数の尤度） | [第35章 35.2](../chapters/35-other-observations.qmd#sec-index-35-02)、[第35章 35.3](../chapters/35-other-observations.qmd#sec-index-35-03) |
+| Probitリンク | [第32章 32.2](../chapters/32-binary-gp.qmd#sec-index-32-02)、[第34章 34.3](../chapters/34-ordinal-gp.qmd#sec-index-34-03) |
+| qNEI（ノイズを考慮するバッチ期待改善） | [第47章 47.3](../chapters/47-probabilistic-models-and-bo.qmd#sec-index-47-03) |
+| Rational Quadraticカーネル | [第8章 8.3](../chapters/08-basic-kernels.qmd#sec-index-08-03) |
+| RBFカーネル | [第8章 8.2](../chapters/08-basic-kernels.qmd#sec-index-08-02)、[第19章 19.4](../chapters/19-uncertain-inputs.qmd#sec-index-19-04) |
+| RFF（ランダムFourier特徴） | [第10章 10.4](../chapters/10-spectral-kernels.qmd#sec-index-10-04) |
+| RKHS（再生核Hilbert空間） | [第7章 7.5](../chapters/07-kernel-foundations.qmd#sec-index-07-05) |
+| RPS（順位確率スコア） | [第42章 42.4](../chapters/42-classification-and-ordinal-evaluation.qmd#sec-index-42-04) |
+| SAAS・MAP-SAAS | [第25章 25.2](../chapters/25-sparse-priors.qmd#sec-index-25-02)、[第25章 25.4](../chapters/25-sparse-priors.qmd#sec-index-25-04) |
+| Schur補行列 | [第2章 2.5](../chapters/02-multivariate-normal.qmd#sec-index-02-05) |
+| SKI（構造化カーネル補間） | [第16章 16.4](../chapters/16-structured-gp.qmd#sec-index-16-04) |
+| SLQ（確率的Lanczos求積） | [第16章 16.6](../chapters/16-structured-gp.qmd#sec-index-16-06) |
+| Softmaxリンク | [第33章 33.1](../chapters/33-multiclass-gp.qmd#sec-index-33-01)、[第33章 33.2](../chapters/33-multiclass-gp.qmd#sec-index-33-02) |
+| Split conformal予測 | [第21章 21.3](../chapters/21-predictive-calibration.qmd#sec-index-21-03) |
+| Student-t尤度 | [第18章 18.2](../chapters/18-robust-observation-models.qmd#sec-index-18-02)、[第18章 18.3](../chapters/18-robust-observation-models.qmd#sec-index-18-03) |
+| SVGP（疎な変分GP） | [第15章 15.5](../chapters/15-sparse-gp.qmd#sec-index-15-05) |
+| Toeplitz構造 | [第16章 16.3](../chapters/16-structured-gp.qmd#sec-index-16-03) |
+| VAE（変分オートエンコーダ） | [第26章 26.3](../chapters/26-nonlinear-reduction.qmd#sec-index-26-03) |
+
+:::
+
+## 和文
+
+::: {.content-visible when-format="pdf"}
+
+| 用語 | ページ |
+|---|---|
+| 異常な長さ尺度 | \hyperref[sec-index-44-02]{\pageref*{sec-index-44-02}} |
+| 応答の順序性 | \hyperref[sec-index-34-01]{\pageref*{sec-index-34-01}} |
+| カーネル合成 | \hyperref[sec-index-09-02]{\pageref*{sec-index-09-02}} |
+| 外挿 | \hyperref[sec-index-04-04]{\pageref*{sec-index-04-04}}、\hyperref[sec-index-20-04]{\pageref*{sec-index-20-04}}、\hyperref[sec-index-41-05]{\pageref*{sec-index-41-05}} |
+| ガウス過程回帰 | \hyperref[sec-index-04-01]{\pageref*{sec-index-04-01}}、\hyperref[sec-index-04-02]{\pageref*{sec-index-04-02}} |
+| 確率過程 | \hyperref[sec-index-03-06]{\pageref*{sec-index-03-06}} |
+| 確率校正 | \hyperref[sec-index-21-02]{\pageref*{sec-index-21-02}}、\hyperref[sec-index-42-03]{\pageref*{sec-index-42-03}}、\hyperref[sec-index-43-03]{\pageref*{sec-index-43-03}} |
+| 確率的サロゲート | \hyperref[sec-index-01-02]{\pageref*{sec-index-01-02}} |
+| 確率スコア | \hyperref[sec-index-41-03]{\pageref*{sec-index-41-03}}、\hyperref[sec-index-42-03]{\pageref*{sec-index-42-03}} |
+| 完全ベイズ推論 | \hyperref[sec-index-05-04]{\pageref*{sec-index-05-04}}、\hyperref[sec-index-13-01]{\pageref*{sec-index-13-01}} |
+| 観測ノイズ（同分散・異分散） | \hyperref[sec-index-17-02]{\pageref*{sec-index-17-02}}、\hyperref[sec-index-17-05]{\pageref*{sec-index-17-05}} |
+| 共役勾配法 | \hyperref[sec-index-06-05]{\pageref*{sec-index-06-05}}、\hyperref[sec-index-16-05]{\pageref*{sec-index-16-05}} |
+| 近似事後分布 | \hyperref[sec-index-14-03]{\pageref*{sec-index-14-03}}、\hyperref[sec-index-31-05]{\pageref*{sec-index-31-05}} |
+| 繰り返し測定 | \hyperref[sec-index-17-03]{\pageref*{sec-index-17-03}}、\hyperref[sec-index-20-03]{\pageref*{sec-index-20-03}} |
+| 経験ベイズ | \hyperref[sec-index-03-04]{\pageref*{sec-index-03-04}} |
+| 欠測 | \hyperref[sec-index-28-04]{\pageref*{sec-index-28-04}}、\hyperref[sec-index-29-04]{\pageref*{sec-index-29-04}} |
+| 検証分割（グループ・時間） | \hyperref[sec-index-43-02]{\pageref*{sec-index-43-02}} |
+| 交互作用 | \hyperref[sec-index-09-05]{\pageref*{sec-index-09-05}}、\hyperref[sec-index-22-03]{\pageref*{sec-index-22-03}} |
+| 交換可能性 | \hyperref[sec-index-21-03]{\pageref*{sec-index-21-03}} |
+| 混合変数 | \hyperref[sec-index-22-02]{\pageref*{sec-index-22-02}}、\hyperref[sec-index-36-03]{\pageref*{sec-index-36-03}} |
+| 再パラメータ化 | \hyperref[sec-index-14-04]{\pageref*{sec-index-14-04}} |
+| 残差と失敗診断 | \hyperref[sec-index-18-01]{\pageref*{sec-index-18-01}}、\hyperref[sec-index-44-05]{\pageref*{sec-index-44-05}} |
+| 識別可能性 | \hyperref[sec-index-09-04]{\pageref*{sec-index-09-04}}、\hyperref[sec-index-33-02]{\pageref*{sec-index-33-02}}、\hyperref[sec-index-34-02]{\pageref*{sec-index-34-02}} |
+| 事後予測 | \hyperref[sec-index-03-03]{\pageref*{sec-index-03-03}}、\hyperref[sec-index-04-02]{\pageref*{sec-index-04-02}} |
+| 事前予測 | \hyperref[sec-index-03-04]{\pageref*{sec-index-03-04}}、\hyperref[sec-index-08-01]{\pageref*{sec-index-08-01}} |
+| 周辺尤度 | \hyperref[sec-index-03-02]{\pageref*{sec-index-03-02}}、\hyperref[sec-index-05-01]{\pageref*{sec-index-05-01}} |
+| 条件数 | \hyperref[sec-index-06-03]{\pageref*{sec-index-06-03}} |
+| 信用区間 | \hyperref[sec-index-21-01]{\pageref*{sec-index-21-01}} |
+| 成分分解 | \hyperref[sec-index-09-03]{\pageref*{sec-index-09-03}} |
+| 潜在値と観測値 | \hyperref[sec-index-04-02]{\pageref*{sec-index-04-02}}、\hyperref[sec-index-31-01]{\pageref*{sec-index-31-01}} |
+| 組成（単体・対数比） | \hyperref[sec-index-22-04]{\pageref*{sec-index-22-04}} |
+| 多出力ガウス過程 | \hyperref[sec-index-27-01]{\pageref*{sec-index-27-01}}、\hyperref[sec-index-27-05]{\pageref*{sec-index-27-05}} |
+| 長さ尺度 | \hyperref[sec-index-08-02]{\pageref*{sec-index-08-02}}、\hyperref[sec-index-44-02]{\pageref*{sec-index-44-02}} |
+| 定常性 | \hyperref[sec-index-07-06]{\pageref*{sec-index-07-06}}、\hyperref[sec-index-11-01]{\pageref*{sec-index-11-01}} |
+| 同時事後 | \hyperref[sec-index-04-02]{\pageref*{sec-index-04-02}}、\hyperref[sec-index-27-05]{\pageref*{sec-index-27-05}}、\hyperref[sec-index-47-02]{\pageref*{sec-index-47-02}} |
+| 独立モデル | \hyperref[sec-index-27-02]{\pageref*{sec-index-27-02}} |
+| 入力誤差 | \hyperref[sec-index-19-02]{\pageref*{sec-index-19-02}}、\hyperref[sec-index-19-03]{\pageref*{sec-index-19-03}}、\hyperref[sec-index-36-05]{\pageref*{sec-index-36-05}} |
+| 能動学習 | \hyperref[sec-index-48-01]{\pageref*{sec-index-48-01}}、\hyperref[sec-index-48-05]{\pageref*{sec-index-48-05}} |
+| 判定閾値 | \hyperref[sec-index-34-02]{\pageref*{sec-index-34-02}}、\hyperref[sec-index-42-05]{\pageref*{sec-index-42-05}} |
+| 非定常性 | \hyperref[sec-index-11-01]{\pageref*{sec-index-11-01}}、\hyperref[sec-index-11-05]{\pageref*{sec-index-11-05}} |
+| 被覆率 | \hyperref[sec-index-21-04]{\pageref*{sec-index-21-04}}、\hyperref[sec-index-41-04]{\pageref*{sec-index-41-04}} |
+| 負の転移 | \hyperref[sec-index-28-04]{\pageref*{sec-index-28-04}}、\hyperref[sec-index-30-04]{\pageref*{sec-index-30-04}} |
+| 不確実性の分解 | \hyperref[sec-index-20-01]{\pageref*{sec-index-20-01}}、\hyperref[sec-index-20-02]{\pageref*{sec-index-20-02}} |
+| ベイズ最適化 | \hyperref[sec-index-47-01]{\pageref*{sec-index-47-01}}、\hyperref[sec-index-47-04]{\pageref*{sec-index-47-04}} |
+| 母集団の校正 | \hyperref[sec-index-21-04]{\pageref*{sec-index-21-04}} |
+| マルチタスク | \hyperref[sec-index-28-01]{\pageref*{sec-index-28-01}} |
+| モデル選択 | \hyperref[sec-index-43-03]{\pageref*{sec-index-43-03}}、\hyperref[sec-index-45-02]{\pageref*{sec-index-45-02}} |
+| 誘導変数・誘導点 | \hyperref[sec-index-15-01]{\pageref*{sec-index-15-01}}、\hyperref[sec-index-15-06]{\pageref*{sec-index-15-06}} |
+| 予測区間 | \hyperref[sec-index-21-01]{\pageref*{sec-index-21-01}}、\hyperref[sec-index-41-04]{\pageref*{sec-index-41-04}} |
+| ラベルノイズ | \hyperref[sec-index-36-05]{\pageref*{sec-index-36-05}} |
+| 離散観測の尤度 | \hyperref[sec-index-31-01]{\pageref*{sec-index-31-01}}、\hyperref[sec-index-35-02]{\pageref*{sec-index-35-02}} |
+| レベル集合推定 | \hyperref[sec-index-48-04]{\pageref*{sec-index-48-04}} |
+| ロット間分散 | \hyperref[sec-index-20-03]{\pageref*{sec-index-20-03}}、\hyperref[sec-index-44-01]{\pageref*{sec-index-44-01}} |
+
+:::
+
+::: {.content-visible when-format="html"}
+
+| 用語 | 章・節 |
+|---|---|
+| 異常な長さ尺度 | [第44章 44.2](../chapters/44-comparison-and-failure-diagnosis.qmd#sec-index-44-02) |
+| 応答の順序性 | [第34章 34.1](../chapters/34-ordinal-gp.qmd#sec-index-34-01) |
+| カーネル合成 | [第9章 9.2](../chapters/09-kernel-composition.qmd#sec-index-09-02) |
+| 外挿 | [第4章 4.4](../chapters/04-gp-regression.qmd#sec-index-04-04)、[第20章 20.4](../chapters/20-variance-decomposition.qmd#sec-index-20-04)、[第41章 41.5](../chapters/41-regression-and-distribution-evaluation.qmd#sec-index-41-05) |
+| ガウス過程回帰 | [第4章 4.1](../chapters/04-gp-regression.qmd#sec-index-04-01)、[第4章 4.2](../chapters/04-gp-regression.qmd#sec-index-04-02) |
+| 確率過程 | [第3章 3.6](../chapters/03-bayes-processes.qmd#sec-index-03-06) |
+| 確率校正 | [第21章 21.2](../chapters/21-predictive-calibration.qmd#sec-index-21-02)、[第42章 42.3](../chapters/42-classification-and-ordinal-evaluation.qmd#sec-index-42-03)、[第43章 43.3](../chapters/43-validation-design.qmd#sec-index-43-03) |
+| 確率的サロゲート | [第1章 1.2](../chapters/01-surrogate.qmd#sec-index-01-02) |
+| 確率スコア | [第41章 41.3](../chapters/41-regression-and-distribution-evaluation.qmd#sec-index-41-03)、[第42章 42.3](../chapters/42-classification-and-ordinal-evaluation.qmd#sec-index-42-03) |
+| 完全ベイズ推論 | [第5章 5.4](../chapters/05-marginal-likelihood.qmd#sec-index-05-04)、[第13章 13.1](../chapters/13-mcmc-full-bayes.qmd#sec-index-13-01) |
+| 観測ノイズ（同分散・異分散） | [第17章 17.2](../chapters/17-observation-noise.qmd#sec-index-17-02)、[第17章 17.5](../chapters/17-observation-noise.qmd#sec-index-17-05) |
+| 共役勾配法 | [第6章 6.5](../chapters/06-numerical-gp.qmd#sec-index-06-05)、[第16章 16.5](../chapters/16-structured-gp.qmd#sec-index-16-05) |
+| 近似事後分布 | [第14章 14.3](../chapters/14-variational-inference.qmd#sec-index-14-03)、[第31章 31.5](../chapters/31-nonconjugate-gp.qmd#sec-index-31-05) |
+| 繰り返し測定 | [第17章 17.3](../chapters/17-observation-noise.qmd#sec-index-17-03)、[第20章 20.3](../chapters/20-variance-decomposition.qmd#sec-index-20-03) |
+| 経験ベイズ | [第3章 3.4](../chapters/03-bayes-processes.qmd#sec-index-03-04) |
+| 欠測 | [第28章 28.4](../chapters/28-multitask-gp.qmd#sec-index-28-04)、[第29章 29.4](../chapters/29-structured-output.qmd#sec-index-29-04) |
+| 検証分割（グループ・時間） | [第43章 43.2](../chapters/43-validation-design.qmd#sec-index-43-02) |
+| 交互作用 | [第9章 9.5](../chapters/09-kernel-composition.qmd#sec-index-09-05)、[第22章 22.3](../chapters/22-mixed-composition.qmd#sec-index-22-03) |
+| 交換可能性 | [第21章 21.3](../chapters/21-predictive-calibration.qmd#sec-index-21-03) |
+| 混合変数 | [第22章 22.2](../chapters/22-mixed-composition.qmd#sec-index-22-02)、[第36章 36.3](../chapters/36-classifier-design.qmd#sec-index-36-03) |
+| 再パラメータ化 | [第14章 14.4](../chapters/14-variational-inference.qmd#sec-index-14-04) |
+| 残差と失敗診断 | [第18章 18.1](../chapters/18-robust-observation-models.qmd#sec-index-18-01)、[第44章 44.5](../chapters/44-comparison-and-failure-diagnosis.qmd#sec-index-44-05) |
+| 識別可能性 | [第9章 9.4](../chapters/09-kernel-composition.qmd#sec-index-09-04)、[第33章 33.2](../chapters/33-multiclass-gp.qmd#sec-index-33-02)、[第34章 34.2](../chapters/34-ordinal-gp.qmd#sec-index-34-02) |
+| 事後予測 | [第3章 3.3](../chapters/03-bayes-processes.qmd#sec-index-03-03)、[第4章 4.2](../chapters/04-gp-regression.qmd#sec-index-04-02) |
+| 事前予測 | [第3章 3.4](../chapters/03-bayes-processes.qmd#sec-index-03-04)、[第8章 8.1](../chapters/08-basic-kernels.qmd#sec-index-08-01) |
+| 周辺尤度 | [第3章 3.2](../chapters/03-bayes-processes.qmd#sec-index-03-02)、[第5章 5.1](../chapters/05-marginal-likelihood.qmd#sec-index-05-01) |
+| 条件数 | [第6章 6.3](../chapters/06-numerical-gp.qmd#sec-index-06-03) |
+| 信用区間 | [第21章 21.1](../chapters/21-predictive-calibration.qmd#sec-index-21-01) |
+| 成分分解 | [第9章 9.3](../chapters/09-kernel-composition.qmd#sec-index-09-03) |
+| 潜在値と観測値 | [第4章 4.2](../chapters/04-gp-regression.qmd#sec-index-04-02)、[第31章 31.1](../chapters/31-nonconjugate-gp.qmd#sec-index-31-01) |
+| 組成（単体・対数比） | [第22章 22.4](../chapters/22-mixed-composition.qmd#sec-index-22-04) |
+| 多出力ガウス過程 | [第27章 27.1](../chapters/27-multioutput-gp.qmd#sec-index-27-01)、[第27章 27.5](../chapters/27-multioutput-gp.qmd#sec-index-27-05) |
+| 長さ尺度 | [第8章 8.2](../chapters/08-basic-kernels.qmd#sec-index-08-02)、[第44章 44.2](../chapters/44-comparison-and-failure-diagnosis.qmd#sec-index-44-02) |
+| 定常性 | [第7章 7.6](../chapters/07-kernel-foundations.qmd#sec-index-07-06)、[第11章 11.1](../chapters/11-nonstationary-kernels.qmd#sec-index-11-01) |
+| 同時事後 | [第4章 4.2](../chapters/04-gp-regression.qmd#sec-index-04-02)、[第27章 27.5](../chapters/27-multioutput-gp.qmd#sec-index-27-05)、[第47章 47.2](../chapters/47-probabilistic-models-and-bo.qmd#sec-index-47-02) |
+| 独立モデル | [第27章 27.2](../chapters/27-multioutput-gp.qmd#sec-index-27-02) |
+| 入力誤差 | [第19章 19.2](../chapters/19-uncertain-inputs.qmd#sec-index-19-02)、[第19章 19.3](../chapters/19-uncertain-inputs.qmd#sec-index-19-03)、[第36章 36.5](../chapters/36-classifier-design.qmd#sec-index-36-05) |
+| 能動学習 | [第48章 48.1](../chapters/48-probabilistic-models-and-al.qmd#sec-index-48-01)、[第48章 48.5](../chapters/48-probabilistic-models-and-al.qmd#sec-index-48-05) |
+| 判定閾値 | [第34章 34.2](../chapters/34-ordinal-gp.qmd#sec-index-34-02)、[第42章 42.5](../chapters/42-classification-and-ordinal-evaluation.qmd#sec-index-42-05) |
+| 非定常性 | [第11章 11.1](../chapters/11-nonstationary-kernels.qmd#sec-index-11-01)、[第11章 11.5](../chapters/11-nonstationary-kernels.qmd#sec-index-11-05) |
+| 被覆率 | [第21章 21.4](../chapters/21-predictive-calibration.qmd#sec-index-21-04)、[第41章 41.4](../chapters/41-regression-and-distribution-evaluation.qmd#sec-index-41-04) |
+| 負の転移 | [第28章 28.4](../chapters/28-multitask-gp.qmd#sec-index-28-04)、[第30章 30.4](../chapters/30-multi-fidelity.qmd#sec-index-30-04) |
+| 不確実性の分解 | [第20章 20.1](../chapters/20-variance-decomposition.qmd#sec-index-20-01)、[第20章 20.2](../chapters/20-variance-decomposition.qmd#sec-index-20-02) |
+| ベイズ最適化 | [第47章 47.1](../chapters/47-probabilistic-models-and-bo.qmd#sec-index-47-01)、[第47章 47.4](../chapters/47-probabilistic-models-and-bo.qmd#sec-index-47-04) |
+| 母集団の校正 | [第21章 21.4](../chapters/21-predictive-calibration.qmd#sec-index-21-04) |
+| マルチタスク | [第28章 28.1](../chapters/28-multitask-gp.qmd#sec-index-28-01) |
+| モデル選択 | [第43章 43.3](../chapters/43-validation-design.qmd#sec-index-43-03)、[第45章 45.2](../chapters/45-model-selection-guide.qmd#sec-index-45-02) |
+| 誘導変数・誘導点 | [第15章 15.1](../chapters/15-sparse-gp.qmd#sec-index-15-01)、[第15章 15.6](../chapters/15-sparse-gp.qmd#sec-index-15-06) |
+| 予測区間 | [第21章 21.1](../chapters/21-predictive-calibration.qmd#sec-index-21-01)、[第41章 41.4](../chapters/41-regression-and-distribution-evaluation.qmd#sec-index-41-04) |
+| ラベルノイズ | [第36章 36.5](../chapters/36-classifier-design.qmd#sec-index-36-05) |
+| 離散観測の尤度 | [第31章 31.1](../chapters/31-nonconjugate-gp.qmd#sec-index-31-01)、[第35章 35.2](../chapters/35-other-observations.qmd#sec-index-35-02) |
+| レベル集合推定 | [第48章 48.4](../chapters/48-probabilistic-models-and-al.qmd#sec-index-48-04) |
+| ロット間分散 | [第20章 20.3](../chapters/20-variance-decomposition.qmd#sec-index-20-03)、[第44章 44.1](../chapters/44-comparison-and-failure-diagnosis.qmd#sec-index-44-01) |
+
+:::
+
+~~~{=latex}
+\endgroup
+~~~

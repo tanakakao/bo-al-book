@@ -1,0 +1,142 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8",
+    "xlrd": "2.0.2",
+    "torch": "2.9.1+cpu",
+    "gpytorch": "1.15.2",
+    "botorch": "0.18.1"
+  },
+  "sources": {
+    "concrete.zip": {
+      "url": "https://archive.ics.uci.edu/static/public/165/concrete+compressive+strength.zip",
+      "sha256": "dad85d14de8aee4e07479daa774e6b569a313715b71a3b92c95a07cf91c2c9a7"
+    },
+    "wine.zip": {
+      "url": "https://archive.ics.uci.edu/static/public/186/wine+quality.zip",
+      "sha256": "3ed56667f4b828242bd732d7d1dd7f2861e54432239d7fa63877014cbb0304d4"
+    },
+    "corn.mat": {
+      "url": "https://www.eigenvector.com/data/Corn/corn.mat",
+      "sha256": "e28fd4be274a54ca57b1f2c67ef5a8bf4981f8314bcc73e4c64836fe658c46b5"
+    }
+  },
+  "datasets": {
+    "concrete": {
+      "rows": 1030,
+      "mix_groups": 428,
+      "unique_ages": [
+        1.0,
+        3.0,
+        7.0,
+        14.0,
+        28.0,
+        56.0,
+        90.0,
+        91.0,
+        100.0,
+        120.0,
+        180.0,
+        270.0,
+        360.0,
+        365.0
+      ]
+    },
+    "corn": {
+      "rows": 80,
+      "columns": 700,
+      "property": "Moisture",
+      "target_range": [
+        9.377,
+        10.993
+      ]
+    },
+    "wine": {
+      "rows": 1599,
+      "unique_x": 1359,
+      "support": [
+        10,
+        53,
+        681,
+        638,
+        199,
+        18
+      ]
+    }
+  },
+  "e09_folds": 24,
+  "e09_records": 168,
+  "e09_prediction_rows": 25056,
+  "e09_warnings": [],
+  "e10_bo_records": 208,
+  "e10_al_records": 936,
+  "e10_warnings": [],
+  "public_posterior": {
+    "candidates": [
+      44,
+      48
+    ],
+    "sample_shape": [
+      128,
+      2,
+      1
+    ],
+    "observation_variance_increment": [
+      0.0015999999999999903,
+      0.0015999999999999903
+    ],
+    "mean_max_abs": 5.62065305409476e-08
+  },
+  "constraint_demo": {
+    "-0.75": {
+      "joint": [
+        0.006907996217690633,
+        0.022534612724430636
+      ],
+      "product": [
+        0.04083028352489264,
+        0.06339128381768992
+      ]
+    },
+    "0.0": {
+      "joint": [
+        0.03988967822543511,
+        0.06427524058061422
+      ],
+      "product": [
+        0.040479766006283065,
+        0.06412575585162397
+      ]
+    },
+    "0.75": {
+      "joint": [
+        0.08291231865946923,
+        0.09938586785564273
+      ],
+      "product": [
+        0.04006915977019756,
+        0.06369958072082273
+      ]
+    }
+  },
+  "input_demo": {
+    "point": 5,
+    "averaged": 3,
+    "x": [
+      0.10416666666666666,
+      0.0625
+    ]
+  },
+  "bald_check": [
+    0.3680642071684971,
+    0.0
+  ],
+  "book_examples": {
+    "46-modeling-public-data.qmd": 1,
+    "47-probabilistic-models-and-bo.qmd": 2,
+    "48-probabilistic-models-and-al.qmd": 1
+  }
+}

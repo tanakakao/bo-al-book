@@ -1,0 +1,17 @@
+| 予測課題 | 取得方式 | 指標 | 追加8観測時 |
+|---|---|---|---:|
+| 二値 | bald | Brier | 0.391 |
+| 二値 | entropy | Brier | 0.435 |
+| 二値 | random | Brier | 0.398 |
+| レベル集合 | random | 境界近傍誤判定率 | 0.333 |
+| レベル集合 | straddle | 境界近傍誤判定率 | 0.289 |
+| 多クラス | bald | Brier | 0.654 |
+| 多クラス | entropy | Brier | 0.652 |
+| 多クラス | random | Brier | 0.644 |
+| 順序 | bald | RPS | 0.187 |
+| 順序 | entropy | RPS | 0.175 |
+| 順序 | random | RPS | 0.182 |
+| 回帰 | information | CRPS | 0.118 |
+| 回帰 | random | CRPS | 0.163 |
+
+: 保持した評価データで学習曲線を採点。8試行の中央値 {#tbl-e10-al}

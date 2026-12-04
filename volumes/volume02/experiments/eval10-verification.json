@@ -1,0 +1,59 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8"
+  },
+  "folds": 72,
+  "regression_rows": 432,
+  "observation_rows": 18432,
+  "classification_rows": 144,
+  "paired_rows": 72,
+  "selection_rows": 9,
+  "confirmation_rows": 12,
+  "regression_warning_fits": 0,
+  "synthetic_jitter_failures": 1,
+  "checks": {
+    "crps_error": 4.052314039881821e-15,
+    "brier_sklearn_error": 0.0,
+    "ordinal_test_rps": 0.6666666666666666,
+    "pit_experiment": [
+      {
+        "rmse": 1.024664542902435,
+        "mae": 0.8260570552657321,
+        "r2": -0.0012613954818514461,
+        "nlpd": 2.3256662036076396,
+        "crps": 0.6313130834434476,
+        "coverage90": 0.568125,
+        "width90": 1.6448536269514722
+      },
+      {
+        "rmse": 1.024664542902435,
+        "mae": 0.8260570552657321,
+        "r2": -0.0012613954818514461,
+        "nlpd": 1.4439072459454008,
+        "crps": 0.5791848216986033,
+        "coverage90": 0.9,
+        "width90": 3.2897072539029444
+      },
+      {
+        "rmse": 1.024664542902435,
+        "mae": 0.8260570552657321,
+        "r2": -0.0012613954818514461,
+        "nlpd": 1.7433278919498003,
+        "crps": 0.6647594067326285,
+        "coverage90": 0.998125,
+        "width90": 6.579414507805889
+      }
+    ]
+  },
+  "book_examples": {
+    "41-regression-and-distribution-evaluation.qmd": 1,
+    "42-classification-and-ordinal-evaluation.qmd": 1,
+    "43-validation-design.qmd": 1,
+    "44-comparison-and-failure-diagnosis.qmd": 1,
+    "45-model-selection-guide.qmd": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "base_seed": 2026,
+  "mc_samples": 64000,
+  "gradient_step": 1e-5,
+  "dense_absolute_tolerance": 1e-10,
+  "gradient_absolute_tolerance": 1e-5,
+  "library_absolute_tolerance": 1e-8,
+  "timing_sizes": [64, 128, 256, 512],
+  "timing_repetitions": 20,
+  "jitter_values": [0.0, 1e-10, 1e-8, 1e-7, 1e-6, 1e-5, 1e-4],
+  "ill_conditioned_noise_variance": 2e-8
+}

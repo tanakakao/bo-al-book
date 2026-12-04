@@ -1,0 +1,88 @@
+---
+title: "Pythonで学ぶベイズ最適化と能動学習"
+subtitle: "第2巻　ガウス過程と確率的モデリング｜第V部　構造化入力"
+lang: ja
+author: tanakakao
+date: "2026-12-02"
+date-format: "YYYY年M月D日"
+number-sections: true
+number-offset: [21]
+top-level-division: chapter
+bibliography:
+  - ../references/part3.bib
+  - ../references/part5.bib
+  - ../references/part2.bib
+crossref:
+  chapters: true
+  fig-title: 図
+  fig-prefix: 図
+  eq-prefix: 式
+  tbl-title: 表
+  tbl-prefix: 表
+language:
+  crossref-ch-prefix: "第"
+execute:
+  enabled: false
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    default-image-extension: svg
+    css: book.css
+  pdf:
+    documentclass: scrbook
+    top-level-division: chapter
+    pdf-engine: xelatex
+    mainfont: "Noto Serif"
+    CJKmainfont: "Noto Serif CJK JP"
+    CJKsansfont: "Noto Sans CJK JP"
+    CJKmonofont: "Noto Sans Mono CJK JP"
+    CJKoptions: [AutoFakeSlant=0.18]
+    sansfont: "Noto Sans"
+    monofont: "DejaVu Sans Mono"
+    geometry: [top=22mm, bottom=24mm, inner=23mm, outer=23mm]
+    papersize: a4
+    fontsize: 11pt
+    classoption: [oneside, openany, numbers=noenddot]
+    toc: true
+    toc-depth: 1
+    include-in-header: preamble.tex
+    latex-auto-install: false
+---
+
+# この部の読み方 {.unnumbered}
+
+材料の配合やスペクトルのように、入力の列数が多く、一部の列には順序や総和などの制約がある問題を扱います。入力表現と共分散の設計から始め、どの方向に応答の信号があるかを調べます。次に、線形射影、疎な事前分布、非線形表現を比べ、予測分布を点検します。ガウス過程回帰の条件付き正規分布と、対数周辺尤度の基礎を前提とします。
+
+| 読みたい内容 | 章 | 実習 |
+|---|---|---|
+| カテゴリと配合比の近さ | 第22章 | N13 |
+| 距離集中と相関入力の識別性 | 第23章 | N13 |
+| 線形射影と実測スペクトル | 第24章 | N14 |
+| 疎な事前と完全ベイズ・MAP | 第25章 | N15 |
+| AE・VAE・GP-LVMと逆写像 | 第26章 | N15 |
+
+E05では同じ学習・保留条件でモデルを比較します。合成では真値へのRMSEと観測への確率評価を分け、実測では保留観測との比較に限ります。点別予測区間の被覆、幅、NLPD、CRPSを合わせて確認します。
+
+~~~{=latex}
+\setcounter{chapter}{21}
+~~~
+
+{{< include chapters/22-mixed-composition.qmd >}}
+
+{{< include chapters/23-high-dimensional-gp.qmd >}}
+
+{{< include chapters/24-linear-reduction.qmd >}}
+
+{{< include chapters/25-sparse-priors.qmd >}}
+
+{{< include chapters/26-nonlinear-reduction.qmd >}}
+
+{{< include appendices/part05-answers.qmd >}}
+
+# 参考文献 {.unnumbered}
+
+::: {#refs}
+:::

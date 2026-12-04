@@ -1,0 +1,16 @@
+{
+  "seeds": [1701, 1702, 1703, 1704, 1705, 1706, 1707, 1708],
+  "bo_candidates": 49,
+  "bo_initial": 4,
+  "bo_budget": 6,
+  "bo_mc": 256,
+  "bo_noise_sd": 0.04,
+  "al_initial": 6,
+  "al_budget": 8,
+  "al_pool": 32,
+  "al_holdout": 110,
+  "al_calibration": 80,
+  "al_mc": 192,
+  "level_threshold": 0.25,
+  "level_near_radius": 0.20
+}

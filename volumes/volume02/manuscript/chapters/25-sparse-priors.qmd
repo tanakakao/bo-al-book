@@ -1,0 +1,97 @@
+# 疎な事前分布と高次元推論 {#sec-sparse-prior}
+
+**学習目標**　大域・局所の縮小を理解する。SAASの事後積分と条件付きMAPを区別し、軸疎の仮定が外れたときの予測を調べる。
+
+## 大域・局所の縮小
+
+列を使うか使わないかの二択は $d$ 軸で $2^d$ 通りあります。連続的な重みの事前を使う場合は、多くの軸を小さくしながら、強い効果を持つ軸を残すことを目指します。線形回帰のhorseshoe事前の基本形は
+
+$$
+ \beta_j\mid\tau,\lambda_j\sim\mathcal N(0,\tau^2\lambda_j^2),
+ \qquad \lambda_j\sim\mathrm{HalfCauchy}(1).
+$$ {#eq-p6-horseshoe}
+
+$\tau$ が全体の縮小、$\lambda_j$ が軸ごとの重みです。Half-Cauchyの密度は尺度 $a$ に対し正の領域で $2/(\pi a(1+(u/a)^2))$。厚い裾が大きな局所尺度を許します。連続事前で0の近くへ縮める考え方は、係数0に点質量を置くモデルと異なる対象です [@carvalho2010]。
+
+## SAASは逆二乗長さ尺度に事前を置く {#sec-index-25-02}
+
+@eq-p6-ard の $\rho_j=\ell_j^{-2}$ が小さいと、第 $j$ 軸で距離が広がってもカーネルの変化は小さくなります。SAAS（Sparse Axis-Aligned Subspace）の基本形は
+
+$$
+ \tau\sim\mathrm{HalfCauchy}(a),\qquad
+ \rho_j\mid\tau\sim\mathrm{HalfCauchy}(\tau)
+$$ {#eq-p6-saas-prior}
+
+です。独立な $u_j\sim\mathrm{HalfCauchy}(1)$ に対して $\rho_j=\tau u_j$ と生成できます。$\tau$ が小さいと多くの軸が縮み、$u_j$ が大きい少数の軸には短い尺度を許します。ここで縮める対象は正の距離の重みで、符号付きの線形回帰係数とは役割が違います。原著のSAASBOはこの事前によるGP推論を逐次意思決定に用います [@eriksson2021]。
+
+事後で $\rho_j$ が小さいことは、観測域、カーネル、単位、事前を固定したモデル内での解釈です。回転すると軸疎の仮定が変わります。入力を正規化するときは既知の物理的範囲を使うか、訓練側のみから換算します。
+
+## 事後積分と有限求積による照合
+
+未知量を $\theta$ にまとめると新規観測の事後予測は、固定 $\theta$ の条件付き正規分布を $p(\theta\mid\mathcal D)$ で混合した分布です。その平均と分散は、条件付き平均 $m_\theta$、観測分散 $v_\theta$ から
+
+$$
+ \mathbb E[Y_*\mid\mathcal D]=\mathbb E_\theta[m_\theta],
+ \qquad
+ \operatorname{Var}(Y_*\mid\mathcal D)
+   =\mathbb E_\theta[v_\theta]+\operatorname{Var}_\theta[m_\theta]
+$$ {#eq-p6-saas-moments}
+
+です。複数候補なら、同じ $\theta$ の下でまとめて予測し、条件付き共分散に条件付き平均ベクトルの共分散を足します。
+
+N15は訓練11点の二軸問題で $\rho_1,\rho_2,\tau$ を積分します。積分を $\eta_j=\log\rho_j$ と $\xi=\log\tau$ に変換し、$e^{\eta_1+\eta_2+\xi}$ を密度に掛けます。台形則の端点を半分にし、対数和指数で規格化した重みを使います。$\tau$ はGP尤度に直接入らないため、同じ $\rho$ の組を再利用し事前だけを $\tau$ で先に積分できます。29と41の軸格子の予測平均差は最大約0.00018でした。有限区間の台形則なので、解像度とは別に積分端の裾を確認します。軸が増えると直積格子の組合せが急増し、MCMC等を使います。
+
+![合成二軸の有限格子周辺と、固定大域尺度での条件付きMAP。端の縦線は最適化の下限。](figures/ch25_saas){#fig-p6-saas width=94%}
+
+~~~{.python .p6-check}
+import numpy as np
+from input_experiments import saas_example
+
+grid, rho_map, prediction, _ = saas_example()
+assert grid["weights"].shape == (29, 29)
+np.testing.assert_allclose(grid["weights"].sum(), 1.)
+assert np.all(grid["between"] >= 0)
+assert (
+    (grid["within"] + grid["between"])[0]
+    > prediction.observation_cov[0, 0]
+)
+~~~
+
+~~~{=latex}
+\Needspace{8\baselineskip}
+~~~
+
+## MAPの座標と推定対象 {#sec-index-25-04}
+
+$\tau$ を固定し、$\rho$ の座標の密度を最大にする条件付きMAPを考えます。定数を除いた最小化目的は
+
+$$
+ J(\rho)=-\log p(\boldsymbol y\mid X,\rho)
+      +\sum_j\log\{1+(\rho_j/\tau)^2\}.
+$$ {#eq-p6-saas-map}
+
+$\log\rho$ を数値探索に使っても、最大化したい密度は $\rho$ のままならJacobianを加えません。$\log\rho$ の密度のモードが目的ならJacobianを加えます。$\tau$ を未知量として最適化する場合は、条件付き密度の正規化項 $d\log\tau$ と $\tau$ の事前が加わります。境界近くの共同MAPでは、パラメータ化や下限を明記します。
+
+実習ではBoTorchの公開モデルでも、Matérn 5/2、既知ノイズ、固定大域尺度を設定します。複数の固定値で適合して混合する発展版もあります。混合に使う重みをどう決めたかによって、階層事前の事後積分との関係が変わります [@daulton2026]。
+
+## 軸疎の仮定が外れる場合
+
+E05の12次元・学習54・保留140の八分割では、等方RBF、ARD、各軸の核を平均する加法、$\tau=0.2$ を固定したSAASの点推定を比較します。二つの生成条件で、訓練規格化、既知観測ノイズ、学習条件を共通にします。
+
+![潜在真値へのRMSEと、観測の点別95%区間の被覆率。合成データ八分割の中央値と四分位範囲。](figures/ch25_sparse_comparison){#fig-p6-high width=94%}
+
+~~~{=latex}
+\Needspace{14\baselineskip}
+~~~
+
+{{< include ../generated/e05-high.qmd >}}
+
+軸疎の潜在RMSEは固定SAAS 0.095、ARD 0.096、等方0.401でした。この条件では事前を追加した利点はARDに対して小さく、軸ごとの尺度を使えたことが重要です。応答が混合方向に依存する例では、固定SAASの被覆率が69.3%、等方が93.6%、区間の平均幅の中央値は1.417と2.087です。固定SAASの狭い区間は予測の確かさを過大に表したことが分かります。
+
+**章のまとめ**　大域尺度と軸別の重みを何に条件付けたか記録し、疎でない対照と保留分布を比較します。事後積分、条件付き点推定、複数点推定の混合には、それぞれの不確実性があります。
+
+## 章末演習
+
+1. 入力を100倍したとき、$\rho$ と固定大域尺度 $\tau$ をどう換算すれば同じ条件になりますか。
+2. 条件付きMAPと事後積分の予測分散を比べるとき、どの項を別々に記録しますか。
+3. 応答が全入力の平均に依存する場合、一次元射影が使える根拠と軸疎が有効になりにくい理由を説明してください。

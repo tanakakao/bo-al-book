@@ -1,0 +1,36 @@
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light;
+  --ink: #192c3a;
+  --navy: #143c60;
+  --blue: #17558b;
+  --rule: #c9d7e2;
+}
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 1rem/1.8 "Noto Sans CJK JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+a { color: var(--blue); text-underline-offset: .18em; }
+a:focus-visible { outline: 3px solid #b35320; outline-offset: 3px; }
+.series, main, footer { max-width: 63rem; margin: auto; padding-inline: clamp(1.2rem, 6vw, 4.5rem); }
+.series { padding-block: 1rem; border-bottom: 1px solid var(--rule); }
+.hero { padding-block: clamp(2rem, 7vw, 4.5rem) 2.5rem; border-bottom: 1px solid var(--rule); }
+.volume { color: var(--navy); margin: 0 0 .5rem; font-size: .95rem; font-weight: 700; }
+h1, h2 { color: var(--navy); line-height: 1.35; }
+h1 { font: 700 clamp(2rem, 5.8vw, 3.8rem)/1.25 "Noto Serif CJK JP", "Yu Mincho", serif; margin: 0; }
+h2 { margin-block: 2.2rem 1rem; font-size: 1.45rem; }
+.subtitle { margin: .8rem 0; font-weight: 600; }
+.summary { max-width: 43rem; margin-block: 1.5rem; }
+nav { display: flex; gap: .65rem 1rem; flex-wrap: wrap; }
+.actions a { border: 1px solid var(--blue); padding: .5rem .85rem; border-radius: .2rem; }
+.actions .primary { background: var(--blue); color: #fff; text-decoration: none; }
+dl { margin-block: 1.2rem 2.5rem; }
+dt { font-weight: 700; margin-top: 1.05rem; }
+dd { margin-inline-start: 0; }
+footer { border-top: 1px solid var(--rule); padding-block: 1.2rem; font-size: .93rem; }
+table { border-collapse: collapse; margin-block: 1.5rem; }
+td, th { border-bottom: 1px solid var(--rule); padding: .5rem .8rem; text-align: start; }
+blockquote { border-inline-start: .2rem solid var(--rule); padding-inline-start: 1rem; margin-inline-start: 0; }
+pre { background: #f0f5f9; overflow: auto; padding: .85rem; white-space: pre-wrap; overflow-wrap: anywhere; }

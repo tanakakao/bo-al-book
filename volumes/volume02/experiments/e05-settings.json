@@ -1,0 +1,28 @@
+{
+  "seeds": [
+    610,
+    611,
+    612,
+    613,
+    614,
+    615,
+    616,
+    617
+  ],
+  "mixed_train": 54,
+  "mixed_test": 90,
+  "high_dimension": 12,
+  "high_train": 54,
+  "high_test": 140,
+  "reduction_train": 85,
+  "reduction_test": 140,
+  "reduction_rank": 2,
+  "corn_train": 60,
+  "corn_components": 4,
+  "latent_seeds": [
+    610,
+    611,
+    612,
+    613
+  ]
+}

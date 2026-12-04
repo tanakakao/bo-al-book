@@ -1,0 +1,14 @@
+{
+  "seeds": [2040, 2041, 2042],
+  "train_sizes": [256, 768, 1536],
+  "inducing_counts": [12, 24, 48],
+  "test_count": 180,
+  "timing_repeats": 3,
+  "noise_sd": 0.1,
+  "lengthscale": 0.075,
+  "signal_sd": 1.0,
+  "inducing_jitter": 1e-9,
+  "structured_n": 256,
+  "slq_probes": 32,
+  "slq_steps": [8, 16, 32]
+}

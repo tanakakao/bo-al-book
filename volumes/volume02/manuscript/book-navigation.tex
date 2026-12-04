@@ -1,0 +1,26 @@
+% Set PDF viewer labels on the first main-matter page, after the TOC is shipped.
+\PassOptionsToPackage{pdfpagelabels=false}{hyperref}
+\newif\ifVolumePageLabels
+\AddToHook{shipout/foreground}{%
+  \ifVolumePageLabels\else
+    \edef\VolumePrintedPage{\thepage}%
+    \edef\VolumeArabicPage{\number\value{page}}%
+    \ifx\VolumePrintedPage\VolumeArabicPage
+      \edef\VolumeFrontPages{\number\numexpr\ReadonlyShipoutCounter-1\relax}%
+      \special{pdf:put @catalog << /PageLabels << /Nums [0 << /S /r >> \VolumeFrontPages\space << /S /D /St 1 >>] >> >>}%
+      \global\VolumePageLabelstrue
+    \fi
+  \fi
+}
+
+% Pandoc adds TOC entries after starred KOMA chapter headings.
+% Set a destination on the current page before each such entry is written.
+\NewDocumentCommand{\VolumeChapter}{s o m}{%
+  \IfBooleanTF{#1}{\VolumeOriginalChapter*{#3}\phantomsection}{%
+    \IfNoValueTF{#2}{\VolumeOriginalChapter{#3}}{\VolumeOriginalChapter[#2]{#3}}%
+  }%
+}
+\AddToHook{begindocument/end}{%
+  \NewCommandCopy{\VolumeOriginalChapter}{\chapter}%
+  \RenewCommandCopy{\chapter}{\VolumeChapter}%
+}

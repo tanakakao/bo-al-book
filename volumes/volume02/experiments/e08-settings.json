@@ -1,0 +1,13 @@
+{
+  "seeds": [901, 902, 903, 904, 905, 906],
+  "train_n": [24, 80],
+  "calibration_n": 40,
+  "test_n": 120,
+  "noise_sd": 0.12,
+  "dense_steps": 100,
+  "deep_steps": 115,
+  "inducing_n": 12,
+  "prediction_draws": 48,
+  "sensitivity_seeds": [1011, 1012, 1013],
+  "sensitivity_budgets": [35, 115]
+}

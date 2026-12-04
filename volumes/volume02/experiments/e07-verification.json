@@ -1,0 +1,73 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8",
+    "torch": "2.9.1+cpu",
+    "gpytorch": "1.15.2"
+  },
+  "classification_records": 384,
+  "count_records": 48,
+  "classwise_records": 1056,
+  "reliability_records": 1656,
+  "numeric": {
+    "ordered_probability_mass_max_abs": 1.1102230246251565e-16,
+    "ordered_gradient_max_abs": 6.62869759082696e-11,
+    "ordered_curvature_max_abs": 1.0216105739146997e-10,
+    "negative_binomial_logpmf_max_abs": 4.440892098500626e-16
+  },
+  "reference": {
+    "quadrature_log_evidence": -1.86174922569993,
+    "vi_elbo": -1.8767042266061302,
+    "quadrature_order_check_max_prob_abs": 3.552713678800501e-15,
+    "chains": [
+      {
+        "rank_split_rhat": 1.0007634894583448,
+        "bulk_ess": 5899.237660271019,
+        "tail_ess": 7256.872141411313
+      },
+      {
+        "rank_split_rhat": 1.00060485152944,
+        "bulk_ess": 4782.904299936589,
+        "tail_ess": 6895.051557678024
+      }
+    ],
+    "draws_per_chain": 4000,
+    "burn_in": 500
+  },
+  "public_api": {
+    "binary": {
+      "latent_shape": [
+        6
+      ],
+      "probability_shape": [
+        6,
+        2
+      ],
+      "initial_objective": 0.9077615822143501,
+      "final_objective": 0.5586723063875415
+    },
+    "nominal": {
+      "latent_shape": [
+        6,
+        3
+      ],
+      "probability_shape": [
+        6,
+        3
+      ],
+      "initial_objective": 1.314337098177325,
+      "final_objective": 0.9065280768025414
+    }
+  },
+  "examples": {
+    "31-nonconjugate-gp.qmd": 1,
+    "32-binary-gp.qmd": 1,
+    "33-multiclass-gp.qmd": 1,
+    "34-ordinal-gp.qmd": 1,
+    "35-other-observations.qmd": 1,
+    "36-classifier-design.qmd": 1
+  }
+}

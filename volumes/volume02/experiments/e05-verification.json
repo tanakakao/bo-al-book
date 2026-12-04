@@ -1,0 +1,85 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "torch": "2.9.1+cpu",
+    "gpytorch": "1.15.2",
+    "botorch": "0.18.1",
+    "matplotlib": "3.10.8"
+  },
+  "trials": 180,
+  "normal_stops": 180,
+  "corn_sha256": "e28fd4be274a54ca57b1f2c67ef5a8bf4981f8314bcc73e4c64836fe658c46b5",
+  "corn_recomputed": true,
+  "checks": {
+    "mixed_gram_min_eigenvalue": 1.7811106382459904e-15,
+    "relabel_max_difference": 0.0,
+    "ilr_roundtrip_max_abs": 1.1102230246251565e-16,
+    "ilr_geometry_diff": 2.220446049250313e-16,
+    "ard_gradient_max_abs": 8.749134750019039e-10,
+    "proxy_prediction_max_abs": 0.9909866850310556
+  },
+  "botorch": {
+    "mixed": {
+      "mean_shape": [
+        6
+      ],
+      "covariance_shape": [
+        6,
+        6
+      ]
+    },
+    "saas": {
+      "mean_shape": [
+        6
+      ],
+      "covariance_shape": [
+        6,
+        6
+      ]
+    }
+  },
+  "saas": {
+    "rho_map": [
+      1.0857512762406243,
+      1.013009359863071e-05
+    ],
+    "map_fit": {
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "evaluations": 37,
+      "objective": 6.788756467865825
+    },
+    "mean": [
+      -0.8981302272652665,
+      0.7883132339323189,
+      1.0080370804512964
+    ],
+    "within": [
+      0.05863686716374055,
+      0.033933069772522195,
+      0.03988016530062583
+    ],
+    "between": [
+      0.007305858763571126,
+      0.000597914879971056,
+      0.00040652682759701814
+    ],
+    "map_var": [
+      0.03778160820145497,
+      0.03062874852500246,
+      0.03349616867591769
+    ],
+    "finer_grid_max_mean_delta": 0.00017981225517682553
+  },
+  "book_examples": {
+    "22-mixed-composition.qmd": 2,
+    "23-high-dimensional-gp.qmd": 1,
+    "24-linear-reduction.qmd": 1,
+    "25-sparse-priors.qmd": 1,
+    "26-nonlinear-reduction.qmd": 1
+  }
+}

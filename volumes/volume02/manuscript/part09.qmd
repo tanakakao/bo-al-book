@@ -1,0 +1,87 @@
+---
+title: "Pythonで学ぶベイズ最適化と能動学習"
+subtitle: "第2巻　ガウス過程と確率的モデリング｜第IX部　モデル評価・診断・選択"
+lang: ja
+author: tanakakao
+date: "2026-12-03"
+date-format: "YYYY年M月D日"
+number-sections: true
+number-offset: [40]
+top-level-division: chapter
+bibliography:
+  - ../references/part9.bib
+  - ../references/part7.bib
+crossref:
+  chapters: true
+  fig-title: 図
+  fig-prefix: 図
+  eq-prefix: 式
+  tbl-title: 表
+  tbl-prefix: 表
+language:
+  crossref-ch-prefix: "第"
+execute:
+  enabled: false
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    default-image-extension: svg
+    css: book.css
+  pdf:
+    documentclass: scrbook
+    top-level-division: chapter
+    pdf-engine: xelatex
+    mainfont: "Noto Serif"
+    CJKmainfont: "Noto Serif CJK JP"
+    CJKsansfont: "Noto Sans CJK JP"
+    CJKmonofont: "Noto Sans Mono CJK JP"
+    CJKoptions: [AutoFakeSlant=0.18]
+    sansfont: "Noto Sans"
+    monofont: "DejaVu Sans Mono"
+    geometry: [top=22mm, bottom=24mm, inner=23mm, outer=23mm]
+    papersize: a4
+    fontsize: 11pt
+    classoption: [oneside, openany, numbers=noenddot]
+    toc: true
+    toc-depth: 1
+    include-in-header: preamble.tex
+    latex-auto-install: false
+---
+
+# この部の読み方 {.unnumbered}
+
+同じ予測器でも、次回の測定値を予測するか、見たことのないロットへ転用するかで評価は変わります。この部では、目的を予測量・指標・分割に落とし込み、診断とモデル選択を同じ事例でつなぎます。観測と潜在関数の違い、条件付き予測、確率校正を復習しながら読み進められます。
+
+| 章 | 主な内容 | 実習 |
+|---|---|---|
+| 第41章 | 点予測、密度、区間、PIT | N24 前半 |
+| 第42章 | 分類、順序、確率校正と費用 | N24 前半 |
+| 第43章 | 入れ子、未観測ロット、将来の評価 | N24 中盤 |
+| 第44章 | 比較と失敗診断 | N24 後半 |
+| 第45章 | 基準モデルと切り替え条件 | N24 後半 |
+
+演習には既知の生成式を持つ合成データを使います。公開データでの応用とBO・ALへの接続は次部で扱います。
+
+~~~{=latex}
+\setcounter{chapter}{40}
+~~~
+
+{{< include chapters/41-regression-and-distribution-evaluation.qmd >}}
+
+{{< include chapters/42-classification-and-ordinal-evaluation.qmd >}}
+
+{{< include chapters/43-validation-design.qmd >}}
+
+{{< include chapters/44-comparison-and-failure-diagnosis.qmd >}}
+
+{{< include chapters/45-model-selection-guide.qmd >}}
+
+{{< include appendices/part09-answers.qmd >}}
+
+# 参考文献 {.unnumbered}
+
+::: {#refs}
+:::

@@ -1,0 +1,12 @@
+{
+  "seeds": [2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035, 2036, 2037, 2038, 2039, 2040, 2041, 2042, 2043, 2044, 2045],
+  "noise_sd": 0.12,
+  "interval_mass": 0.95,
+  "structure_train": 40,
+  "series_train": 34,
+  "series_test_per_region": 48,
+  "rff_features_pairs": [16, 64, 256, 1024],
+  "rff_seeds": 12,
+  "alias_interval": 0.25,
+  "kernel_training": "fixed hyperparameters, matched observations and fixed mean within each scenario"
+}

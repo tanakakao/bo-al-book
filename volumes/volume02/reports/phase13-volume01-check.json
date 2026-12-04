@@ -1,0 +1,8 @@
+{
+  "edition": "v1.0.1",
+  "material_rows": 6,
+  "noise_variance": 4.0,
+  "fixed_gp_mean_max_abs": 1.1102230246251565e-16,
+  "fixed_gp_cov_max_abs": 1.1102230246251565e-16,
+  "source": "https://tanakakao.github.io/bo-al-book/downloads/BO_AL_book_vol1_materials.zip"
+}

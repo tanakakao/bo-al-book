@@ -1,0 +1,19 @@
+{
+  "snippet_syntax_trees_identical": 55,
+  "reexecuted_examples": [
+    [
+      "25-sparse-priors.qmd",
+      1
+    ],
+    [
+      "29-structured-output.qmd",
+      1
+    ],
+    [
+      "35-other-observations.qmd",
+      1
+    ]
+  ],
+  "notebooks_byte_identical": 28,
+  "inherited_files_byte_identical": 279
+}

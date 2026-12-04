@@ -1,0 +1,27 @@
+# はじめに {.unnumbered}
+
+温度を変えてつくった材料は、次に測っても同じ強度を示すでしょうか。まだ測っていない温度には、どのくらい自信を持って予測できるでしょうか。本巻では、こうした問いに答える確率モデルを、ガウス過程（GP）を中心に学びます。
+
+第I部では、巻内で復習する確率と線形代数から、GP回帰の導出と数値計算に進みます。第II〜VII部では、共分散、推論、観測ノイズ、入力と出力の構造を設計し、仮定が予測にどう現れるかを調べます。第VIII部で発展モデルを比較し、第IX部で検証・診断を学んだ後、第X部で実データへの適用と次の観測の選択に進みます。
+
+最初から順に読むほか、関心に合わせて以下の章から始められます。NotebookのIDと実習テーマは[記号・用語・実習対応](appendices/notation-index.qmd)、特定の概念の参照先は[事項索引](appendices/subject-index.qmd)にあります。
+
+| 関心 | 読み始める章 | 実習 |
+|---|---|---|
+| 測定の判断と確率分布 | @sec-surrogate 章、@sec-bayes-process 章 | N01 |
+| GPの予測式と数値計算 | @sec-regression 章〜@sec-numerical 章 | N02〜N03 |
+| カーネルの設計 | @sec-kernel-foundations 章〜@sec-nonstationary-kernels 章 | N04〜N06 |
+| 学習・事後近似・高速化 | @sec-optimization-training 章〜@sec-structured-gp 章 | N07〜N09 |
+| 観測・入力誤差と校正 | @sec-p5-noise 章〜@sec-p5-calibration 章 | N10〜N12 |
+| 混合入力・高次元 | @sec-mixed-composition 章〜@sec-nonlinear-reduction 章 | N13〜N15 |
+| 複数の応答と忠実度 | @sec-multioutput-gp 章〜@sec-multifidelity 章 | N16〜N18 |
+| 分類・順序・件数 | @sec-nongaussian 章〜@sec-v2-classifier-design 章 | N19〜N21 |
+| 深層モデル・非GPモデル | @sec-p9-dkl 章〜@sec-p9-alternatives 章 | N22〜N23 |
+| モデルの評価と選択 | @sec-p10-reg 章〜@sec-p10-selection 章 | N24 |
+| 実データと次の観測 | @sec-p11-data 章〜@sec-p11-al 章 | N25〜N28 |
+
+第I部の六つの観測と二点検算は、第1巻の修正版と教材を参照しています [@tanakakao2026]。この例の温度と強度は学習用の合成データです。各章末の演習と巻末の解答例を使い、式の導出から実問題での判断まで確認してください。
+
+::: {.content-visible when-format="html"}
+[第2巻の紹介と教材の入手](about/index.html)
+:::

@@ -1,0 +1,13 @@
+{
+  "seeds": [501, 502, 503, 504, 505, 506],
+  "lengthscale": 0.20,
+  "signal_sd": 1.1,
+  "replicates": [2, 5, 12],
+  "contamination": [0.0, 0.1, 0.2],
+  "student_df": 4,
+  "student_scale": 0.12,
+  "test_n": 256,
+  "input_mc": 1024,
+  "calibration_n": 96,
+  "coverage_level": 0.9
+}

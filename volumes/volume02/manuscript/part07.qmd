@@ -1,0 +1,90 @@
+---
+title: "Pythonで学ぶベイズ最適化と能動学習"
+subtitle: "第2巻　ガウス過程と確率的モデリング｜第VII部　非ガウス観測と分類"
+lang: ja
+author: tanakakao
+date: "2026-12-02"
+date-format: "YYYY年M月D日"
+number-sections: true
+number-offset: [30]
+top-level-division: chapter
+bibliography:
+  - ../references/phase2.bib
+  - ../references/part7.bib
+crossref:
+  chapters: true
+  fig-title: 図
+  fig-prefix: 図
+  eq-prefix: 式
+  tbl-title: 表
+  tbl-prefix: 表
+language:
+  crossref-ch-prefix: "第"
+execute:
+  enabled: false
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    default-image-extension: svg
+    css: book.css
+  pdf:
+    documentclass: scrbook
+    top-level-division: chapter
+    pdf-engine: xelatex
+    mainfont: "Noto Serif"
+    CJKmainfont: "Noto Serif CJK JP"
+    CJKsansfont: "Noto Sans CJK JP"
+    CJKmonofont: "Noto Sans Mono CJK JP"
+    CJKoptions: [AutoFakeSlant=0.18]
+    sansfont: "Noto Sans"
+    monofont: "DejaVu Sans Mono"
+    geometry: [top=22mm, bottom=24mm, inner=23mm, outer=23mm]
+    papersize: a4
+    fontsize: 11pt
+    classoption: [oneside, openany, numbers=noenddot]
+    toc: true
+    toc-depth: 1
+    include-in-header: preamble.tex
+    latex-auto-install: false
+---
+
+# この部の読み方 {.unnumbered}
+
+合否の記録、材料種別、品質等級、停止回数には、それぞれ違う確率の割り当て方が必要です。この部ではGPを連続的な潜在関数として使い、離散ラベルや打ち切りなどの観測の仕組みを尤度で表します。多変量正規分布、GP回帰、KLダイバージェンスを復習しておくと、近似事後から予測確率を組み立てる手順を追いやすくなります。
+
+| 読みたい内容 | 章 | 実習 |
+|---|---|---|
+| Laplace・EP・変分推論・MCMC | 第31章 | N19 |
+| 二値ラベルと不均衡、予測確率 | 第32章 | N19 |
+| 多クラスの共同モデル | 第33章 | N20 |
+| 順序カテゴリと閾値 | 第34章 | N20 |
+| カウント、正値、打ち切り | 第35章 | N21 |
+| モデルの組み合わせ、校正、意思決定 | 第36章 | N21 |
+
+実験E07は合成データを用います。方式間で同じ分割を共有し、確率モデルには対数損失やBrierスコア、順序のある予測にはRPSも用います。少数クラスや校正を調べる場合は、モデルの適合、校正、最終評価を分けます。第31章の二点の例は、求積を参照に近似の誤差を比較します。
+
+~~~{=latex}
+\setcounter{chapter}{30}
+~~~
+
+{{< include chapters/31-nonconjugate-gp.qmd >}}
+
+{{< include chapters/32-binary-gp.qmd >}}
+
+{{< include chapters/33-multiclass-gp.qmd >}}
+
+{{< include chapters/34-ordinal-gp.qmd >}}
+
+{{< include chapters/35-other-observations.qmd >}}
+
+{{< include chapters/36-classifier-design.qmd >}}
+
+{{< include appendices/part07-answers.qmd >}}
+
+# 参考文献 {.unnumbered}
+
+::: {#refs}
+:::
