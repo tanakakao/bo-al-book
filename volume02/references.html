@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="ガウス過程の理論・推論・不確実性・モデル設計を、Pythonの実装と検証で学ぶ全48章。">
+
+<title>参考文献 – Pythonで学ぶベイズ最適化と能動学習</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./appendices/answers.html" rel="next">
+<link href="./appendices/part10-conclusion.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-2b485985435918271ec255a9552b4d7e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "一致なし",
+    "search-matching-documents-text": "一致した文書",
+    "search-copy-link-title": "検索へのリンクをコピー",
+    "search-hide-matches-text": "追加の検索結果を非表示",
+    "search-more-match-text": "追加の検索結果",
+    "search-more-matches-text": "追加の検索結果",
+    "search-clear-button-title": "消去",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "検索",
+    "search-label": "サーチ"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="book.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">メインコンテンツにスキップ</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="ツールバー">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="パンくずリスト"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./references.html">参考文献</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="サーチ" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="ウェブサイト">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Pythonで学ぶベイズ最適化と能動学習</a> 
+        <div class="sidebar-tools-main">
+    <a href="./about/index.html" title="第2巻の紹介と教材" class="quarto-navigation-tool px-1" aria-label="第2巻の紹介と教材"><i class="bi bi-info-circle"></i></a>
+    <a href="./volume02.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="サーチ"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">はじめに</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">数学的基礎とGP回帰</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/01-surrogate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">確率的サロゲートモデル</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/02-multivariate-normal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">多変量正規分布と線形代数</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/03-bayes-processes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">ベイズ推論と確率過程</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/04-gp-regression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">ガウス過程回帰</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/05-marginal-likelihood.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">周辺尤度とハイパーパラメータ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/06-numerical-gp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">行列計算と数値安定性</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">カーネル理論とモデル設計</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/07-kernel-foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">共分散関数の数学</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/08-basic-kernels.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">基本カーネルと事前予測</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/09-kernel-composition.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">カーネルの合成と成分分解</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/10-spectral-kernels.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">スペクトル表現と近似</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/11-nonstationary-kernels.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">非定常カーネル</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">学習と近似推論</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/12-optimization-training.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">最適化による学習</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/13-mcmc-full-bayes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">MCMCと完全ベイズ推論</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/14-variational-inference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">変分推論</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/15-sparse-gp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">疎なガウス過程</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/16-structured-gp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">構造を利用したGPの高速化</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">観測モデルと不確実性</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/17-observation-noise.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">観測ノイズ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/18-robust-observation-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">ロバストな観測モデル</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/19-uncertain-inputs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">入力不確実性</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/20-variance-decomposition.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">不確実性の分解と外挿</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/21-predictive-calibration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">予測区間と校正</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">構造化入力と高次元モデル</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/22-mixed-composition.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">混合変数と組成</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/23-high-dimensional-gp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">高次元GPの前提</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/24-linear-reduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">線形次元削減</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/25-sparse-priors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">疎な事前分布と高次元推論</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/26-nonlinear-reduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">非線形次元削減と潜在表現</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">多出力・マルチタスク・Multi-Fidelity</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/27-multioutput-gp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">多出力ガウス過程</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/28-multitask-gp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">マルチタスクガウス過程</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/29-structured-output.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">構造化出力とKronecker GP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/30-multi-fidelity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Multi-Fidelityモデリング</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">非ガウス観測と分類・順序回帰</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/31-nonconjugate-gp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">非ガウス尤度と潜在GP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/32-binary-gp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">二値分類ガウス過程</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/33-multiclass-gp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">多クラス分類ガウス過程</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/34-ordinal-gp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">順序回帰ガウス過程</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/35-other-observations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">その他の非ガウス観測</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/36-classifier-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">分類・順序回帰のモデル設計</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">発展的な確率モデル</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/37-deep-kernel-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Deep Kernel Learning</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/38-deep-gaussian-process.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Deep Gaussian Process</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/39-bnn-nngp-ntk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">ベイズニューラルネットワーク、NNGP、NTK</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/40-non-gp-surrogates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">非GPサロゲートと確率予測</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">モデル評価・診断・選択</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/41-regression-and-distribution-evaluation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">回帰と予測分布の評価</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/42-classification-and-ordinal-evaluation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">分類・順序回帰の評価</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/43-validation-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">検証設計</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/44-comparison-and-failure-diagnosis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">比較実験と失敗診断</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/45-model-selection-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">モデル選択ガイド</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">実践と意思決定</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/46-modeling-public-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">46</span>&nbsp; <span class="chapter-title">実データによるモデリング</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/47-probabilistic-models-and-bo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">47</span>&nbsp; <span class="chapter-title">確率モデルとベイズ最適化</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/48-probabilistic-models-and-al.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">48</span>&nbsp; <span class="chapter-title">確率モデルと能動学習</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/part10-conclusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">終章　モデル設計から次の実験へ</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">参考文献</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">付録</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/answers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">章末演習の解答例</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/part04-answers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第IV部の演習解答例</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/part05-answers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第V部の演習の解答例・用語</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/part06-answers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第VI部の演習の解答例・用語</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/part07-answers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第VII部の演習の解答例・用語</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/part08-answers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第VIII部の演習の解答例・用語</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/part09-answers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第IX部の演習の解答例・用語</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/part10-answers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">付録　演習解答と参照表</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/notation-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">記号・用語・実習対応</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">事項索引</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">参考文献</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-aitchison1982" class="csl-entry" role="listitem">
+Aitchison, John. 1982. <span>“The Statistical Analysis of Compositional
+Data.”</span> <em>Journal of the Royal Statistical Society: Series B
+(Methodological)</em> 44 (2): 139–60. <a href="https://doi.org/10.1111/j.2517-6161.1982.tb01195.x">https://doi.org/10.1111/j.2517-6161.1982.tb01195.x</a>.
+</div>
+<div id="ref-alvarez2012" class="csl-entry" role="listitem">
+Álvarez, Mauricio A., Lorenzo Rosasco, and Neil D. Lawrence. 2012.
+<span>“Kernels for Vector-Valued Functions: A Review.”</span>
+<em>Foundations and Trends in Machine Learning</em> 4 (3): 195–266. <a href="https://doi.org/10.1561/2200000036">https://doi.org/10.1561/2200000036</a>.
+</div>
+<div id="ref-angelopoulos2023" class="csl-entry" role="listitem">
+Angelopoulos, Anastasios N., and Stephen Bates. 2023. <span>“Conformal
+Prediction: A Gentle Introduction.”</span> <em>Foundations and Trends in
+Machine Learning</em> 16 (4): 494–591. <a href="https://doi.org/10.1561/2200000101">https://doi.org/10.1561/2200000101</a>.
+</div>
+<div id="ref-balandat2020" class="csl-entry" role="listitem">
+Balandat, Maximilian, Brian Karrer, Daniel Jiang, et al. 2020.
+<span>“<span>BoTorch</span>: A Framework for Efficient Monte-Carlo
+Bayesian Optimization.”</span> <em>Advances in Neural Information
+Processing Systems</em> 33: 21524–38. <a href="https://proceedings.neurips.cc/paper/2020/hash/f5b1b89d98b7286673128a5fb112cb9a-Abstract.html">https://proceedings.neurips.cc/paper/2020/hash/f5b1b89d98b7286673128a5fb112cb9a-Abstract.html</a>.
+</div>
+<div id="ref-bishop2006" class="csl-entry" role="listitem">
+Bishop, Christopher M. 2006. <em>Pattern Recognition and Machine
+Learning</em>. Springer. <a href="https://link.springer.com/book/9780387310732">https://link.springer.com/book/9780387310732</a>.
+</div>
+<div id="ref-blei2017" class="csl-entry" role="listitem">
+Blei, David M., Alp Kucukelbir, and Jon D. McAuliffe. 2017.
+<span>“Variational Inference: A Review for Statisticians.”</span>
+<em>Journal of the American Statistical Association</em> 112 (518):
+859–77. <a href="https://doi.org/10.1080/01621459.2017.1285773">https://doi.org/10.1080/01621459.2017.1285773</a>.
+</div>
+<div id="ref-bonilla2007" class="csl-entry" role="listitem">
+Bonilla, Edwin V., Kian Ming A. Chai, and Christopher K. I. Williams.
+2007. <span>“Multi-Task Gaussian Process Prediction.”</span>
+<em>Advances in Neural Information Processing Systems</em> 20. <a href="https://proceedings.neurips.cc/paper_files/paper/2007/hash/66368270ffd51418ec58bd793f2d9b1b-Abstract.html">https://proceedings.neurips.cc/paper_files/paper/2007/hash/66368270ffd51418ec58bd793f2d9b1b-Abstract.html</a>.
+</div>
+<div id="ref-breiman2001" class="csl-entry" role="listitem">
+Breiman, Leo. 2001. <span>“Random Forests.”</span> <em>Machine
+Learning</em> 45: 5–32. <a href="https://doi.org/10.1023/A:1010933404324">https://doi.org/10.1023/A:1010933404324</a>.
+</div>
+<div id="ref-steeldata" class="csl-entry" role="listitem">
+Buscema, M., S. Terzi, and W. Tastle. 2010. <em>Steel Plates
+Faults</em>. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C5J88N">https://doi.org/10.24432/C5J88N</a>.
+</div>
+<div id="ref-cameron2013" class="csl-entry" role="listitem">
+Cameron, A. Colin, and Pravin K. Trivedi. 2013. <em>Regression Analysis
+of Count Data</em>. 2nd ed. Cambridge University Press. <a href="https://doi.org/10.1017/CBO9781139013567">https://doi.org/10.1017/CBO9781139013567</a>.
+</div>
+<div id="ref-carvalho2010" class="csl-entry" role="listitem">
+Carvalho, Carlos M., Nicholas G. Polson, and James G. Scott. 2010.
+<span>“The Horseshoe Estimator for Sparse Signals.”</span>
+<em>Biometrika</em> 97 (2): 465–80. <a href="https://doi.org/10.1093/biomet/asq017">https://doi.org/10.1093/biomet/asq017</a>.
+</div>
+<div id="ref-chu2005" class="csl-entry" role="listitem">
+Chu, Wei, and Zoubin Ghahramani. 2005. <span>“Gaussian Processes for
+Ordinal Regression.”</span> <em>Journal of Machine Learning
+Research</em> 6 (35): 1019–41. <a href="https://jmlr.org/papers/v6/chu05a.html">https://jmlr.org/papers/v6/chu05a.html</a>.
+</div>
+<div id="ref-constantine2015" class="csl-entry" role="listitem">
+Constantine, Paul G. 2015. <em>Active Subspaces: Emerging Ideas for
+Dimension Reduction in Parameter Studies</em>. Society for Industrial;
+Applied Mathematics. <a href="https://doi.org/10.1137/1.9781611973860">https://doi.org/10.1137/1.9781611973860</a>.
+</div>
+<div id="ref-cortezdata2009" class="csl-entry" role="listitem">
+Cortez, Paulo, A. Cerdeira, F. Almeida, T. Matos, and J. Reis. 2009.
+<em>Wine Quality</em>. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C56S3T">https://doi.org/10.24432/C56S3T</a>.
+</div>
+<div id="ref-damianou2013" class="csl-entry" role="listitem">
+Damianou, Andreas, and Neil D. Lawrence. 2013. <span>“Deep Gaussian
+Processes.”</span> <em>Proceedings of the Sixteenth International
+Conference on Artificial Intelligence and Statistics</em>, Proceedings
+of machine learning research, vol. 31: 207–15. <a href="https://proceedings.mlr.press/v31/damianou13a.html">https://proceedings.mlr.press/v31/damianou13a.html</a>.
+</div>
+<div id="ref-dasgupta2003" class="csl-entry" role="listitem">
+Dasgupta, Sanjoy, and Anupam Gupta. 2003. <span>“An Elementary Proof of
+a Theorem of <span>Johnson</span> and
+<span>Lindenstrauss</span>.”</span> <em>Random Structures and
+Algorithms</em> 22: 60–65. <a href="https://doi.org/10.1002/rsa.10073">https://doi.org/10.1002/rsa.10073</a>.
+</div>
+<div id="ref-daulton2026" class="csl-entry" role="listitem">
+Daulton, Samuel, David Eriksson, Maximilian Balandat, and Eytan Bakshy.
+2026. <em><span>BONSAI</span>: Bayesian Optimization with Natural
+Simplicity and Interpretability</em>. <a href="https://arxiv.org/abs/2602.07144">https://arxiv.org/abs/2602.07144</a>.
+</div>
+<div id="ref-davisgoadrich2006" class="csl-entry" role="listitem">
+Davis, Jesse, and Mark Goadrich. 2006. <span>“The Relationship Between
+Precision-Recall and <span>ROC</span> Curves.”</span> <em>Proceedings of
+the 23rd International Conference on Machine Learning</em>, 233–40. <a href="https://doi.org/10.1145/1143844.1143874">https://doi.org/10.1145/1143844.1143874</a>.
+</div>
+<div id="ref-duvenaud2011" class="csl-entry" role="listitem">
+Duvenaud, David K., Hannes Nickisch, and Carl Edward Rasmussen. 2011.
+<span>“Additive Gaussian Processes.”</span> <em>Advances in Neural
+Information Processing Systems</em> 24. <a href="https://papers.neurips.cc/paper_files/paper/2011/hash/4c5bde74a8f110656874902f07378009-Abstract.html">https://papers.neurips.cc/paper_files/paper/2011/hash/4c5bde74a8f110656874902f07378009-Abstract.html</a>.
+</div>
+<div id="ref-egozcue2003" class="csl-entry" role="listitem">
+Egozcue, Juan José, Vera Pawlowsky-Glahn, Glòria Mateu-Figueras, and
+Carles Barceló-Vidal. 2003. <span>“Isometric Logratio Transformations
+for Compositional Data Analysis.”</span> <em>Mathematical Geology</em>
+35: 279–300. <a href="https://doi.org/10.1023/A:1023818214614">https://doi.org/10.1023/A:1023818214614</a>.
+</div>
+<div id="ref-cornnir" class="csl-entry" role="listitem">
+Eigenvector Research, Inc. n.d. <em>Corn Data Set</em>. <a href="https://www.eigenvector.com/data/Corn/">https://www.eigenvector.com/data/Corn/</a>.
+</div>
+<div id="ref-eriksson2021" class="csl-entry" role="listitem">
+Eriksson, David, and Martin Jankowiak. 2021. <span>“High-Dimensional
+Bayesian Optimization with Sparse Axis-Aligned Subspaces.”</span>
+<em>Proceedings of the Thirty-Seventh Conference on Uncertainty in
+Artificial Intelligence</em>, Proceedings of machine learning research,
+vol. 161: 493–503. <a href="https://proceedings.mlr.press/v161/eriksson21a.html">https://proceedings.mlr.press/v161/eriksson21a.html</a>.
+</div>
+<div id="ref-friedman2001" class="csl-entry" role="listitem">
+Friedman, Jerome H. 2001. <span>“Greedy Function Approximation: A
+Gradient Boosting Machine.”</span> <em>The Annals of Statistics</em> 29
+(5): 1189–232. <a href="https://doi.org/10.1214/aos/1013203451">https://doi.org/10.1214/aos/1013203451</a>.
+</div>
+<div id="ref-gardner2018" class="csl-entry" role="listitem">
+Gardner, Jacob R., Geoff Pleiss, David Bindel, Kilian Q. Weinberger, and
+Andrew Gordon Wilson. 2018. <span>“<span>GPyTorch</span>: Blackbox
+Matrix-Matrix Gaussian Process Inference with <span>GPU</span>
+Acceleration.”</span> <em>Advances in Neural Information Processing
+Systems</em> 31. <a href="https://proceedings.neurips.cc/paper_files/paper/2018/hash/27e8e17134dd7083b050476733207ea1-Abstract.html">https://proceedings.neurips.cc/paper_files/paper/2018/hash/27e8e17134dd7083b050476733207ea1-Abstract.html</a>.
+</div>
+<div id="ref-geurts2006" class="csl-entry" role="listitem">
+Geurts, Pierre, Damien Ernst, and Louis Wehenkel. 2006. <span>“Extremely
+Randomized Trees.”</span> <em>Machine Learning</em> 63: 3–42. <a href="https://doi.org/10.1007/s10994-006-6226-1">https://doi.org/10.1007/s10994-006-6226-1</a>.
+</div>
+<div id="ref-girard2002" class="csl-entry" role="listitem">
+Girard, Agathe, Carl Edward Rasmussen, Joaquin Quiñonero-Candela, and
+Roderick Murray-Smith. 2002. <span>“Gaussian Process Priors with
+Uncertain Inputs: Application to Multiple-Step Ahead Time Series
+Forecasting.”</span> <em>Advances in Neural Information Processing
+Systems</em> 15. <a href="https://papers.nips.cc/paper_files/paper/2002/hash/f3ac63c91272f19ce97c7397825cc15f-Abstract.html">https://papers.nips.cc/paper_files/paper/2002/hash/f3ac63c91272f19ce97c7397825cc15f-Abstract.html</a>.
+</div>
+<div id="ref-gneitingbalabdaoui2007" class="csl-entry" role="listitem">
+Gneiting, Tilmann, Fadoua Balabdaoui, and Adrian E. Raftery. 2007.
+<span>“Probabilistic Forecasts, Calibration and Sharpness.”</span>
+<em>Journal of the Royal Statistical Society: Series B (Statistical
+Methodology)</em> 69 (2): 243–68. <a href="https://doi.org/10.1111/j.1467-9868.2007.00587.x">https://doi.org/10.1111/j.1467-9868.2007.00587.x</a>.
+</div>
+<div id="ref-gneiting2007" class="csl-entry" role="listitem">
+Gneiting, Tilmann, and Adrian E. Raftery. 2007. <span>“Strictly Proper
+Scoring Rules, Prediction, and Estimation.”</span> <em>Journal of the
+American Statistical Association</em> 102 (477): 359–78. <a href="https://doi.org/10.1198/016214506000001437">https://doi.org/10.1198/016214506000001437</a>.
+</div>
+<div id="ref-goldberg1997" class="csl-entry" role="listitem">
+Goldberg, Paul W., Christopher K. I. Williams, and Christopher M.
+Bishop. 1997. <span>“Regression with Input-Dependent Noise: A Gaussian
+Process Treatment.”</span> <em>Advances in Neural Information Processing
+Systems</em> 10. <a href="https://proceedings.neurips.cc/paper/1997/hash/afe434653a898da20044041262b3ac74-Abstract.html">https://proceedings.neurips.cc/paper/1997/hash/afe434653a898da20044041262b3ac74-Abstract.html</a>.
+</div>
+<div id="ref-gotovos2013" class="csl-entry" role="listitem">
+Gotovos, Alkis, Nathalie Casati, Gregory Hitz, and Andreas Krause. 2013.
+<span>“Active Learning for Level Set Estimation.”</span> <em>Proceedings
+of the Twenty-Third International Joint Conference on Artificial
+Intelligence</em>, 1344–49. <a href="https://ijcai.org/proceedings/2013/202">https://ijcai.org/proceedings/2013/202</a>.
+</div>
+<div id="ref-guo2017" class="csl-entry" role="listitem">
+Guo, Chuan, Geoff Pleiss, Yu Sun, and Kilian Q. Weinberger. 2017.
+<span>“On Calibration of Modern Neural Networks.”</span> <em>Proceedings
+of the 34th International Conference on Machine Learning</em>,
+Proceedings of machine learning research, vol. 70: 1321–30. <a href="https://proceedings.mlr.press/v70/guo17a.html">https://proceedings.mlr.press/v70/guo17a.html</a>.
+</div>
+<div id="ref-hamidiehdata2018" class="csl-entry" role="listitem">
+Hamidieh, Kam. 2018. <em>Superconductivty Data</em>. UCI Machine
+Learning Repository. <a href="https://doi.org/10.24432/C53P47">https://doi.org/10.24432/C53P47</a>.
+</div>
+<div id="ref-hensman2013" class="csl-entry" role="listitem">
+Hensman, James, Nicolo Fusi, and Neil Lawrence. 2013. <span>“Gaussian
+Processes for Big Data.”</span> <em>Proceedings of the 29th Conference
+on Uncertainty in Artificial Intelligence</em>, Proceedings of machine
+learning research, vol. R11: 432–40. <a href="https://proceedings.mlr.press/r11/hensman13a.html">https://proceedings.mlr.press/r11/hensman13a.html</a>.
+</div>
+<div id="ref-hensman2015" class="csl-entry" role="listitem">
+Hensman, James, Alexander Matthews, and Zoubin Ghahramani. 2015.
+<span>“Scalable Variational Gaussian Process Classification.”</span>
+<em>Proceedings of the Eighteenth International Conference on Artificial
+Intelligence and Statistics</em>, Proceedings of machine learning
+research, vol. 38: 351–60. <a href="https://proceedings.mlr.press/v38/hensman15.html">https://proceedings.mlr.press/v38/hensman15.html</a>.
+</div>
+<div id="ref-hinton2006" class="csl-entry" role="listitem">
+Hinton, Geoffrey E., and Ruslan R. Salakhutdinov. 2006. <span>“Reducing
+the Dimensionality of Data with Neural Networks.”</span>
+<em>Science</em> 313 (5786): 504–7. <a href="https://doi.org/10.1126/science.1127647">https://doi.org/10.1126/science.1127647</a>.
+</div>
+<div id="ref-hoffman2014" class="csl-entry" role="listitem">
+Hoffman, Matthew D., and Andrew Gelman. 2014. <span>“The No-u-Turn
+Sampler: Adaptively Setting Path Lengths in Hamiltonian Monte
+Carlo.”</span> <em>Journal of Machine Learning Research</em> 15 (47):
+1593–623. <a href="https://jmlr.org/papers/v15/hoffman14a.html">https://jmlr.org/papers/v15/hoffman14a.html</a>.
+</div>
+<div id="ref-houlsby2011" class="csl-entry" role="listitem">
+Houlsby, Neil, Ferenc Huszár, Zoubin Ghahramani, and Máté Lengyel. 2011.
+<em>Bayesian Active Learning for Classification and Preference
+Learning</em>. <a href="https://arxiv.org/abs/1112.5745">https://arxiv.org/abs/1112.5745</a>.
+</div>
+<div id="ref-jacot2018" class="csl-entry" role="listitem">
+Jacot, Arthur, Franck Gabriel, and Clément Hongler. 2018. <span>“Neural
+Tangent Kernel: Convergence and Generalization in Neural
+Networks.”</span> <em>Advances in Neural Information Processing
+Systems</em> 31. <a href="https://proceedings.neurips.cc/paper/2018/hash/5a4be1fa34e62bb8a6ec6b91d2462f5a-Abstract.html">https://proceedings.neurips.cc/paper/2018/hash/5a4be1fa34e62bb8a6ec6b91d2462f5a-Abstract.html</a>.
+</div>
+<div id="ref-jones1998" class="csl-entry" role="listitem">
+Jones, Donald R., Matthias Schonlau, and William J. Welch. 1998.
+<span>“Efficient Global Optimization of Expensive Black-Box
+Functions.”</span> <em>Journal of Global Optimization</em> 13: 455–92.
+<a href="https://doi.org/10.1023/A:1008306431147">https://doi.org/10.1023/A:1008306431147</a>.
+</div>
+<div id="ref-jylanki2011" class="csl-entry" role="listitem">
+Jylänki, Pasi, Jarno Vanhatalo, and Aki Vehtari. 2011. <span>“Robust
+Gaussian Process Regression with a <span class="nocase">Student-t</span>
+Likelihood.”</span> <em>Journal of Machine Learning Research</em> 12:
+3227–57. <a href="https://www.jmlr.org/papers/volume12/jylanki11a/jylanki11a.pdf">https://www.jmlr.org/papers/volume12/jylanki11a/jylanki11a.pdf</a>.
+</div>
+<div id="ref-kanagawa2018" class="csl-entry" role="listitem">
+Kanagawa, Motonobu, Philipp Hennig, Dino Sejdinovic, and Bharath K.
+Sriperumbudur. 2018. <em>Gaussian Processes and Kernel Methods: A Review
+on Connections and Equivalences</em>. arXiv:1807.02582. <a href="https://arxiv.org/abs/1807.02582">https://arxiv.org/abs/1807.02582</a>.
+</div>
+<div id="ref-kennedy2000" class="csl-entry" role="listitem">
+Kennedy, Marc C., and Anthony O’Hagan. 2000. <span>“Predicting the
+Output from a Complex Computer Code When Fast Approximations Are
+Available.”</span> <em>Biometrika</em> 87 (1): 1–13. <a href="https://doi.org/10.1093/biomet/87.1.1">https://doi.org/10.1093/biomet/87.1.1</a>.
+</div>
+<div id="ref-kingma2015" class="csl-entry" role="listitem">
+Kingma, Diederik P., and Jimmy Ba. 2015. <span>“Adam: A Method for
+Stochastic Optimization.”</span> <em>International Conference on
+Learning Representations</em>. <a href="https://arxiv.org/abs/1412.6980">https://arxiv.org/abs/1412.6980</a>.
+</div>
+<div id="ref-kingma2014" class="csl-entry" role="listitem">
+Kingma, Diederik P., and Max Welling. 2014. <span>“Auto-Encoding
+Variational Bayes.”</span> <em>International Conference on Learning
+Representations</em>. <a href="https://arxiv.org/abs/1312.6114">https://arxiv.org/abs/1312.6114</a>.
+</div>
+<div id="ref-lawrence2005" class="csl-entry" role="listitem">
+Lawrence, Neil D. 2005. <span>“Probabilistic Non-Linear Principal
+Component Analysis with Gaussian Process Latent Variable Models.”</span>
+<em>Journal of Machine Learning Research</em> 6: 1783–816. <a href="https://www.jmlr.org/papers/v6/lawrence05a.html">https://www.jmlr.org/papers/v6/lawrence05a.html</a>.
+</div>
+<div id="ref-legratiet2014" class="csl-entry" role="listitem">
+Le Gratiet, Loïc, and Josselin Garnier. 2014. <span>“Recursive
+Co-Kriging Model for Design of Computer Experiments with Multiple Levels
+of Fidelity.”</span> <em>International Journal for Uncertainty
+Quantification</em> 4 (5): 365–86. <a href="https://doi.org/10.1615/Int.J.UncertaintyQuantification.2014006914">https://doi.org/10.1615/Int.J.UncertaintyQuantification.2014006914</a>.
+</div>
+<div id="ref-lee2018" class="csl-entry" role="listitem">
+Lee, Jaehoon, Yasaman Bahri, Roman Novak, Samuel S. Schoenholz, Jeffrey
+Pennington, and Jascha Sohl-Dickstein. 2018. <span>“Deep Neural Networks
+as Gaussian Processes.”</span> <em>International Conference on Learning
+Representations</em>. <a href="https://arxiv.org/abs/1711.00165">https://arxiv.org/abs/1711.00165</a>.
+</div>
+<div id="ref-letham2020" class="csl-entry" role="listitem">
+Letham, Benjamin, Roberto Calandra, Akshara Rai, and Eytan Bakshy. 2020.
+<span>“Re-Examining Linear Embeddings for High-Dimensional Bayesian
+Optimization.”</span> <em>Advances in Neural Information Processing
+Systems</em> 33. <a href="https://proceedings.neurips.cc/paper/2020/hash/10fb6cfa4c990d2bad5ddef4f70e8ba2-Abstract.html">https://proceedings.neurips.cc/paper/2020/hash/10fb6cfa4c990d2bad5ddef4f70e8ba2-Abstract.html</a>.
+</div>
+<div id="ref-titaniumdata2023" class="csl-entry" role="listitem">
+Luo, Qixiang, Lu Yin, Timothy W. Simpson, and Allison M. Beese. 2023.
+<span>“Dataset of Process-Structure-Property Feature Relationship for
+Laser Powder Bed Fusion Additive Manufactured <span>Ti-6Al-4V</span>
+Material.”</span> <em>Data in Brief</em> 46: 108911. <a href="https://doi.org/10.1016/j.dib.2023.108911">https://doi.org/10.1016/j.dib.2023.108911</a>.
+</div>
+<div id="ref-mackay2003" class="csl-entry" role="listitem">
+MacKay, David J. C. 2003. <em>Information Theory, Inference, and
+Learning Algorithms</em>. Cambridge University Press. <a href="https://www.inference.org.uk/mackay/itila/">https://www.inference.org.uk/mackay/itila/</a>.
+</div>
+<div id="ref-maddox2021" class="csl-entry" role="listitem">
+Maddox, Wesley J., Maximilian Balandat, Andrew G. Wilson, and Eytan
+Bakshy. 2021. <span>“Bayesian Optimization with High-Dimensional
+Outputs.”</span> <em>Advances in Neural Information Processing
+Systems</em> 34. <a href="https://proceedings.neurips.cc/paper/2021/hash/a0d3973ad100ad83a64c304bb58677dd-Abstract.html">https://proceedings.neurips.cc/paper/2021/hash/a0d3973ad100ad83a64c304bb58677dd-Abstract.html</a>.
+</div>
+<div id="ref-mccullagh1980" class="csl-entry" role="listitem">
+McCullagh, Peter. 1980. <span>“Regression Models for Ordinal
+Data.”</span> <em>Journal of the Royal Statistical Society: Series B
+(Methodological)</em> 42 (2): 109–27. <a href="https://doi.org/10.1111/j.2517-6161.1980.tb01109.x">https://doi.org/10.1111/j.2517-6161.1980.tb01109.x</a>.
+</div>
+<div id="ref-mchutchon2011" class="csl-entry" role="listitem">
+McHutchon, Andrew, and Carl Edward Rasmussen. 2011. <span>“Gaussian
+Process Training with Input Noise.”</span> <em>Advances in Neural
+Information Processing Systems</em> 24. <a href="https://proceedings.neurips.cc/paper_files/paper/2011/hash/a8e864d04c95572d1aece099af852d0a-Abstract.html">https://proceedings.neurips.cc/paper_files/paper/2011/hash/a8e864d04c95572d1aece099af852d0a-Abstract.html</a>.
+</div>
+<div id="ref-meinshausen2006" class="csl-entry" role="listitem">
+Meinshausen, Nicolai. 2006. <span>“Quantile Regression Forests.”</span>
+<em>Journal of Machine Learning Research</em> 7: 983–99. <a href="https://www.jmlr.org/papers/v7/meinshausen06a.html">https://www.jmlr.org/papers/v7/meinshausen06a.html</a>.
+</div>
+<div id="ref-minka2001" class="csl-entry" role="listitem">
+Minka, Thomas P. 2001. <span>“Expectation Propagation for Approximate
+Bayesian Inference.”</span> <em>Proceedings of the Seventeenth
+Conference on Uncertainty in Artificial Intelligence</em>, 362–69. <a href="https://arxiv.org/abs/1301.2294">https://arxiv.org/abs/1301.2294</a>.
+</div>
+<div id="ref-murphy2022" class="csl-entry" role="listitem">
+Murphy, Kevin P. 2022. <em>Probabilistic Machine Learning: An
+Introduction</em>. MIT Press. <a href="https://mitpress.mit.edu/9780262046824/probabilistic-machine-learning/">https://mitpress.mit.edu/9780262046824/probabilistic-machine-learning/</a>.
+</div>
+<div id="ref-murray2010" class="csl-entry" role="listitem">
+Murray, Iain, Ryan Prescott Adams, and David J. C. MacKay. 2010.
+<span>“Elliptical Slice Sampling.”</span> <em>Proceedings of the
+Thirteenth International Conference on Artificial Intelligence and
+Statistics</em>, Proceedings of machine learning research, vol. 9:
+541–48. <a href="https://proceedings.mlr.press/v9/murray10a.html">https://proceedings.mlr.press/v9/murray10a.html</a>.
+</div>
+<div id="ref-neal1996" class="csl-entry" role="listitem">
+Neal, Radford M. 1996. <em>Bayesian Learning for Neural Networks</em>.
+Springer. <a href="https://doi.org/10.1007/978-1-4612-0745-0">https://doi.org/10.1007/978-1-4612-0745-0</a>.
+</div>
+<div id="ref-nickisch2008" class="csl-entry" role="listitem">
+Nickisch, Hannes, and Carl Edward Rasmussen. 2008. <span>“Approximations
+for Binary Gaussian Process Classification.”</span> <em>Journal of
+Machine Learning Research</em> 9 (67): 2035–78. <a href="https://jmlr.org/papers/v9/nickisch08a.html">https://jmlr.org/papers/v9/nickisch08a.html</a>.
+</div>
+<div id="ref-paciorek2006" class="csl-entry" role="listitem">
+Paciorek, Christopher J., and Mark J. Schervish. 2006. <span>“Spatial
+Modelling Using a New Class of Nonstationary Covariance
+Functions.”</span> <em>Environmetrics</em> 17 (5): 483–506. <a href="https://doi.org/10.1002/env.785">https://doi.org/10.1002/env.785</a>.
+</div>
+<div id="ref-quinonero2005" class="csl-entry" role="listitem">
+Quiñonero-Candela, Joaquín, and Carl Edward Rasmussen. 2005. <span>“A
+Unifying View of Sparse Approximate Gaussian Process Regression.”</span>
+<em>Journal of Machine Learning Research</em> 6: 1939–59. <a href="https://jmlr.org/papers/v6/quinonero-candela05a.html">https://jmlr.org/papers/v6/quinonero-candela05a.html</a>.
+</div>
+<div id="ref-rahimi2007" class="csl-entry" role="listitem">
+Rahimi, Ali, and Benjamin Recht. 2007. <span>“Random Features for
+Large-Scale Kernel Machines.”</span> <em>Advances in Neural Information
+Processing Systems</em> 20. <a href="https://proceedings.neurips.cc/paper_files/paper/2007/hash/013a006f03dbc5392effeb8f18fda755-Abstract.html">https://proceedings.neurips.cc/paper_files/paper/2007/hash/013a006f03dbc5392effeb8f18fda755-Abstract.html</a>.
+</div>
+<div id="ref-rasmussen2006" class="csl-entry" role="listitem">
+Rasmussen, Carl Edward, and Christopher K. I. Williams. 2006.
+<em>Gaussian Processes for Machine Learning</em>. MIT Press. <a href="https://gaussianprocess.org/gpml/chapters/">https://gaussianprocess.org/gpml/chapters/</a>.
+</div>
+<div id="ref-roberts2017" class="csl-entry" role="listitem">
+Roberts, David R., Volker Bahn, Simone Ciuti, et al. 2017.
+<span>“Cross-Validation Strategies for Data with Temporal, Spatial,
+Hierarchical, or Phylogenetic Structure.”</span> <em>Ecography</em> 40
+(8): 913–29. <a href="https://doi.org/10.1111/ecog.02881">https://doi.org/10.1111/ecog.02881</a>.
+</div>
+<div id="ref-romano2019" class="csl-entry" role="listitem">
+Romano, Yaniv, Evan Patterson, and Emmanuel J. Candès. 2019.
+<span>“Conformalized Quantile Regression.”</span> <em>Advances in Neural
+Information Processing Systems</em> 32. <a href="https://proceedings.neurips.cc/paper_files/paper/2019/hash/5103c3584b063c431bd1268e9b5e76fb-Abstract.html">https://proceedings.neurips.cc/paper_files/paper/2019/hash/5103c3584b063c431bd1268e9b5e76fb-Abstract.html</a>.
+</div>
+<div id="ref-ru2020" class="csl-entry" role="listitem">
+Ru, Binxin, Ahsan Alvi, Vu Nguyen, Michael A. Osborne, and Stephen
+Roberts. 2020. <span>“Bayesian Optimisation over Multiple Continuous and
+Categorical Inputs.”</span> <em>Proceedings of the 37th International
+Conference on Machine Learning</em>, Proceedings of machine learning
+research, vol. 119: 8276–85. <a href="https://proceedings.mlr.press/v119/ru20a.html">https://proceedings.mlr.press/v119/ru20a.html</a>.
+</div>
+<div id="ref-saito2015" class="csl-entry" role="listitem">
+Saito, Takaya, and Marc Rehmsmeier. 2015. <span>“The Precision-Recall
+Plot Is More Informative Than the <span>ROC</span> Plot When Evaluating
+Binary Classifiers on Imbalanced Datasets.”</span> <em>PLOS ONE</em> 10
+(3): e0118432. <a href="https://doi.org/10.1371/journal.pone.0118432">https://doi.org/10.1371/journal.pone.0118432</a>.
+</div>
+<div id="ref-salimbeni2017" class="csl-entry" role="listitem">
+Salimbeni, Hugh, and Marc Peter Deisenroth. 2017. <span>“Doubly
+Stochastic Variational Inference for Deep Gaussian Processes.”</span>
+<em>Advances in Neural Information Processing Systems</em> 30. <a href="https://papers.nips.cc/paper_files/paper/2017/hash/8208974663db80265e9bfe7b222dcb18-Abstract.html">https://papers.nips.cc/paper_files/paper/2017/hash/8208974663db80265e9bfe7b222dcb18-Abstract.html</a>.
+</div>
+<div id="ref-snoek2014" class="csl-entry" role="listitem">
+Snoek, Jasper, Kevin Swersky, Richard Zemel, and Ryan Adams. 2014.
+<span>“Input Warping for Bayesian Optimization of Non-Stationary
+Functions.”</span> <em>Proceedings of the 31st International Conference
+on Machine Learning</em>, Proceedings of machine learning research, vol.
+32: 1674–82. <a href="https://proceedings.mlr.press/v32/snoek14.html">https://proceedings.mlr.press/v32/snoek14.html</a>.
+</div>
+<div id="ref-stegle2011" class="csl-entry" role="listitem">
+Stegle, Oliver, Christoph Lippert, Joris M. Mooij, Neil D. Lawrence, and
+Karsten Borgwardt. 2011. <span>“Efficient Inference in Matrix-Variate
+Gaussian Models with i.i.d. Observation Noise.”</span> <em>Advances in
+Neural Information Processing Systems</em> 24. <a href="https://proceedings.neurips.cc/paper/2011/hash/a732804c8566fc8f498947ea59a841f8-Abstract.html">https://proceedings.neurips.cc/paper/2011/hash/a732804c8566fc8f498947ea59a841f8-Abstract.html</a>.
+</div>
+<div id="ref-tanakakao2026" class="csl-entry" role="listitem">
+<span class="nocase">tanakakao</span>. 2026.
+<em>Pythonで学ぶベイズ最適化と能動学習 第1巻 基礎理論と実践</em>.
+<span>第1版修正版（v1.0.1）</span>. <a href="https://tanakakao.github.io/bo-al-book/BO_AL_book_vol1_v1.0.1.pdf">https://tanakakao.github.io/bo-al-book/BO_AL_book_vol1_v1.0.1.pdf</a>.
+</div>
+<div id="ref-titsias2009" class="csl-entry" role="listitem">
+Titsias, Michalis K. 2009. <span>“Variational Learning of Inducing
+Variables in Sparse Gaussian Processes.”</span> <em>Proceedings of the
+Twelfth International Conference on Artificial Intelligence and
+Statistics</em>, Proceedings of machine learning research, vol. 5:
+567–74. <a href="https://proceedings.mlr.press/v5/titsias09a.html">https://proceedings.mlr.press/v5/titsias09a.html</a>.
+</div>
+<div id="ref-titsias2010" class="csl-entry" role="listitem">
+Titsias, Michalis K., and Neil D. Lawrence. 2010. <span>“Bayesian
+Gaussian Process Latent Variable Model.”</span> <em>Proceedings of the
+Thirteenth International Conference on Artificial Intelligence and
+Statistics</em>, Proceedings of machine learning research, vol. 9:
+844–51. <a href="https://proceedings.mlr.press/v9/titsias10a.html">https://proceedings.mlr.press/v9/titsias10a.html</a>.
+</div>
+<div id="ref-ubaru2017" class="csl-entry" role="listitem">
+Ubaru, Shashanka, Jie Chen, and Yousef Saad. 2017. <span>“Fast
+Estimation of Tr(f(a)) via Stochastic Lanczos Quadrature.”</span>
+<em>SIAM Journal on Matrix Analysis and Applications</em> 38 (4):
+1075–99. <a href="https://doi.org/10.1137/16M1104974">https://doi.org/10.1137/16M1104974</a>.
+</div>
+<div id="ref-varmasimon2006" class="csl-entry" role="listitem">
+Varma, Sudhir, and Richard Simon. 2006. <span>“Bias in Error Estimation
+When Using Cross-Validation for Model Selection.”</span> <em>BMC
+Bioinformatics</em> 7: 91. <a href="https://doi.org/10.1186/1471-2105-7-91">https://doi.org/10.1186/1471-2105-7-91</a>.
+</div>
+<div id="ref-vehtari2021" class="csl-entry" role="listitem">
+Vehtari, Aki, Andrew Gelman, Daniel Simpson, Bob Carpenter, and
+Paul-Christian Bürkner. 2021. <span>“Rank-Normalization, Folding, and
+Localization: An Improved <span>R</span>-Hat for Assessing Convergence
+of <span>MCMC</span>.”</span> <em>Bayesian Analysis</em> 16 (2):
+667–718. <a href="https://doi.org/10.1214/20-BA1221">https://doi.org/10.1214/20-BA1221</a>.
+</div>
+<div id="ref-wang2016" class="csl-entry" role="listitem">
+Wang, Ziyu, Frank Hutter, Masrour Zoghi, David Matheson, and Nando de
+Freitas. 2016. <span>“Bayesian Optimization in a Billion Dimensions via
+Random Embeddings.”</span> <em>Journal of Artificial Intelligence
+Research</em> 55: 361–87. <a href="https://doi.org/10.1613/jair.4806">https://doi.org/10.1613/jair.4806</a>.
+</div>
+<div id="ref-wilson2013" class="csl-entry" role="listitem">
+Wilson, Andrew Gordon, and Ryan Prescott Adams. 2013. <span>“Gaussian
+Process Kernels for Pattern Discovery and Extrapolation.”</span>
+<em>Proceedings of the 30th International Conference on Machine
+Learning</em>, Proceedings of machine learning research, vol. 28:
+1067–75. <a href="https://proceedings.mlr.press/v28/wilson13.html">https://proceedings.mlr.press/v28/wilson13.html</a>.
+</div>
+<div id="ref-wilson2016" class="csl-entry" role="listitem">
+Wilson, Andrew Gordon, Zhiting Hu, Ruslan Salakhutdinov, and Eric P.
+Xing. 2016. <span>“Deep Kernel Learning.”</span> <em>Proceedings of the
+19th International Conference on Artificial Intelligence and
+Statistics</em>, Proceedings of machine learning research, vol. 51:
+370–78. <a href="https://proceedings.mlr.press/v51/wilson16.html">https://proceedings.mlr.press/v51/wilson16.html</a>.
+</div>
+<div id="ref-wilson2015" class="csl-entry" role="listitem">
+Wilson, Andrew Gordon, and Hannes Nickisch. 2015. <span>“Kernel
+Interpolation for Scalable Structured Gaussian Processes
+(<span>KISS-GP</span>).”</span> <em>Proceedings of the 32nd
+International Conference on Machine Learning</em>, Proceedings of
+machine learning research, vol. 37: 1775–84. <a href="https://proceedings.mlr.press/v37/wilson15.html">https://proceedings.mlr.press/v37/wilson15.html</a>.
+</div>
+<div id="ref-wilson2021" class="csl-entry" role="listitem">
+Wilson, James T., Viacheslav Borovitskiy, Alexander Terenin, Peter
+Mostowsky, and Marc Peter Deisenroth. 2021. <span>“Pathwise Conditioning
+of Gaussian Processes.”</span> <em>Journal of Machine Learning
+Research</em> 22 (105): 1–47. <a href="https://www.jmlr.org/papers/v22/20-1260.html">https://www.jmlr.org/papers/v22/20-1260.html</a>.
+</div>
+<div id="ref-wold2001" class="csl-entry" role="listitem">
+Wold, Svante, Michael Sjöström, and Lennart Eriksson. 2001.
+<span>“<span>PLS</span>-Regression: A Basic Tool of
+Chemometrics.”</span> <em>Chemometrics and Intelligent Laboratory
+Systems</em> 58 (2): 109–30. <a href="https://doi.org/10.1016/S0169-7439(01)00155-1">https://doi.org/10.1016/S0169-7439(01)00155-1</a>.
+</div>
+<div id="ref-wu2020" class="csl-entry" role="listitem">
+Wu, Jian, Saul Toscano-Palmerin, Peter I. Frazier, and Andrew Gordon
+Wilson. 2020. <span>“Practical Multi-Fidelity Bayesian Optimization for
+Hyperparameter Tuning.”</span> <em>Proceedings of the 35th Uncertainty
+in Artificial Intelligence Conference</em>, Proceedings of machine
+learning research, vol. 115: 788–98. <a href="https://proceedings.mlr.press/v115/wu20a.html">https://proceedings.mlr.press/v115/wu20a.html</a>.
+</div>
+<div id="ref-yehdata1998" class="csl-entry" role="listitem">
+Yeh, I-Cheng. 1998. <em>Concrete Compressive Strength</em>. UCI Machine
+Learning Repository. <a href="https://doi.org/10.24432/C5PK67">https://doi.org/10.24432/C5PK67</a>.
+</div>
+</div>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "コピーしました");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "コピーしました");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/tanakakao\.github\.io\/bo-al-book\/volume02\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"スクロール可能なコード","output":"スクロール可能な出力"};
+  </script>
+<nav class="page-navigation" aria-label="ページ">
+  <div class="nav-page nav-page-previous">
+      <a href="./appendices/part10-conclusion.html" class="pagination-link" aria-label="終章　モデル設計から次の実験へ">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">終章　モデル設計から次の実験へ</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./appendices/answers.html" class="pagination-link" aria-label="章末演習の解答例">
+        <span class="nav-page-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">章末演習の解答例</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

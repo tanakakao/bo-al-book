@@ -1,0 +1,163 @@
+[
+  {
+    "component": "Quarto CLI HTML runtime",
+    "license": "MIT",
+    "license_reference_version": "1.11.9",
+    "evidence": "https://quarto.org/license.html",
+    "license_files": [
+      "quarto-LICENSE.txt"
+    ]
+  },
+  {
+    "component": "Bootstrap",
+    "license": "MIT",
+    "package": "bootstrap",
+    "license_reference_version": "5.3.1",
+    "evidence": "https://registry.npmjs.org/bootstrap/5.3.1",
+    "dist_integrity": "sha512-jzwza3Yagduci2x0rr9MeFSORjcHpt0lRZukZPZQJT1Dth5qzV7XcgGqYzi39KGAVYR8QEDVoO0ubFKOxzMG+g==",
+    "license_files": [
+      "bootstrap-LICENSE.txt"
+    ],
+    "comparison_with_upstream_binary": false
+  },
+  {
+    "component": "Bootstrap Icons",
+    "license": "MIT",
+    "package": "bootstrap-icons",
+    "license_reference_version": "1.13.1",
+    "evidence": "https://registry.npmjs.org/bootstrap-icons/1.13.1",
+    "dist_integrity": "sha512-ijombt4v6bv5CLeXvRWKy7CuM3TRTuPEuGaGKvTV5cz65rQSY8RQ2JcHt6b90cBBAC7s8fsf2EkQDldzCoXUjw==",
+    "license_files": [
+      "bootstrap-icons-LICENSE.txt"
+    ],
+    "comparison_with_upstream_binary": null
+  },
+  {
+    "component": "Bootswatch (Cosmo)",
+    "license": "MIT",
+    "package": "bootswatch",
+    "license_reference_version": "5.3.1",
+    "evidence": "https://registry.npmjs.org/bootswatch/5.3.1",
+    "dist_integrity": "sha512-WRO3SmPjyST5D+mAnhZ75bUn46/jAxlff8Z//PcrYW1KN5bHTl7c50cd7XUa9Hr7IwuffQB3U9xEdnVPmUfCSA==",
+    "license_files": [
+      "bootswatch-LICENSE.txt"
+    ],
+    "comparison_with_upstream_binary": null
+  },
+  {
+    "component": "clipboard.js",
+    "license": "MIT",
+    "package": "clipboard",
+    "license_reference_version": "2.0.11",
+    "evidence": "https://registry.npmjs.org/clipboard/2.0.11",
+    "dist_integrity": "sha512-C+0bbOqkezLIsmWSvlsXS0Q0bmkugu7jcfMIACB+RDEntIzQIkdr148we28AfSloQLRdZlYL/QYyrq05j/3Faw==",
+    "license_files": [
+      "clipboard-LICENSE.txt"
+    ],
+    "comparison_with_upstream_binary": true
+  },
+  {
+    "component": "Headroom.js",
+    "license": "MIT",
+    "package": "headroom.js",
+    "license_reference_version": "0.12.0",
+    "evidence": "https://registry.npmjs.org/headroom.js/0.12.0",
+    "dist_integrity": "sha512-iXnAafUm3FdzfJ91uixLws2hkKI1jC8bAKK/pt7XYr8Ie1jO7xbK48Ycpl9tUPyBgkzuj1p/PhJS0fy4E/5anA==",
+    "license_files": [
+      "headroom.js-LICENSE.txt"
+    ],
+    "comparison_with_upstream_binary": false
+  },
+  {
+    "component": "AnchorJS",
+    "license": "MIT",
+    "package": "anchor-js",
+    "license_reference_version": "5.0.0",
+    "evidence": "https://registry.npmjs.org/anchor-js/5.0.0",
+    "dist_integrity": "sha512-2bOqCsBIXAYhjAN3iI4QevoAJtB2gRWAiY9P3P7CVW8lIjA3Dl6ldhDlWeeQvCHif+V5vIndfLOag/5I8tzTzA==",
+    "license_files": [
+      "anchor-js-LICENSE.txt"
+    ],
+    "comparison_with_upstream_binary": true
+  },
+  {
+    "component": "Popper",
+    "license": "MIT",
+    "package": "@popperjs/core",
+    "license_reference_version": "2.11.7",
+    "evidence": "https://registry.npmjs.org/@popperjs%2Fcore/2.11.7",
+    "dist_integrity": "sha512-Cr4OjIkipTtcXKjAsm8agyleBuDHvxzeBoa1v543lbv1YaIwQjESsVcmjiWiPEbC1FIeHOG/Op9kdCmAmiS3Kw==",
+    "license_files": [
+      "popperjs-core-LICENSE.md.txt"
+    ],
+    "comparison_with_upstream_binary": false
+  },
+  {
+    "component": "Tippy.js",
+    "license": "MIT",
+    "package": "tippy.js",
+    "license_reference_version": "6.3.7",
+    "evidence": "https://registry.npmjs.org/tippy.js/6.3.7",
+    "dist_integrity": "sha512-E1d3oP2emgJ9dRQZdf3Kkn0qJgI6ZLpyS5z6ZkY1DF3kaQaBsGZsndEpHwx+eC+tYM41HaSNvNtLx8tU57FzTQ==",
+    "license_files": [
+      "tippy.js-LICENSE.txt"
+    ],
+    "comparison_with_upstream_binary": false
+  },
+  {
+    "component": "Algolia Autocomplete",
+    "license": "MIT",
+    "package": "@algolia/autocomplete-js",
+    "license_reference_version": "1.19.1",
+    "evidence": "https://raw.githubusercontent.com/algolia/autocomplete/v1.19.1/LICENSE",
+    "dist_integrity": "sha512-4uVK+2GQ3JbnaOtX2eD6mYew62jHY5hJ/0ZPn/0awaVnvlqpvXo4iRo4RNbrZ/7GyMNNlsBeE1p4PZJ+hDB5UQ==",
+    "license_files": [
+      "algolia-autocomplete-LICENSE.txt"
+    ],
+    "comparison_with_upstream_binary": false
+  },
+  {
+    "component": "Fuse.js",
+    "license": "Apache-2.0",
+    "package": "fuse.js",
+    "license_reference_version": "6.6.2",
+    "evidence": "https://registry.npmjs.org/fuse.js/6.6.2",
+    "dist_integrity": "sha512-cJaJkxCCxC8qIIcPBF9yGxY0W/tVZS3uEISDxhYIdtk8OL93pe+6Zj7LjCqVV4dzbqcriOZ+kQ/NE4RXZHsIGA==",
+    "license_files": [
+      "fuse.js-LICENSE.txt"
+    ],
+    "comparison_with_upstream_binary": true
+  },
+  {
+    "component": "Noto CJK JP",
+    "license": "SIL OFL 1.1",
+    "license_files": [
+      "fonts-noto-cjk-copyright.txt"
+    ],
+    "evidence": "https://github.com/notofonts/noto-cjk"
+  },
+  {
+    "component": "Noto Serif / Sans",
+    "license": "SIL OFL 1.1",
+    "license_files": [
+      "fonts-noto-core-copyright.txt"
+    ],
+    "evidence": "https://github.com/notofonts"
+  },
+  {
+    "component": "DejaVu Sans / Mono",
+    "license": "DejaVu / Bitstream Vera",
+    "license_files": [
+      "fonts-dejavu-core-copyright.txt"
+    ],
+    "evidence": "https://dejavu-fonts.github.io/"
+  },
+  {
+    "component": "Latin Modern Math",
+    "license": "GUST Font License",
+    "license_files": [
+      "fonts-lmodern-copyright.txt"
+    ],
+    "evidence": "https://ctan.org/pkg/lm-math"
+  }
+]
