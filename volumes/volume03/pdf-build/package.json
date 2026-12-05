@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "@sparticuz/chromium": "^158.0.0",
+    "katex": "^0.16.28",
+    "puppeteer-core": "^26.0.0"
+  }
+}

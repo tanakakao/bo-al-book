@@ -1,0 +1,57 @@
+# はじめに {.unnumbered}
+
+ある材料の熱処理温度を変えて、強度が高くなる条件を探します。実験できるのはあと数回です。平均が高そうな温度で成功を狙うか、未測定の温度を試して判断材料を増やすか。どちらを優先するかは、次の試片の強度を重視するのか、予算終了時に推薦する条件の強度を重視するのかで変わります。
+
+第2巻では、ガウス過程による事後分布を求めました。本巻では、その分布を使って、次に実験する条件と最後に推薦する条件を選びます。第I部では二つの行動を数式で定義し、第II部では PI、EI、UCB、Thompson Sampling を導出または構成します。式の出力を小さな問題で照合した後、同じ観測予算で一連の探索を比較します。
+
+本文中の熱処理は学習用の合成例です。第1章と第5章の一部で、第2巻第4章・表4.1の丸め済み観測六点を使います。第3章の周回実験には、採点に必要な真値を明示した別の合成曲線を用います。
+
+| 章 | 主な実習 |
+|---|---|
+| 1〜2 | N01 事後分布・測定行動・終端推薦 |
+| 3 | N03 単目的BOの比較 |
+| 4〜5 | N02 獲得関数・共同標本・数値検算 |
+| 6 | N02 負の裾とBoTorchの検算、N03 周回実験 |
+
+### 本書の読み方
+
+第1巻第3〜6章で扱った「ガウス過程で予測し、獲得関数を評価し、一点を測る」という一周を、第3巻第1〜5章では実験予算と最終推薦まで含めて組み立てます。第2巻第4章で求めた潜在事後平均・共分散と観測予測の区別は、第3巻第7〜9章で再び使います。第2巻第47章を読んで、事後分布から候補を提案する全体像を確認してから入っても構いません。
+
+| 読みたいこと | 読み進める順序 |
+|---|---|
+| 最初のBOを自分で組む | 第1〜5章のN01〜N03で一点のループを実行し、第7〜9章の[N21](notebooks/N21_from_gp_posterior_to_batch.ipynb)で二点の提案に進む。 |
+| 測定ノイズや規格がある実験に適用する | 第7章と第12〜14章で潜在値と規格の扱いを確認し、第17章や第21〜24章の実験と照らす。 |
+| 手法の仮定や数値近似を検証する | 第6章の保証、第9章の積分と勾配、第17章の[N22](notebooks/N22_hypervolume_ranking_sensitivity.ipynb)、第19章の[N23](notebooks/N23_finite_predictive_entropy_search.ipynb)で、仮定や設定を変えたときの順位を調べる。 |
+
+---
+
+[Notebook・データ一式](volume03-notebooks.zip)
+
+## 章と実習の対応
+
+| 章 | Notebook |
+|---|---|
+| [第1章 実験としてのブラックボックス最適化](chapter-01.qmd) | [N01](notebooks/N01_posterior_and_decision.ipynb) |
+| [第2章 測定を選ぶ効用と最後に推薦する条件](chapter-02.qmd) | [N01](notebooks/N01_posterior_and_decision.ipynb) |
+| [第3章 予算とリグレットで比較する](chapter-03.qmd) | [N03](notebooks/N03_sequential_benchmark.ipynb) |
+| [第4章 PIとEI](chapter-04.qmd) | [N02](notebooks/N02_acquisition_functions.ipynb) |
+| [第5章 UCBと Thompson Sampling](chapter-05.qmd) | [N02](notebooks/N02_acquisition_functions.ipynb) |
+| [第6章 EIの安定計算とGP-UCBの保証](chapter-06.qmd) | [N02](notebooks/N02_acquisition_functions.ipynb)、[N03](notebooks/N03_sequential_benchmark.ipynb) |
+| [第7章 ノイズ付き履歴と最終推薦](chapter-07.qmd) | [N04](notebooks/N04_noisy_incumbent_and_joint_improvement.ipynb)、[N21](notebooks/N21_from_gp_posterior_to_batch.ipynb) |
+| [第8章 共同改善量と qEI・qNEI](chapter-08.qmd) | [N04](notebooks/N04_noisy_incumbent_and_joint_improvement.ipynb)、[N06](notebooks/N06_botorch_batch_optimization.ipynb)、[N21](notebooks/N21_from_gp_posterior_to_batch.ipynb) |
+| [第9章 MC・QMCと獲得関数の勾配](chapter-09.qmd) | [N05](notebooks/N05_mc_qmc_and_gradients.ipynb)、[N06](notebooks/N06_botorch_batch_optimization.ipynb)、[N21](notebooks/N21_from_gp_posterior_to_batch.ipynb) |
+| [第10章 獲得関数の数値最適化](chapter-10.qmd) | [N06](notebooks/N06_botorch_batch_optimization.ipynb) |
+| [第11章 実行中の実験と非同期提案](chapter-11.qmd) | [N07](notebooks/N07_asynchronous_experiments.ipynb) |
+| [第12章 入力制約と未知の出力制約](chapter-12.qmd) | [N08](notebooks/N08_constrained_improvement.ipynb) |
+| [第13章 共同実行可能性と制約付き改善](chapter-13.qmd) | [N08](notebooks/N08_constrained_improvement.ipynb) |
+| [第14章 分類制約・安全性・入力摂動](chapter-14.qmd) | [N09](notebooks/N09_classification_safety_and_perturbation.ipynb) |
+| [第15章 Pareto支配とスカラー化](chapter-15.qmd) | [N10](notebooks/N10_pareto_and_hypervolume.ipynb) |
+| [第16章 超体積と期待超体積改善](chapter-16.qmd) | [N10](notebooks/N10_pareto_and_hypervolume.ipynb)、[N11](notebooks/N11_ehvi_and_uncertain_front.ipynb) |
+| [第17章 ノイズ付き・バッチ・制約付きの多目的BO](chapter-17.qmd) | [N11](notebooks/N11_ehvi_and_uncertain_front.ipynb)、[N12](notebooks/N12_constrained_qnehvi_loop.ipynb)、[N22](notebooks/N22_hypervolume_ranking_sensitivity.ipynb) |
+| [第18章 Knowledge Gradient](chapter-18.qmd) | [N13](notebooks/N13_knowledge_gradient.ipynb) |
+| [第19章 最適点・最適値に関する情報](chapter-19.qmd) | [N14](notebooks/N14_information_about_the_optimum.ipynb)、[N23](notebooks/N23_finite_predictive_entropy_search.ipynb) |
+| [第20章 コストを考慮するMulti-Fidelity最適化](chapter-20.qmd) | [N15](notebooks/N15_cost_aware_multifidelity_loop.ipynb)、[N16](notebooks/N16_botorch_multifidelity_kg.ipynb) |
+| [第21章 公平な比較を組み立てる](chapter-21.qmd) | [N17](notebooks/N17_paired_replay_design.ipynb) |
+| [第22章 コンクリートの強度と施工性](chapter-22.qmd) | [N18](notebooks/N18_concrete_strength_and_slump.ipynb) |
+| [第23章 チタン合金の造形条件を二目的で探す](chapter-23.qmd) | [N19](notebooks/N19_titanium_pareto_replay.ipynb) |
+| [第24章 ワークフローと失敗診断](chapter-24.qmd) | [N20](notebooks/N20_ask_tell_and_diagnostics.ipynb) |

@@ -1,0 +1,139 @@
+{
+  "project": {
+    "type": "book",
+    "output-dir": "_book",
+    "resources": [
+      "notebooks/",
+      "volume03-notebooks.zip"
+    ]
+  },
+  "book": {
+    "title": "Pythonで学ぶベイズ最適化と能動学習",
+    "subtitle": "第3巻　ベイズ最適化の理論と実装",
+    "author": "田中 彬裕",
+    "date": "2026-12-05",
+    "date-format": "YYYY年M月D日",
+    "output-file": "volume03",
+    "downloads": [
+      "pdf"
+    ],
+    "sidebar": {
+      "tools": [
+        {
+          "icon": "download",
+          "href": "volume03-notebooks.zip",
+          "text": "Notebook・データ"
+        }
+      ]
+    },
+    "chapters": [
+      "index.qmd",
+      {
+        "part": "part-01.qmd",
+        "chapters": [
+          "chapter-01.qmd",
+          "chapter-02.qmd",
+          "chapter-03.qmd"
+        ]
+      },
+      {
+        "part": "part-02.qmd",
+        "chapters": [
+          "chapter-04.qmd",
+          "chapter-05.qmd",
+          "chapter-06.qmd"
+        ]
+      },
+      {
+        "part": "part-03.qmd",
+        "chapters": [
+          "chapter-07.qmd",
+          "chapter-08.qmd",
+          "chapter-09.qmd",
+          "chapter-10.qmd",
+          "chapter-11.qmd"
+        ]
+      },
+      {
+        "part": "part-04.qmd",
+        "chapters": [
+          "chapter-12.qmd",
+          "chapter-13.qmd",
+          "chapter-14.qmd"
+        ]
+      },
+      {
+        "part": "part-05.qmd",
+        "chapters": [
+          "chapter-15.qmd",
+          "chapter-16.qmd",
+          "chapter-17.qmd"
+        ]
+      },
+      {
+        "part": "part-06.qmd",
+        "chapters": [
+          "chapter-18.qmd",
+          "chapter-19.qmd",
+          "chapter-20.qmd"
+        ]
+      },
+      {
+        "part": "part-07.qmd",
+        "chapters": [
+          "chapter-21.qmd",
+          "chapter-22.qmd",
+          "chapter-23.qmd",
+          "chapter-24.qmd"
+        ]
+      },
+      "references.qmd"
+    ],
+    "appendices": [
+      "answers.qmd",
+      "subject-index.qmd"
+    ]
+  },
+  "lang": "ja",
+  "execute": {
+    "enabled": false
+  },
+  "crossref": {
+    "chapters": true,
+    "fig-title": "図",
+    "tbl-title": "表"
+  },
+  "format": {
+    "html": {
+      "html-math-method": "mathml",
+      "theme": "cosmo",
+      "css": "book.css",
+      "toc": true,
+      "toc-depth": 2,
+      "code-copy": true
+    },
+    "pdf": {
+      "documentclass": "scrbook",
+      "pdf-engine": "xelatex",
+      "mainfont": "Noto Serif",
+      "sansfont": "Noto Sans",
+      "CJKmainfont": "Noto Serif CJK JP",
+      "CJKsansfont": "Noto Sans CJK JP",
+      "geometry": [
+        "top=22mm",
+        "bottom=24mm",
+        "inner=23mm",
+        "outer=23mm"
+      ],
+      "fontsize": "11pt",
+      "papersize": "a4",
+      "classoption": [
+        "oneside",
+        "openany",
+        "numbers=noenddot"
+      ],
+      "toc": true,
+      "toc-depth": 1
+    }
+  }
+}

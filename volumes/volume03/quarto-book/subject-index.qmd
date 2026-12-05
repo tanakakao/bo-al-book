@@ -1,0 +1,33 @@
+# 用語索引
+
+| 用語 | 内容 | 参照章 |
+|---|---|---|
+| ask/tell | 提案と観測受領を分けた操作。予約と完了を記録する。 | [24章](chapter-24.qmd) |
+| EI・期待改善量 | 既知の基準を超えた正部分の期待値。 | [4章](chapter-04.qmd)、[6章](chapter-06.qmd)、[8章](chapter-08.qmd) |
+| EHVI・期待超体積改善 | 固定フロントに対する追加超体積の期待値。 | [16章](chapter-16.qmd)、[23章](chapter-23.qmd) |
+| Entropy Search／PES | 最適位置についての情報を対象にする獲得方針。 | [19章](chapter-19.qmd) |
+| GP-UCB | 事後平均と事後標準偏差からの上側境界で測定位置を決める方針。 | [5章](chapter-05.qmd)、[6章](chapter-06.qmd) |
+| HV・超体積 | 参照点と目的ベクトルに挟まれた領域の和集合の体積。 | [16章](chapter-16.qmd)、[17章](chapter-17.qmd)、[23章](chapter-23.qmd) |
+| Knowledge Gradient（KG） | 観測後に採用先を選び直せるときの終端期待効用の増分。 | [2章](chapter-02.qmd)、[18章](chapter-18.qmd)、[20章](chapter-20.qmd) |
+| LogEI／LogCEI | EIまたは制約付きEIの対数。バッチ用Log系では平滑化を確認する。 | [6章](chapter-06.qmd)、[9章](chapter-09.qmd)、[13章](chapter-13.qmd)、[22章](chapter-22.qmd) |
+| MES | 最大値についての相互情報量を使う獲得方針。 | [19章](chapter-19.qmd) |
+| Multi-Fidelity／忠実度 | 異なる費用や精度の応答源を共同で扱い、対象忠実度で推薦する設定。 | [20章](chapter-20.qmd) |
+| Pareto集合／Paretoフロント | 非劣な入力の集合と、対応する目的空間上の集合。 | [15章](chapter-15.qmd)、[16章](chapter-16.qmd)、[17章](chapter-17.qmd)、[23章](chapter-23.qmd) |
+| PI・改善の確率 | 基準を厳密に超える確率。 | [4章](chapter-04.qmd) |
+| PoF・実行可能確率 | 一つ以上の出力制約を同時に満たすと推定される確率。 | [12章](chapter-12.qmd)、[13章](chapter-13.qmd)、[14章](chapter-14.qmd)、[22章](chapter-22.qmd) |
+| QMC | 低偏差点列を使った積分。スクランブル間で数値の安定性を調べる。 | [9章](chapter-09.qmd)、[17章](chapter-17.qmd)、[18章](chapter-18.qmd) |
+| qEHVI／qNEHVI | 並列候補の超体積改善。qNEHVIでは既測定フロントの不確かさを積分する。 | [16章](chapter-16.qmd)、[17章](chapter-17.qmd) |
+| qEI／qNEI | 並列候補の最大改善。qNEIでは基準側の潜在値も積分する。 | [8章](chapter-08.qmd)、[9章](chapter-09.qmd)、[11章](chapter-11.qmd) |
+| Thompson Sampling | 事後関数を共同分布から一つ引き、その最良点を提案する方針。 | [5章](chapter-05.qmd)、[19章](chapter-19.qmd) |
+| 安全集合 | 同時信頼事象などの仮定の下で、実験を許せる入力集合。 | [14章](chapter-14.qmd) |
+| 獲得関数 | 次の測定行動の価値や情報を評価する規則。 | [2章](chapter-02.qmd)、[4章](chapter-04.qmd)、[10章](chapter-10.qmd) |
+| 観測値／潜在値 | 一実験で得た値と、モデルが推定する誤差込みの観測の背後にある応答。 | [1章](chapter-01.qmd)、[7章](chapter-07.qmd)、[12章](chapter-12.qmd) |
+| 共同事後 | 複数点・複数出力を同時に記述し、依存を保つ分布。 | [5章](chapter-05.qmd)、[8章](chapter-08.qmd)、[13章](chapter-13.qmd)、[16章](chapter-16.qmd)、[17章](chapter-17.qmd) |
+| 参照点 | 超体積を測るときの比較基準。出力の符号変換も揃える。 | [16章](chapter-16.qmd)、[17章](chapter-17.qmd)、[23章](chapter-23.qmd) |
+| 終端推薦 | 予算終了時に採用候補を返す行動。選択に使える候補集合を先に定める。 | [2章](chapter-02.qmd)、[3章](chapter-03.qmd)、[18章](chapter-18.qmd)、[20章](chapter-20.qmd)、[24章](chapter-24.qmd) |
+| ペア・ブートストラップ | ペア差を試行単位として再標本化し、平均差などのばらつきを調べる方法。 | [21章](chapter-21.qmd) |
+| 相互情報量 | 測定値を知る前後の対象分布の変化の期待KL。 | [19章](chapter-19.qmd) |
+| 入力摂動 | 指定した入力と実際に実行される入力との差。 | [14章](chapter-14.qmd) |
+| 保留点／pending | 実行中で結果が到着していない入力。 | [11章](chapter-11.qmd)、[24章](chapter-24.qmd) |
+| 有限候補再生 | 候補の観測値を選択後に順に開示する比較方法。 | [21章](chapter-21.qmd)、[22章](chapter-22.qmd)、[23章](chapter-23.qmd) |
+| リグレット | 最適効用との差。測定履歴・終端推薦・累積で定義が異なる。 | [3章](chapter-03.qmd)、[20章](chapter-20.qmd)、[22章](chapter-22.qmd) |
