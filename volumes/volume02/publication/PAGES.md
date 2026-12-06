@@ -5,8 +5,8 @@
 | 公開面 | 配置 |
 |---|---|
 | GitHub Pages | `volume02/index.html`、`volume02/about/`、章別HTMLと素材、`volume02/volume02.pdf` |
-| 教材 | `volume02/downloads/BO_AL_book_vol2_v1.0.0_materials.zip` |
-| GitHub Release | タグ `volume02-v1.0.0`。PDFと教材ZIPを添付し、`RELEASE.md` を説明文に使用 |
+| 教材 | `volume02/downloads/BO_AL_book_vol2_v1.0.1_materials.zip` |
+| GitHub Release | タグ `volume02-v1.0.1`。PDFと教材ZIPを添付し、`RELEASE.md` を説明文に使用 |
 | 引用・利用条件 | `CITATION.md` と `LICENSE.md` を参照 |
 
-版の記録は [GitHub Releases](https://github.com/tanakakao/bo-al-book/releases/tag/volume02-v1.0.0) を参照してください。
+版の記録は [GitHub Releases](https://github.com/tanakakao/bo-al-book/releases/tag/volume02-v1.0.1) を参照してください。

@@ -3,7 +3,53 @@
 \setlength{\emergencystretch}{1.5em}
 \setlength{\tabcolsep}{5pt}
 \renewcommand{\arraystretch}{1.13}
-\renewcommand*{\partformat}{第\thepart 部}
+% Match the first volume's cover, part openers, and Japanese chapter labels.
+\AtBeginDocument{\date{}}
+\renewcommand*{\partformat}{第\thepart 部\enspace}
+\setkomafont{partprefix}{\Huge}
+\newsavebox{\VolumePartTitle}
+\renewcommand{\partlineswithprefixformat}[3]{%
+  \begingroup
+    \let\partheadmidvskip\relax
+    \sbox{\VolumePartTitle}{#2#3}%
+    \ifdim\wd\VolumePartTitle>\linewidth
+      \setkomafont{part}{\huge}%
+      \setkomafont{partprefix}{\huge}%
+    \fi
+    #2#3%
+  \endgroup
+}
+
+\newif\ifVolumeAppendix
+\AddToHook{cmd/appendix/after}{\VolumeAppendixtrue}
+\NewCommandCopy{\VolumeOriginalChapterFormat}{\chapterformat}
+\NewCommandCopy{\VolumeOriginalChapterMarkFormat}{\chaptermarkformat}
+\renewcommand*{\chapterformat}{%
+  \ifVolumeAppendix\VolumeOriginalChapterFormat
+  \else\mbox{第\thechapter 章\quad}\fi
+}
+\renewcommand*{\chaptermarkformat}{%
+  \ifVolumeAppendix\VolumeOriginalChapterMarkFormat
+  \else 第\thechapter 章\quad\fi
+}
+
+\DeclareTOCStyleEntry[numwidth=4.6em,pagenumberwidth=2.4em]{tocline}{chapter}
+\DeclareTOCStyleEntry[pagenumberwidth=2.4em]{tocline}{part}
+\NewCommandCopy{\VolumeOriginalChapterTocEntry}{\addchaptertocentry}
+\renewcommand*{\addchaptertocentry}[2]{%
+  \ifVolumeAppendix
+    \VolumeOriginalChapterTocEntry{#1}{#2}%
+  \else
+    \ifstrempty{#1}{\VolumeOriginalChapterTocEntry{#1}{#2}}{%
+      \VolumeOriginalChapterTocEntry{第#1章}{#2}%
+    }%
+  \fi
+}
+\renewcommand*{\addparttocentry}[2]{%
+  \ifstrempty{#1}{\addtocentrydefault{part}{}{#2}}{%
+    \addtocentrydefault{part}{}{第#1部\enspace #2}%
+  }%
+}
 
 \usepackage{xurl}
 \usepackage{needspace}

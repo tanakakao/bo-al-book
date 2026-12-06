@@ -3,7 +3,7 @@
 | 巻 | 内容 | 閲覧先 |
 |---|---|---|
 | 第1巻 基礎理論と実践 | ベイズ最適化・能動学習・ガウス過程の基礎 | [ウェブ版・教材](https://tanakakao.github.io/bo-al-book/) |
-| 第2巻 ガウス過程と確率的モデリング | ガウス過程の理論、推論、不確実性の評価、モデル設計 | [ウェブ版](https://tanakakao.github.io/bo-al-book/volume02/) · [紹介・教材](https://tanakakao.github.io/bo-al-book/volume02/about/) · [配布版](https://github.com/tanakakao/bo-al-book/releases/tag/volume02-v1.0.0) |
+| 第2巻 ガウス過程と確率的モデリング | ガウス過程の理論、推論、不確実性の評価、モデル設計 | [ウェブ版](https://tanakakao.github.io/bo-al-book/volume02/) · [紹介・教材](https://tanakakao.github.io/bo-al-book/volume02/about/) · [配布版](https://github.com/tanakakao/bo-al-book/releases/tag/volume02-v1.0.1) |
 | 第3巻 ベイズ最適化の理論と実装 | 獲得関数、制約付き・多目的最適化、逐次実験の設計 | [ウェブ版・教材](https://tanakakao.github.io/bo-al-book/volume03/) · [原稿](volumes/volume03/) |
 
 第2巻の原稿・Notebookは [volumes/volume02](volumes/volume02/) にあります。環境構築、公開データの取得、実験の再現は各巻の教材に記載しています。

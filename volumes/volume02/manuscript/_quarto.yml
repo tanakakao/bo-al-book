@@ -143,7 +143,7 @@ format:
     pdf-engine: xelatex
     mainfont: "Noto Serif"
     CJKmainfont: "Noto Serif CJK JP"
-    CJKsansfont: "Noto Sans CJK JP"
+    CJKsansfont: "Noto Serif CJK JP"
     CJKmonofont: "Noto Sans Mono CJK JP"
     CJKoptions: [AutoFakeSlant=0.18]
     sansfont: "Noto Sans"
@@ -151,8 +151,8 @@ format:
     geometry:
       - top=22mm
       - bottom=24mm
-      - inner=23mm
-      - outer=23mm
+      - inner=25mm
+      - outer=25mm
     papersize: a4
     fontsize: 11pt
     classoption: [oneside, openany, numbers=noenddot]

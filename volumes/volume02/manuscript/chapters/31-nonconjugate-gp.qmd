@@ -9,9 +9,11 @@
 $n$ 入力で $F=(f_1,\ldots,f_n)^\mathsf T$、説明のためゼロ平均のGP事前 $\mathcal N(0,K)$ を仮定します。非ゼロ平均を引いて中心化する場合は、尤度への入力にその平均を戻します。ここでは $K$ を正定値とし、$Y_i$ が $F$ の下で独立と仮定します。$y$ を観測した事後は
 
 $$
- p(F\mid y)=\frac{1}{Z}\mathcal N(F;0,K)
-                \prod_{i=1}^n p(y_i\mid F_i),\qquad
- Z=\int\mathcal N(F;0,K)\prod_i p(y_i\mid F_i)\,dF .
+ \begin{aligned}
+ p(F\mid y)&=\frac{1}{Z}\mathcal N(F;0,K)
+                \prod_{i=1}^n p(y_i\mid F_i),\\
+ Z&=\int\mathcal N(F;0,K)\prod_i p(y_i\mid F_i)\,dF .
+ \end{aligned}
 $$ {#eq-p8-nonconjugate}
 
 Gaussian尤度のときは積の対数が $F$ の二次式なので、平方完成で正規事後になります。BernoulliやPoissonの対数尤度は二次式にならず、一般には事後も周辺尤度も閉形式を持ちません。事後の形、周辺尤度の比較、将来観測への予測は別々に精度を調べます [@rasmussen2006]。

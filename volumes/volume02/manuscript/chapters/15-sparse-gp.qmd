@@ -82,7 +82,9 @@ z = np.linspace(0., 1., 15)[:, None]
 kernel = RbfCovariance(.075, 1.)
 dtc = fit_sparse(x, y, z, kernel, .01, "dtc")
 vfe = fit_sparse(x, y, z, kernel, .01, "vfe")
-np.testing.assert_allclose(dtc.predict(query)[0], vfe.predict(query)[0])
+np.testing.assert_allclose(
+    dtc.predict(query)[0], vfe.predict(query)[0]
+)
 assert vfe.log_objective <= dtc.log_objective
 ```
 

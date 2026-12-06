@@ -43,10 +43,14 @@ x = np.array([.2, .6])
 y = np.array([[.8, .9], [-.5, -.3]])
 v = np.array([.04, .18])
 query = np.array([.15, .5, .75])
-full = gp(np.repeat(x, 2), y.ravel(), query, np.repeat(v, 2), .1)
+full = gp(
+    np.repeat(x, 2), y.ravel(), query, np.repeat(v, 2), .1
+)
 mean = gp(x, y.mean(axis=1), query, v / 2, .1)
 np.testing.assert_allclose(full.mean, mean.mean, atol=1e-12)
-np.testing.assert_allclose(full.latent_cov, mean.latent_cov, atol=1e-12)
+np.testing.assert_allclose(
+    full.latent_cov, mean.latent_cov, atol=1e-12
+)
 delta = mean.observation_cov - mean.latent_cov
 np.testing.assert_allclose(delta, .1 * np.eye(3))
 ~~~
