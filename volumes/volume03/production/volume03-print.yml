@@ -1,0 +1,15 @@
+title: Pythonで学ぶベイズ最適化と能動学習
+subtitle: 第3巻 ベイズ最適化の理論と実装 · 定義補訂版（v1.1.1）
+author: tanakako
+date: ''
+lang: ja
+documentclass: scrbook
+classoption: [oneside, openany, numbers=noenddot]
+papersize: a4
+fontsize: 11pt
+geometry: [top=22mm, bottom=24mm, inner=25mm, outer=25mm]
+mainfont: Noto Serif
+sansfont: Noto Sans
+monofont: DejaVu Sans Mono
+CJKmainfont: Noto Serif CJK JP
+toc-title: 目次

@@ -9,11 +9,10 @@ book:
   subtitle: |
     第2巻　ガウス過程と確率的モデリング  
     理論・推論・不確実性・モデル設計  
+    v1.0.3
   author: tanakakao
-  date: "2026-12-03"
-  date-format: "YYYY年M月D日"
   site-url: "https://tanakakao.github.io/bo-al-book/volume02/"
-  output-file: volume02
+  output-file: BO_AL_book_vol2_v1.0.3
   downloads: [pdf]
   sidebar:
     tools:

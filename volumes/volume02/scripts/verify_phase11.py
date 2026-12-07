@@ -73,7 +73,7 @@ def e09_tables(rows):
 
 
 def e10_tables(bo,al):
-    col=["| 事後の核・方式 | q | 単純リグレット | 推奨リグレット |",
+    col=["| 事後の核・方式 | q | 単純リグレット | 推薦リグレット |",
          "|---|---:|---:|---:|"]
     for r in bo:
         if r["used"]==E10["bo_budget"]:
