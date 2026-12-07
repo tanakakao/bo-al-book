@@ -780,6 +780,7 @@ k_{\mathrm{add}}(x,z)=k_1(x^{(1)},z^{(1)})+k_2(x^{(2)},z^{(2)})
 <section id="sec-index-09-05" class="level2" data-number="9.5">
 <h2 data-number="9.5" class="anchored" data-anchor-id="sec-index-09-05"><span class="header-section-number">9.5</span> 加法と交互作用を実験で見分ける</h2>
 <p>E02では、二入力の合成応答を和または積で作ります。各シードで40点を学習し、同じ観測・ノイズ・入力配置でカーネルを比較します。領域内は設計の範囲で評価する格子。第1入力軸の端を保留した外挿域も別に評価します。ハイパーパラメータは事前に定め、各モデルの最適化による効果は入りません。RMSEは既知の潜在真値に対して、NLPD・CRPS・被覆率・幅は独立に生成した将来観測を対象に計算します。各値は20シードの中央値です。</p>
+<p><strong>RMSE</strong>（二乗平均平方根誤差）は点予測が潜在真値からどれだけ外れるかを、応答と同じ単位で測ります（<a href="41-regression-and-distribution-evaluation.html#sec-index-41-02" class="quarto-xref"><span>セクション 41.2</span></a>）。<strong>NLPD</strong>（負の対数予測密度）は実際に出た観測に割り当てた予測密度を採点し、<strong>CRPS</strong>（連続順位確率スコア）は予測の累積分布関数と観測位置で跳ぶ階段関数の差の二乗を積分します（<a href="41-regression-and-distribution-evaluation.html#sec-index-41-03" class="quarto-xref"><span>セクション 41.3</span></a>）。この表では三指標とも小さいほど良い値です。</p>
 <div id="tbl-e02-structure" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-e02-structure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">

@@ -191,7 +191,7 @@ window.Quarto = {
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Pythonで学ぶベイズ最適化と能動学習</a> 
         <div class="sidebar-tools-main">
-    <a href="../BO_AL_book_vol1_v1.0.1.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+    <a href="../BO_AL_book_vol1_v1.0.3.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
 </div>
     </div>
       </div>
@@ -469,18 +469,20 @@ window.Quarto = {
 <tr class="even">
 <td>終了時の評価の例</td>
 <td>推薦点の値、単純リグレット</td>
-<td>保留データでのBrier損失やRMSE</td>
+<td>保留データでのBrier損失、対数損失、RMSEなど</td>
 </tr>
 </tbody>
 </table>
 </div>
 </figure>
 </div>
+<p>この表の<strong>単純リグレット</strong>は、真の最適値と推薦点の真の平均応答の差です（<a href="../chapters/12-method-selection.html#ix-section-12-1">12.1節</a>）。二値の<strong>Brier損失</strong>は予測した合格確率 <span class="math inline">\(p\)</span> と実測の合否 <span class="math inline">\(y\in\{0,1\}\)</span> の差の二乗 <span class="math inline">\((p-y)^2\)</span> です。<strong>対数損失</strong>は実際に出たラベルに割り当てた確率の負の対数です。<a href="#ix-section-8-6">8.6節</a>で期待Brier損失を計算し、<a href="../chapters/09-gp-classification.html#ix-section-9-6">9.6節</a>で実測ラベルによる採点を確認します。</p>
 <p>同じ合否を測っても、最も合格しやすい条件を探すならBO、広い温度域の合格確率を把握したいならALと設計できます。情報量は実験で直接取得する値ではなく、測定前に候補を比較するスコアです。</p>
 </section>
 </section>
 <section id="ix-section-8-2" class="level2">
 <h2 class="anchored" data-anchor-id="ix-section-8-2">8.2 未測定の温度から次の1件を選ぶ</h2>
+<p><strong>BALD</strong>は、候補のラベルを取得するとモデルの不確かさが平均してどれだけ減るかを採点する獲得関数です。定義と計算は<a href="#ix-section-8-4">8.4節</a>で確認します。</p>
 <p><a href="../notebooks/ch08_active_learning.ipynb">第8章のNotebook</a> と同じフォルダで実行します。合否の確率モデルには次章で導くGP分類器を使います。まず初期4件で学習し、2種類の獲得関数で未測定候補を評価します。最初は「温度を入れると合格の予測確率が得られる」と捉え、候補の順位を比べましょう。確率の計算と潜在スコアの関係は第9章で扱います。</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> robotorchan.acquisition <span class="im">import</span> (</span>

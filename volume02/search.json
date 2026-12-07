@@ -10,116 +10,6 @@
     ]
   },
   {
-    "objectID": "chapters/01-surrogate.html",
-    "href": "chapters/01-surrogate.html",
-    "title": "1  確率的サロゲートモデル",
-    "section": "",
-    "text": "1.1 どの強度を知りたいか\n学習目標　予測対象を定め、同じ点予測から異なる判断が生まれる理由を、予測分布と損失の式で説明する。ベイズ最適化と能動学習で必要になる予測量を区別する。\n熱処理温度を変えると、材料の強度が変わります。試片を一つ作って測るたびに時間と材料を消費するので、すべての温度を測るのは難しいとします。過去に六つの温度で測った強度があり、次に160 °C付近で試片を作るかを判断します。このように、評価の費用が高い系を、手元の観測から推定できる近似モデルをサロゲートモデルと呼びます。\n測定表で説明変数を温度、応答を強度と決めても、予測対象には選択肢があります。温度を一定にしたときの条件平均を知りたい場合には、測定間の揺れを分離します。次に作る試片が基準を超える確率を知りたい場合には、その揺れも含めます。複数温度で試作する場合、二つの強度が同時に高くなるかどうかも判断材料になります。どの量が必要かで、当てはめるモデルと評価の仕方が変わります。\n本部の測定値は、実験の考え方を確かめるための合成データです。第1巻第4章の六点を、第 4 章 で元の単位のまま再利用します。標準化した入力、潜在強度、観測強度の三つを区別して表に記録しておくと、学習と現場の判定を結び付けやすくなります。",
-    "crumbs": [
-      "数学的基礎とGP回帰",
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>確率的サロゲートモデル</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/01-surrogate.html#どの強度を知りたいか",
-    "href": "chapters/01-surrogate.html#どの強度を知りたいか",
-    "title": "1  確率的サロゲートモデル",
-    "section": "",
-    "text": "表 1.1: 意思決定に必要な予測量の例。\n\n\n\n\n\n\n\n\n\n\n問い\n予測対象\n確認したい量\n\n\n\n\n平均的な強度の高い温度を選びたい\n温度と潜在強度の関係\n事後平均、潜在強度の信用区間\n\n\n次の試片の合否を見積もりたい\n1回の将来測定\n観測の予測分布、基準値を超える確率\n\n\n二温度を同時に試したい\n2点の潜在強度または測定値\n同時分布、双方が基準以上となる確率\n\n\n強度の曲線を少ない測定で知りたい\n入力領域にわたる関数\n測定後に減る不確実性、検証データ上の予測品質",
-    "crumbs": [
-      "数学的基礎とGP回帰",
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>確率的サロゲートモデル</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/01-surrogate.html#sec-index-01-02",
-    "href": "chapters/01-surrogate.html#sec-index-01-02",
-    "title": "1  確率的サロゲートモデル",
-    "section": "1.2 点予測と条件付き分布",
-    "text": "1.2 点予測と条件付き分布\n観測済みの入力と応答を 𝒟=(X,𝒚)\\mathcal D=(X,\\boldsymbol y)、新しい入力を x⋆x_\\star とします。点を返すモデルは ŷ(x⋆)\\widehat y(x_\\star) を計算します。たとえば観測強度の条件付き平均を推定し、二乗損失で評価する使い方です。確率的モデルは、将来観測 Y⋆Y_\\star の条件付き分布 p(y⋆∣x⋆,𝒟)p(y_\\star\\mid x_\\star,\\mathcal D) も表します。密度、累積分布、分位点、平均、分散は同じ分布から取り出せます。\n確率的サロゲートを実装するときも、推論アルゴリズムそのものは決定論的で構いません。既知の係数を使って正規分布の平均と共分散を連立方程式で求める処理は、同じ入力に同じ数値を返します。確率を置く対象は未知量と将来の観測です。逆に、乱数で学習されたモデルの出力が毎回変わる場合も、そのばらつきがどの母集団・どの未知量に対するものかを定めてから予測分布として使います。\n条件付き分布には、集めた観測、観測範囲、モデルの仮定が反映されます。同じ温度でもロットで強度が違う状況でロットIDを使わなければ、その予測がどのロット構成を前提とするか考える必要があります。運用ロットの分布が変われば、学習時と同じ温度でも将来の強度分布が変わることがあります。誤差の見積もりを読む際は、条件に入った情報と、予測で新たに揺らす量を明記します。",
-    "crumbs": [
-      "数学的基礎とGP回帰",
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>確率的サロゲートモデル</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/01-surrogate.html#損失から最適な予測を選ぶ",
-    "href": "chapters/01-surrogate.html#損失から最適な予測を選ぶ",
-    "title": "1  確率的サロゲートモデル",
-    "section": "1.3 損失から最適な予測を選ぶ",
-    "text": "1.3 損失から最適な予測を選ぶ\n将来値を YY、行動を aa、行動後の損失を L(a,Y)L(a,Y) とします。モデルの予測分布に基づく行動は、条件付き期待損失を小さくするものです。\na⋆∈arg⁡mina∈𝒜𝔼[L(a,Y)∣x⋆,𝒟].(1.1)\na^\\star\\in\\arg\\min_{a\\in\\mathcal A}\n\\mathbb E[L(a,Y)\\mid x_\\star,\\mathcal D] .\n \\qquad(1.1)\nL(a,Y)=(Y−a)2L(a,Y)=(Y-a)^2 の場合、μ=𝔼[Y∣x⋆,𝒟]\\mu=\\mathbb E[Y\\mid x_\\star,\\mathcal D] と置くと、Y−a=(Y−μ)+(μ−a)Y-a=(Y-\\mu)+(\\mu-a) です。展開した交差項の期待値はゼロで、期待損失は Var⁡(Y∣x⋆,𝒟)+(μ−a)2\\operatorname{Var}(Y\\mid x_\\star,\\mathcal D)+(\\mu-a)^2 になります。分散が有限なら a=μa=\\mu が最小化します。絶対損失なら中央値が最小化します。連続分布であれば 𝔼|Y−a|\\mathbb E|Y-a| の微分は 2FY(a)−12F_Y(a)-1 で、累積分布 FYF_Y が 1/21/2 となる点が解です。絶対値の損失における平均と中央値の違いは、第 2 章 の正規分布では見えにくいため、裾の非対称な分布でも確かめてください (Murphy 2022年, 決定理論)。\n片側の誤差が高価なときは分位点が現れます。u=Y−au=Y-a とし、Lα(a,Y)=αmax⁡(u,0)+(1−α)max⁡(−u,0)L_\\alpha(a,Y)=\\alpha\\max(u,0)+(1-\\alpha)\\max(-u,0)、0&lt;α&lt;10&lt;\\alpha&lt;1 とします。連続分布では微分が FY(a)−αF_Y(a)-\\alpha になるため、α\\alpha 分位点が最適です。たとえば必要量を過小に見積もることが過大に見積もることより4倍高価なら α=0.8\\alpha=0.8 とします。損失の単位がそろっているか、係数が実際の判断に合うかは予測と別に確認します。",
-    "crumbs": [
-      "数学的基礎とGP回帰",
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>確率的サロゲートモデル</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/01-surrogate.html#同じ平均でも合否が変わる",
-    "href": "chapters/01-surrogate.html#同じ平均でも合否が変わる",
-    "title": "1  確率的サロゲートモデル",
-    "section": "1.4 同じ平均でも合否が変わる",
-    "text": "1.4 同じ平均でも合否が変わる\n次の試片に対する合格基準を c=74c=74 MPaとします。基準未満を採用した損失を CA=4C_\\mathrm A=4、基準以上を見送った損失を CR=1C_\\mathrm R=1、正しい判断の損失を0とします。p=Pr⁡(Y≥c∣x⋆,𝒟)p=\\Pr(Y\\ge c\\mid x_\\star,\\mathcal D) のとき、採用のリスクは CA(1−p)C_\\mathrm A(1-p)、見送りのリスクは CRpC_\\mathrm R p です。前者が後者以下になるのは\np≥CACA+CR=0.8(1.2)\np\\ \\ge\\ \\frac{C_\\mathrm A}{C_\\mathrm A+C_\\mathrm R}=0.8\n \\qquad(1.2)\nです。連続分布の例では境界の一点に確率質量がありません。離散化された測定値では Y=cY=c を合格に含めるかを先に決めます。\n図 1.1 の二つのモデルは平均が76 MPaで共通です。標準偏差が1 MPaのとき合格確率は約0.9772、5 MPaのとき約0.6554です。前者では採用、後者では見送りが期待損失を小さくします。図の網掛けは基準より左の下側確率に対応します。密度の縦軸の高さと、積分した確率を区別してください。費用比や閾値を変えると行動も変わるので、確率モデルの比較と判定ルールの選択を分けて検証できます。\n\n\n\n\n\n\n図 1.1: 平均76 MPaで標準偏差の異なる予測分布。破線と実線で区別し、基準未満の領域を薄く示した。合成設定。\n\n\n\nfrom gp_basics import threshold_action\n\naction = threshold_action(\n    mean=76.0, sd=5.0, threshold=74.0,\n    false_accept_cost=4, false_reject_cost=1,\n)\nprobability, risk_accept, risk_reject, choice = action\nassert 0.655 &lt; probability &lt; 0.656\nassert risk_accept &gt; risk_reject and choice == \"reject\"\nこの小例はモデルを適合する前に予測対象を設計する練習です。たとえば同じ平均・分散でも分布の裾の形が違うと、正規分布の計算で得た合格確率が変わります。運用で閾値近くの判定が重要なら、その領域の保留データで確率と観測頻度を確かめます。応答の単位をMPaからPaに変えると、平均と標準偏差はともに 10610^6 倍です。同じ物理閾値も同時に変えれば合格確率は保たれます。",
-    "crumbs": [
-      "数学的基礎とGP回帰",
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>確率的サロゲートモデル</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/01-surrogate.html#帰納バイアスと簡単な対照",
-    "href": "chapters/01-surrogate.html#帰納バイアスと簡単な対照",
-    "title": "1  確率的サロゲートモデル",
-    "section": "1.5 帰納バイアスと簡単な対照",
-    "text": "1.5 帰納バイアスと簡単な対照\n観測点だけから、観測範囲外の強度の関数は一意に決まりません。入力が近いと平均強度も近い、滑らかな変化と急な切り替わりのどちらが起きやすい、温度以外の処理が強度に作用する。このような仮定は、データの足りない所でモデルがどのように補うかを決める帰納バイアスです。\n最初の比較として、定数平均、直線、滑らかなGPを考えます。定数モデルは温度差を無視した予測を返します。直線回帰は単調な傾向を前提とし、温度域外でもその傾きを延長します。GPでは平均関数と共分散関数の両方を設計し、観測で補正できる範囲を明示できます。柔軟さは、真の変化を拾う可能性と少数点のノイズを追う可能性の両方を増やします。簡単な対照モデルを用意すると、何を加えたときにどの評価が改善したかを確認できます。\nデータ量が少ないと、測定済みの点への適合はモデルの妥当性を判断する根拠として弱くなります。近い温度での補間が目的なら、その用途に近い保留点で平均と予測区間を見ます。未経験の温度域やロットに予測を持ち出すなら、一部の領域やロットを丸ごと保留します。これはモデルが答える質問と、精度を評価する質問を揃えるためです。",
-    "crumbs": [
-      "数学的基礎とGP回帰",
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>確率的サロゲートモデル</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/01-surrogate.html#どの情報で条件付けるか",
-    "href": "chapters/01-surrogate.html#どの情報で条件付けるか",
-    "title": "1  確率的サロゲートモデル",
-    "section": "1.6 どの情報で条件付けるか",
-    "text": "1.6 どの情報で条件付けるか\n同じデータで二つの問いを作ると、モデルの条件がはっきりします。一つ目は「現在の炉と原料ロットで、温度を変えた後の強度」です。このとき炉とロットは固定した条件または既知の共変量です。二つ目は「来月の通常運用で、温度を決めたときに得る強度」です。来月用いるロットが事前には分からなければ、その混合比で予測を平均することになります。両方を p(y∣x)p(y\\mid x) と書いても、xx に保持した変数と、平均化した対象が違います。\n簡単な計算として、温度を固定し、二つのロットでの条件付き平均を72 MPaと78 MPa、各ロット内の標準偏差を2 MPa、来月のロットの使用確率をともに 1/21/2 とします。混合後の平均は75 MPaです。分散はロット内の4 MPa²に、二つの平均のばらつき9 MPa²を加えた13 MPa²になります。ロット内の測定を増やして両方の平均が精確になっても、ロットを選べない運用の揺れは残ります。この例では各ロット内が正規であっても、混合後の分布は二つの正規の混合です。分散を合わせた単一の正規分布が閾値確率まで再現するかは、基準値ごとに検証します。\n合成例で各観測の量を明示できるのと同様に、実データを扱う前には「行ID、温度と単位、既知のロット・測定日、観測強度、測定誤差の由来、保留する分割単位」を記述します。名目温度しか記録していなければ、実際の温度の揺れは入力にも影響します。繰り返した測定が同じ試片を測り直した結果か、独立に作った別試片かで、検証対象は異なります。記録が粗い場合は、どこまで識別できる予測かを明示し、その設定内でモデルを比較します。",
-    "crumbs": [
-      "数学的基礎とGP回帰",
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>確率的サロゲートモデル</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/01-surrogate.html#予測モデルをどう評価するか",
-    "href": "chapters/01-surrogate.html#予測モデルをどう評価するか",
-    "title": "1  確率的サロゲートモデル",
-    "section": "1.7 予測モデルをどう評価するか",
-    "text": "1.7 予測モデルをどう評価するか\n点予測を二乗誤差で評価すると、予測平均が同じ二つのモデルには同じスコアが付きます。採用判断に確率を渡すなら、確率の品質を測る指標も必要です。合否結果を Z∈{0,1}Z\\in\\{0,1\\}、予測確率を pp とすると、Brierスコアは (p−Z)2(p-Z)^2 です。ZZ の真の合格確率が p0p_0 なら、期待スコアは p0(1−p0)+(p−p0)2p_0(1-p_0)+(p-p_0)^2 です。本章の二乗損失と同じ展開で、p=p0p=p_0 が最適になります。この評価は幅の広い予測と狭い予測の違いを、実際の合否を通じて評価できます。\n例えば p0=0.65p_0=0.65 の条件で、過去データから常に0.95と予測するモデルと0.66と予測するモデルを比べます。判定閾値を0.5にすれば両者の行動は同じですが、期待Brierスコアの追加分はそれぞれ0.09と0.0001です。確率の質が必要なのは、将来異なる費用比や基準で意思決定する場合にも、同じ予測を再利用するためです。一方、一度の実験だけで二つの確率を比較しても誤差が大きいので、独立な保留集合と用途に合った分割を使います。",
-    "crumbs": [
-      "数学的基礎とGP回帰",
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>確率的サロゲートモデル</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/01-surrogate.html#boと能動学習への入口",
-    "href": "chapters/01-surrogate.html#boと能動学習への入口",
-    "title": "1  確率的サロゲートモデル",
-    "section": "1.8 BOと能動学習への入口",
-    "text": "1.8 BOと能動学習への入口\nベイズ最適化（BO）では、予算を使い切った時点の推薦を改善するために測定を配分します。能動学習では、関数・分類境界・工程窓など、今後の予測や判定に有用な情報を得るために測定を配分します。候補の強度平均が高いことと、観測によって未知の境界が絞れることは別の性質です。どちらの目的を選んでも、取得スコアを計算する前に、どの対象の同時事後が必要かを定義します。複数点の相関を無視した場合の影響は 第 4 章 の同時サンプリングで確認します (Balandat ほか 2020年)。\n章のまとめ　予測したい量と損失を最初に定義すると、点予測、周辺確率、同時分布の使いどころが決まります。予測分布は、データを追加したときの判断を統一的に表す道具です。",
-    "crumbs": [
-      "数学的基礎とGP回帰",
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>確率的サロゲートモデル</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/01-surrogate.html#章末演習",
-    "href": "chapters/01-surrogate.html#章末演習",
-    "title": "1  確率的サロゲートモデル",
-    "section": "1.9 章末演習",
-    "text": "1.9 章末演習\n\n確認。 平均76 MPa・標準偏差5 MPaの例で、見送りの損失 CRC_\\mathrm R を4に変えると何を選びますか。\n操作。 N01で基準を70、76、80 MPaに変え、二つの標準偏差で合格確率を表にしてください。\n発展。 材料強度の評価で、個体の合否と条件平均の合否を判断する二つの場面を作り、どちらの分布を使うか説明してください。\n\n\n\n\n\nBalandat, Maximilian, Brian Karrer, Daniel Jiang, ほか. 2020年. 「BoTorch: A Framework for Efficient Monte-Carlo Bayesian Optimization」. Advances in Neural Information Processing Systems 33: 21524–38. https://proceedings.neurips.cc/paper/2020/hash/f5b1b89d98b7286673128a5fb112cb9a-Abstract.html.\n\n\nMurphy, Kevin P. 2022年. Probabilistic Machine Learning: An Introduction. MIT Press. https://mitpress.mit.edu/9780262046824/probabilistic-machine-learning/.",
-    "crumbs": [
-      "数学的基礎とGP回帰",
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>確率的サロゲートモデル</span>"
-    ]
-  },
-  {
     "objectID": "chapters/02-multivariate-normal.html",
     "href": "chapters/02-multivariate-normal.html",
     "title": "2  多変量正規分布と線形代数",
@@ -293,94 +183,6 @@
     "crumbs": [
       "数学的基礎とGP回帰",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>ベイズ推論と確率過程</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/04-gp-regression.html",
-    "href": "chapters/04-gp-regression.html",
-    "title": "4  ガウス過程回帰",
-    "section": "",
-    "text": "4.1 事前分布を二つの見方でつくる\n学習目標　平均関数、カーネル、観測ノイズからGP回帰の同時分布を組み立て、条件付き分布を導く。複数候補の同時サンプル、将来の観測、平均関数による外挿を実装で確認する。\n入力 x∈𝒳x\\in\\mathcal X の既知の特徴を ϕ(x)∈ℝp\\phi(x)\\in\\mathbb R^p とします。w∼𝒩(0,Λ)w\\sim\\mathcal N(0,\\Lambda) のもとで Fx=mf(x)+ϕ(x)𝖳wF_x=m_f(x)+\\phi(x)^\\mathsf T w と定めると、有限点の関数値は同じガウス重みの線形変換です。従って同時ガウスで、共分散は k(x,z)=ϕ(x)𝖳Λϕ(z)k(x,z)=\\phi(x)^\\mathsf T\\Lambda\\phi(z) です。特徴行列を Φ∈ℝn×p\\Phi\\in\\mathbb R^{n\\times p} とすれば、関数値共分散は ΦΛΦ𝖳\\Phi\\Lambda\\Phi^\\mathsf T です。これがベイズ線形回帰からの重み空間の見方です。\n関数空間の見方では、mfm_f と共分散関数 kθk_\\theta で直接、任意の有限入力列 X=(x1,…,xn)X=(x_1,\\ldots,x_n) に\nFX∼𝒩(mf(X),KXX),(KXX)ij=kθ(xi,xj)(4.1)\nF_X\\sim\\mathcal N\\bigl(m_f(X),K_{XX}\\bigr),\\qquad\n(K_{XX})_{ij}=k_\\theta(x_i,x_j)\n \\qquad(4.1)\nを与えます。平均の成分と共分散ブロックは入力順に並べます。kθk_\\theta が対称で全ての有限集合でGram行列がPSDなら、並べ替えと周辺化が同じカーネルによる分布と一致します。これをガウス過程 F∼𝒢𝒫(mf,kθ)F\\sim\\mathcal{GP}(m_f,k_\\theta) と呼びます。ベイズ線形回帰のカーネルも使えますし、有限個の特徴で表し切れない共分散関数も直接使えます (Rasmussen と Williams 2006年, 第2章)。\n一つの例はRBFカーネルです。入力距離をユークリッド距離とすると\nkθ(x,z)=sf2exp⁡(−‖x−z‖22ℓ2).(4.2)\nk_\\theta(x,z)\n=s_f^2\\exp\\!\\left(-\\frac{\\lVert x-z\\rVert^2}{2\\ell^2}\\right).\n \\qquad(4.2)\nℓ\\ell は長さ尺度で入力と同じ単位、sfs_f は信号標準偏差で応答と同じ単位です。k(x,x)=sf2k(x,x)=s_f^2 が事前分散です。温度を x=(T−140)/40x=(T-140)/40 に変換するなら、ℓ=0.22\\ell=0.22 は元の温度尺度で8.8 °Cに相当します。この例のカーネルの妥当性や、観測を入れる前に滑らかさをどう選ぶかは第II部で掘り下げます。",
-    "crumbs": [
-      "数学的基礎とGP回帰",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>ガウス過程回帰</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/04-gp-regression.html#sec-index-04-02",
-    "href": "chapters/04-gp-regression.html#sec-index-04-02",
-    "title": "4  ガウス過程回帰",
-    "section": "4.2 潜在値と観測値を同じ行列に入れる",
-    "text": "4.2 潜在値と観測値を同じ行列に入れる\nX∈ℝn×dX\\in\\mathbb R^{n\\times d} を学習入力、𝒚∈ℝn\\boldsymbol y\\in\\mathbb R^n を観測値、X⋆∈ℝn⋆×dX_\\star\\in\\mathbb R^{n_\\star\\times d} を予測入力とします。以下ではハイパーパラメータは固定し、観測は Y=FX+εY=F_X+\\varepsilon、ε∼𝒩(0,R)\\varepsilon\\sim\\mathcal N(0,R) は FF と独立とします。同分散・独立なら R=τ2InR=\\tau^2 I_n、既知の異なる観測分散なら R=diag⁡(τ12,…,τn2)R=\\operatorname{diag}(\\tau_1^2,\\ldots,\\tau_n^2) です。以下の導出自体は適切な既知の RR で成立します。\n(YF⋆)∼𝒩((mf(X)mf(X⋆)),(CyKX⋆K⋆XK⋆⋆)),Cy=KXX+R.(4.3)\n\\begin{pmatrix}Y\\\\ F_\\star\\end{pmatrix}\n\\sim\\mathcal N\\!\\left(\n\\begin{pmatrix}m_f(X)\\\\m_f(X_\\star)\\end{pmatrix},\n\\begin{pmatrix}\n C_y & K_{X\\star}\\\\\n K_{\\star X} & K_{\\star\\star}\n\\end{pmatrix}\\right),\n\\qquad C_y=K_{XX}+R .\n \\qquad(4.3)\nRR が観測ブロックだけに加わるのは、予測対象が潜在値 F⋆F_\\star で、訓練誤差がこれと独立だからです。KX⋆K_{X\\star} は n×n⋆n\\times n_\\star、K⋆X=KX⋆𝖳K_{\\star X}=K_{X\\star}^\\mathsf T です。CyC_y がSPDと仮定し、式 2.3 の A=YA=Y、B=F⋆B=F_\\star に当てはめます。\nμ⋆=mf(X⋆)+K⋆XCy−1{𝒚−mf(X)},Σ⋆=K⋆⋆−K⋆XCy−1KX⋆.(4.4)\n\\begin{aligned}\n\\mu_\\star&=m_f(X_\\star)+K_{\\star X} C_y^{-1}\\{\\boldsymbol y-m_f(X)\\},\\\\\n\\Sigma_\\star&=K_{\\star\\star}-K_{\\star X}C_y^{-1}K_{X\\star}.\n\\end{aligned}\n \\qquad(4.4)\n事後平均は、事前平均に観測残差の重み付き和を足した形です。重みは K⋆XK_{\\star X} と CyC_y の両方に依存します。近くに複数の観測があれば情報が重複するため、重みを単純にカーネル値の比にする必要はありません。右辺の減算は、固定したモデルのもとで観測により取り除かれた共分散を表します。行列として K⋆⋆−Σ⋆K_{\\star\\star}-\\Sigma_\\star はPSDです。ただし、再学習で θ\\theta を更新した二つのモデル間には、同じ大小関係をそのまま当てはめられません。\n新しい観測 Y⋆=F⋆+ε⋆Y_\\star=F_\\star+\\varepsilon_\\star に独立な正規ノイズを加え、その共分散を R⋆R_\\star とすれば、予測平均は μ⋆\\mu_\\star、予測共分散は Σ⋆+R⋆\\Sigma_\\star+R_\\star です。共通の計測誤差が学習と予測をまたぐ場合、式 4.3 の交差ブロック自体が変わるため、将来観測だけに R⋆R_\\star を足す式の前提を見直します。",
-    "crumbs": [
-      "数学的基礎とGP回帰",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>ガウス過程回帰</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/04-gp-regression.html#第1巻の小例を検算する",
-    "href": "chapters/04-gp-regression.html#第1巻の小例を検算する",
-    "title": "4  ガウス過程回帰",
-    "section": "4.3 第1巻の小例を検算する",
-    "text": "4.3 第1巻の小例を検算する\n第1巻第4章の無次元の例で X=(0,1)X=(0,1)、𝒚=(1,−0.5)𝖳\\boldsymbol y=(1,-0.5)^\\mathsf T、X⋆=(0.25,0.75)X_\\star=(0.25,0.75)、mf=0m_f=0、ℓ=0.5\\ell=0.5、sf2=1s_f^2=1、τ2=0.1\\tau^2=0.1 とします。CyC_y の対角は1.1、非対角は e−2e^{-2} です。例えば KX⋆K_{X\\star} の第1行は (e−0.125,e−1.125)(e^{-0.125},e^{-1.125}) になります。式の2本の連立方程式を解くと、次の値になります。\nμ⋆≃(0.6780−0.1894),Σ⋆≃(0.24890.17800.17800.2489).(4.5)\n\\mu_\\star\\simeq\\begin{pmatrix}0.6780\\\\-0.1894\\end{pmatrix},\\qquad\n\\Sigma_\\star\\simeq\n\\begin{pmatrix}\n0.2489&0.1780\\\\\n0.1780&0.2489\n\\end{pmatrix}.\n \\qquad(4.5)\n対角成分の平方根は潜在標準偏差です。二点の周辺分布だけを別々にサンプリングすると非対角成分が落ち、差 F0.25−F0.75F_{0.25}-F_{0.75} の分散を約0.498と見積もります。同時事後では約0.142です。平均が同じでも、二候補の比較と差の分布が変わります。\n\n\n\n\n\n\n図 4.1: 二候補のサンプル。両パネルで周辺平均と分散は同じ設定。左は共分散を保ち、右は独立を仮定している。\n\n\n\n各点の95%区間は周辺分位点から計算できます。二点がともに個別の95%区間に入る確率は同時分布で決まり、95%に固定されません。区間の集合を関数全体の信用帯として使うなら、評価したい点集合または領域と、同時被覆の構成を定めます。",
-    "crumbs": [
-      "数学的基礎とGP回帰",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>ガウス過程回帰</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/04-gp-regression.html#sec-index-04-04",
-    "href": "chapters/04-gp-regression.html#sec-index-04-04",
-    "title": "4  ガウス過程回帰",
-    "section": "4.4 元の単位で、平均と区間と外挿を比較する",
-    "text": "4.4 元の単位で、平均と区間と外挿を比較する\n第1巻の六つの処理温度で、実験教材に保存されていた合成観測値を使います。応答のMPa尺度は維持します。比較用に ℓ=0.22\\ell=0.22、sf=10s_f=10 MPa、τ=2\\tau=2 MPaを固定し、定数平均 72.572.5 MPaと線形平均 70+5x70+5x MPaを用います。線形平均は外挿時の仮定を調べる教材用の選択です。\n\n\n\n表 4.1: 第1巻第4章の合成材料データ。丸め前の値で計算する。\n\n\n\n\n\n正規化温度 xx\n元の温度 [°C]\n合成観測 [MPa]\n\n\n\n\n0.05\n142.0\n77.925\n\n\n0.25\n150.0\n83.063\n\n\n0.43\n157.2\n80.243\n\n\n0.62\n164.8\n65.729\n\n\n0.86\n174.4\n62.272\n\n\n0.96\n178.4\n74.108\n\n\n\n\n\n\n\n\n\n表 4.2: 単一出力・バッチ次元を持たない場合の数式とAPIの対応。\n\n\n\n\n\n\n\n\n\n\n変数\n数式での形状\nPythonの例\n\n\n\n\n学習入力 XX\nn×dn\\times d\nNumPy、GPyTorch、BoTorchとも本例では [6, 1]\n\n\n観測値 𝒚\\boldsymbol y\n長さ nn\nNumPy、GPyTorchは [6]、BoTorchの train_Y は [6, 1]\n\n\n予測平均 μ⋆\\mu_\\star\n長さ n⋆n_\\star\nBoTorchの単一出力の posterior.mean は [n_star, 1]\n\n\n予測共分散 Σ⋆\\Sigma_\\star\nn⋆×n⋆n_\\star\\times n_\\star\n多変量正規分布オブジェクトの covariance_matrix\n\n\n\n\n\n\nimport numpy as np\nfrom examples import (\n    MATERIAL_X, MATERIAL_Y, linear_material_mean, material_kernel,\n)\nfrom gp_basics import predict_gp\n\nquery = np.array([[0.24], [0.50], [0.81]])\nprediction = predict_gp(\n    MATERIAL_X, MATERIAL_Y, query, material_kernel,\n    linear_material_mean, train_noise_var=4.0,\n    query_noise_var=np.array([4.0, 9.0, 4.0]),\n)\nnp.testing.assert_allclose(\n    prediction.observation_cov - prediction.latent_cov,\n    np.diag([4.0, 9.0, 4.0]),\n)\n図 4.2 の上段では、将来観測の予測区間が潜在強度の信用区間より広くなります。外側の幅は、固定したモデルが仮定した観測分散に基づきます。下段では観測範囲を離れるに従い、二つの予測がそれぞれの事前平均に近付こうとします。RBFの交差共分散が離れた入力で小さくなるからです。実際の温度域の外に描いた曲線は、モデルの外挿挙動を示します。外側で合成の潜在真値を描いていないのは、外挿性能をこの図だけで評価できないためです。事前平均が異なるとどこで予測が分かれるかを確認し、根拠が弱い外挿は別の試験で検証します。\n\n\n\n\n\n\n図 4.2: 上は合成材料データでの潜在信用区間と将来観測の予測区間。下は定数平均と線形平均での外挿。縦の鎖線は140–180 °Cの教材上の検討範囲。",
-    "crumbs": [
-      "数学的基礎とGP回帰",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>ガウス過程回帰</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/04-gp-regression.html#新しい一件が予測をどう変えるか",
-    "href": "chapters/04-gp-regression.html#新しい一件が予測をどう変えるか",
-    "title": "4  ガウス過程回帰",
-    "section": "4.5 新しい一件が予測をどう変えるか",
-    "text": "4.5 新しい一件が予測をどう変えるか\n最初の学習データを条件に、ある温度の次の観測 YaY_a と、予測したい入力集合での潜在値 F⋆F_\\star の同時事後を考えます。y‾a=𝔼[Ya∣𝒟]\\bar y_a=\\mathbb E[Y_a\\mid\\mathcal D]、va=Var⁡(Ya∣𝒟)&gt;0v_a=\\operatorname{Var}(Y_a\\mid\\mathcal D)&gt;0、ca=Cov⁡(F⋆,Ya∣𝒟)c_a=\\operatorname{Cov}(F_\\star,Y_a\\mid\\mathcal D) とします。実際に yay_a が得られた後の更新は、第 2 章 の条件付けをもう一度使うと\nμ⋆new=μ⋆+caya−y‾ava,Σ⋆new=Σ⋆−caca𝖳va.(4.6)\n\\begin{aligned}\n\\mu_\\star^\\mathrm{new}&=\\mu_\\star+c_a\\frac{y_a-\\bar y_a}{v_a},\\\\\n\\Sigma_\\star^\\mathrm{new}&=\\Sigma_\\star-\\frac{c_a c_a^\\mathsf T}{v_a}.\n\\end{aligned}\n \\qquad(4.6)\nになります。cac_a の符号と大きさは、残差 ya−y‾ay_a-\\bar y_a が予測の各成分へ伝わる向きと重みを表します。更新で減るのは行列として高々階数1です。平均の補正は実際の測定値に依存しますが、共分散の補正は測定値を見る前に計算できます。標準偏差の小さい測定ほど同じ交差共分散に対して情報が多く、将来測定のノイズが大きいと vav_a が増えて縮小量は減ります。ハイパーパラメータを測定後に更新する場合は、これは固定設定内の部分に対応します。\nこの性質から、「次に観測してどこを詳しく知りたいか」を予測対象に入れた観測計画を考えられます。候補点の分散が大きくても、関心のある領域との交差共分散が小さければ、その領域の誤差はあまり減りません。既存点の近くでも将来観測の誤差を減らせる条件なら、どの点を反復するかを検討できます。本章は固定設定の計算までを扱い、実際の候補選択の比較は後の部で行います。",
-    "crumbs": [
-      "数学的基礎とGP回帰",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>ガウス過程回帰</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/04-gp-regression.html#重み空間に戻って検算する",
-    "href": "chapters/04-gp-regression.html#重み空間に戻って検算する",
-    "title": "4  ガウス過程回帰",
-    "section": "4.6 重み空間に戻って検算する",
-    "text": "4.6 重み空間に戻って検算する\n有限特徴の例で観測ノイズ RR と重み共分散 Λ\\Lambda がSPDなら、ww の事後の精度行列は Λ−1+Φ𝖳R−1Φ\\Lambda^{-1}+\\Phi^\\mathsf TR^{-1}\\Phi です。観測残差 r=𝒚−mf(X)r=\\boldsymbol y-m_f(X) を使うと、事後平均はこの精度の逆を Φ𝖳R−1r\\Phi^\\mathsf TR^{-1}r に作用させたものです。対して関数空間で先に観測の共分散 Cy=R+ΦΛΦ𝖳C_y=R+\\Phi\\Lambda\\Phi^\\mathsf T を求めれば、重みの平均への補正は ΛΦ𝖳Cy−1r\\Lambda\\Phi^\\mathsf TC_y^{-1}r です。後者に精度行列を左から掛けると Φ𝖳R−1r\\Phi^\\mathsf TR^{-1}r が得られ、両式が同じであることを確かめられます。予測点で特徴を評価し事後の重みを通せば、式 4.4 の予測と一致します。\n特徴が少数で観測件数が大きいときは、重み空間の方が小さい連立を解けます。カーネルを直接定めるモデルでは、次元 pp の有限特徴がそもそも得られない場合があります。近似特徴を使って計算量を落とす場合は、どの共分散と予測がどの程度変わったかを確認します。",
-    "crumbs": [
-      "数学的基礎とGP回帰",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>ガウス過程回帰</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/04-gp-regression.html#ライブラリと比較して契約を確かめる",
-    "href": "chapters/04-gp-regression.html#ライブラリと比較して契約を確かめる",
-    "title": "4  ガウス過程回帰",
-    "section": "4.7 ライブラリと比較して契約を確かめる",
-    "text": "4.7 ライブラリと比較して契約を確かめる\n参照Notebook N02では、同じカーネル・平均・観測分散でGPyTorchの ExactGP と照合します。評価モードのモデルに入力して潜在分布を得た後、尤度に将来の測定分散を明示して観測分布を作ります。BoTorchでは固定ノイズの SingleTaskGP を使い、平均・カーネルを明示して変換を外し、posterior の observation_noise に将来の測定分散を渡します。暗黙の標準化、デフォルトの事前分布、ノイズの扱いが違えば、同じクラス名でも演算を直接比較できません。標準ライブラリと最小実装の対応は、利用版の公開APIと実行で確認します (Gardner ほか 2018年; Balandat ほか 2020年)。\n\n\n\n表 4.3: ライブラリで同じ予測対象を取り出すときの対応。\n\n\n\n\n\n\n\n\n\n\n作業\nNumPyとSciPy\nGPyTorchまたはBoTorch\n\n\n\n\n固定モデルを構築\n平均、RBF、測定分散を指定\nExactGP または SingleTaskGP に同じ設定\n\n\n複数点の潜在値を予測\n平均と共分散を構成\n評価モードのモデル、または posterior\n\n\n将来の測定を予測\n潜在共分散に R⋆R_\\star を加える\n尤度に将来ノイズ、または observation_noise を渡す\n\n\n同時軌跡を引く\n多変量正規から一括抽出\n同じ事後の rsample\n\n\n\n\n\n\n密な直接法では nn 点の学習共分散を保持し、SPDならCholesky分解できます。同じ学習行列の分解を用いて複数予測点へ展開できます。必要な計算とメモリは 第 6 章 で数え、固定値を学習する方法は 第 5 章 で説明します。\n章のまとめ　GP回帰は観測と未知の潜在値の同時ガウス分布を作り、観測で条件付けます。共分散の非対角要素には候補間の依存が残り、将来測定の予測には観測モデルを組み合わせます。",
-    "crumbs": [
-      "数学的基礎とGP回帰",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>ガウス過程回帰</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/04-gp-regression.html#章末演習",
-    "href": "chapters/04-gp-regression.html#章末演習",
-    "title": "4  ガウス過程回帰",
-    "section": "4.8 章末演習",
-    "text": "4.8 章末演習\n\n確認。 式 4.5 の二点をそれぞれ分散0.1の独立ノイズで再測定する場合、二観測の差の分散を求めてください。\n操作。 N02で予測点を一つ重複させます。潜在値と独立な将来観測で、二つの出力の差を比較してください。\n発展。 トレンドが物理的に飽和すると考える場合、どのような平均関数と検証点を用意すべきか提案してください。\n\n\n\n\n\nBalandat, Maximilian, Brian Karrer, Daniel Jiang, ほか. 2020年. 「BoTorch: A Framework for Efficient Monte-Carlo Bayesian Optimization」. Advances in Neural Information Processing Systems 33: 21524–38. https://proceedings.neurips.cc/paper/2020/hash/f5b1b89d98b7286673128a5fb112cb9a-Abstract.html.\n\n\nGardner, Jacob R., Geoff Pleiss, David Bindel, Kilian Q. Weinberger, と Andrew Gordon Wilson. 2018年. 「GPyTorch: Blackbox Matrix-Matrix Gaussian Process Inference with GPU Acceleration」. Advances in Neural Information Processing Systems 31. https://proceedings.neurips.cc/paper_files/paper/2018/hash/27e8e17134dd7083b050476733207ea1-Abstract.html.\n\n\nRasmussen, Carl Edward, と Christopher K. I. Williams. 2006年. Gaussian Processes for Machine Learning. MIT Press. https://gaussianprocess.org/gpml/chapters/.",
-    "crumbs": [
-      "数学的基礎とGP回帰",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>ガウス過程回帰</span>"
     ]
   },
   {
@@ -711,72 +513,6 @@
     "crumbs": [
       "カーネル理論とモデル設計",
       "<span class='chapter-number'>8</span>  <span class='chapter-title'>基本カーネルと事前予測</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/09-kernel-composition.html",
-    "href": "chapters/09-kernel-composition.html",
-    "title": "9  カーネルの合成と成分分解",
-    "section": "",
-    "text": "9.1 温度と添加量の影響を分ける\n学習目標　和・積・和と積の組合せが何を仮定するかを説明する。全体の観測から、成分の事後平均・分散・交差共分散を計算し、識別できる範囲を判断する。\n温度と添加量が強度に影響するとします。両入力の効果を別々の曲線の和で表すなら、温度を変更したときの強度差は添加量に依存しません。逆に添加量が増えると強度の温度依存が逆転する場合は、加法だけで表すのは難しくなります。ここでは平均関数を固定し、どこでどれくらい関数が変わり得るかを共分散で表します。\n入力 x=(x(1),x(2))x=(x^{(1)},x^{(2)}) の各成分を見るカーネルを k1,k2k_1,k_2 とします。互いに独立なゼロ平均GP f1,f2f_1,f_2 を置き、\nf(x)=f1(x(1))+f2(x(2)),kadd(x,z)=k1(x(1),z(1))+k2(x(2),z(2))(9.1)\nf(x)=f_1(x^{(1)})+f_2(x^{(2)}),\\qquad\nk_{\\mathrm{add}}(x,z)=k_1(x^{(1)},z^{(1)})+k_2(x^{(2)},z^{(2)})\n \\qquad(9.1)\nとすると、有限点で独立なガウスベクトルを足すので、ff もGPです。一方、積カーネルでは k12=k1k2k_{12}=k_1 k_2 を直接共分散として用います。定常で kjk_j を相関で規格化すると、一方の入力に大きな違いがあるだけで積の値が小さくなり、共通の影響を受ける範囲が狭まります。正半定値性は第7章のSchur積定理または特徴のテンソル積で確認できます (Duvenaud ほか 2011年)。\n独立なGP f1,f2f_1,f_2 の値をそのまま掛けたランダム関数は、ゼロ平均の場合に積カーネルを共分散に持ちます。ただし一点で独立な正規変数の積は一般に正規分布になりません。GPの積カーネルは、共分散を k1k2k_1 k_2 にしたガウス過程を定義する操作です。値を掛けた生成モデルと同じ分布にするには別の仮定が必要です。",
-    "crumbs": [
-      "カーネル理論とモデル設計",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>カーネルの合成と成分分解</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/09-kernel-composition.html#sec-index-09-02",
-    "href": "chapters/09-kernel-composition.html#sec-index-09-02",
-    "title": "9  カーネルの合成と成分分解",
-    "section": "9.2 合成した事前分布を読む",
-    "text": "9.2 合成した事前分布を読む\n例えば k=k1+k2+γk1k2k=k_1+k_2+\\gamma k_1k_2、γ≥0\\gamma\\ge0 とすれば、主効果と交互作用を持つモデルになります。k1,k2k_1,k_2 が相関であれば、係数に応答分散の単位を持たせます。すでに応答の共分散としてスケーリングされた k1,k2k_1,k_2 を使う場合、積の単位は応答の4乗です。積を正規化してから独立した信号分散を掛けると、主効果と交互作用の振幅を比較しやすくなります。\n\n\n\n表 9.1: 代表的な合成と、その仮定の確認方法。\n\n\n\n\n\n\n\n\n\n\n構成\n帰納バイアス\n検証する条件\n\n\n\n\nk1+k2k_1+k_2\n一方の効果は他方の水準によらない\n変数を独立に動かしたときの差\n\n\nk1k2k_1k_2\n両方の入力の一致に相関が依存する\n学習していない組合せでの予測\n\n\nk1+k2+γk12k_1+k_2+\\gamma k_{12}\n主効果に交互作用を加えられる\n追加の分散を同定できる観測配置\n\n\n線形＋周期＋短尺度Matérn\nトレンド、周期、局所変動を共存させる\n十分な周期数、高密度部分、測定ノイズとの区別",
-    "crumbs": [
-      "カーネル理論とモデル設計",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>カーネルの合成と成分分解</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/09-kernel-composition.html#sec-index-09-03",
-    "href": "chapters/09-kernel-composition.html#sec-index-09-03",
-    "title": "9  カーネルの合成と成分分解",
-    "section": "9.3 和を観測した後の事後成分",
-    "text": "9.3 和を観測した後の事後成分\n成分を同じ XX で評価し、Y=f1(X)+f2(X)+εY=f_1(X)+f_2(X)+\\varepsilon を観測します。ε\\varepsilon は独立で共分散 RR。事前で成分は独立なので Cy=K1(X,X)+K2(X,X)+RC_y=K_1(X,X)+K_2(X,X)+R です。予測点で成分 ii と観測との交差共分散は Ki(X⋆,X)K_i(X_\\star,X)。従って、第2章のブロック条件付けを適用すると\n𝔼[fi(X⋆)∣𝒚]=Ki(X⋆,X)Cy−1𝒚,Cov⁡(fi(X⋆),fj(X⋆)∣𝒚)=𝟏(i=j)Ki(X⋆,X⋆)−Ki(X⋆,X)Cy−1Kj(X,X⋆).(9.2)\n\\begin{aligned}\n\\mathbb E[f_i(X_\\star)\\mid \\boldsymbol y]\n &=K_i(X_\\star,X)C_y^{-1}\\boldsymbol y,\\\\\n\\operatorname{Cov}(f_i(X_\\star),f_j(X_\\star)\\mid\\boldsymbol y)\n &=\\mathbf1(i=j)K_i(X_\\star,X_\\star)\\\\\n &\\quad-K_i(X_\\star,X)C_y^{-1}K_j(X,X_\\star).\n\\end{aligned}\n \\qquad(9.2)\ni≠ji\\ne j でも一般に右辺は0になりません。例えばある条件で「合計は高い」と分かると、一方を大きく見積もる代わりに他方を小さく見積もる関係が生じます。共分散の符号や大きさは成分と評価位置に依存します。和の事後分散は、対角ブロックを足すだけでなく、両方の交差ブロックを含めて計算します。\n一変量の手計算で f1,f2f_1,f_2 がともに分散1、観測ノイズ分散が0.25なら、Cy=2.25C_y=2.25、各成分の事後分散は 1−1/2.25=5/91-1/2.25=5/9、交差共分散は −1/2.25=−4/9-1/2.25=-4/9。和の事後分散は 2/92/9 です。成分分散だけ足すと 10/910/9 となり、全体の不確実性を大きく見積もります。\n\n\n\n\n\n\n図 9.1: 左は第2入力を0.43に固定したときの成分の事後平均と周辺95%信用区間。右は交差共分散を含む和の分散と成分分散の単純和。合成データ、seed 2026。\n\n\n\nimport numpy as np\nfrom kernel_experiments import component_example\n\n_, _, query, means, blocks, total = component_example()\nassert means.shape == (2, len(query))\nnp.testing.assert_allclose(means.sum(axis=0), total.mean, atol=1e-10)\nnp.testing.assert_allclose(\n    blocks.sum(axis=(0, 1)), total.latent_cov, atol=1e-10,\n)",
-    "crumbs": [
-      "カーネル理論とモデル設計",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>カーネルの合成と成分分解</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/09-kernel-composition.html#sec-index-09-04",
-    "href": "chapters/09-kernel-composition.html#sec-index-09-04",
-    "title": "9  カーネルの合成と成分分解",
-    "section": "9.4 識別性と中心化",
-    "text": "9.4 識別性と中心化\n二つの成分に似た長さ尺度や定数項があり、いつも同じ組合せの入力だけを測ると、全体の予測が合ってもどちらの成分が原因かは絞れません。f1f_1 に定数を足して f2f_2 から同じ定数を引くと、和は変わりません。成分を解釈したい場合は、平均関数に切片を置き、各成分について参照分布 μj\\mu_j での平均を0にする方法があります。\n特徴写像を ϕ̃(x)=ϕ(x)−∫ϕ(u)dμ(u)\\widetilde\\phi(x)=\\phi(x)-\\int\\phi(u)d\\mu(u) と中心化すれば、対応するカーネルは\nk̃(x,z)=k(x,z)−∫k(x,u)dμ(u)−∫k(v,z)dμ(v)+∬k(v,u)dμ(v)dμ(u).(9.3)\n\\begin{aligned}\n\\tilde k(x,z)=k(x,z)\n  &-\\int k(x,u)\\,d\\mu(u)-\\int k(v,z)\\,d\\mu(v)\\\\\n  &+\\iint k(v,u)\\,d\\mu(v)\\,d\\mu(u).\n\\end{aligned}\n \\qquad(9.3)\n有限の積分と適切な特徴平均を仮定すると、新しい特徴の内積なのでPSDを保ちます。何を中心とするかは μ\\mu の選択で変わります。訓練標本を参照にする場合は、訓練・保留で同じ中心を使います。入力が強く相関している場合、成分の平均を0にしても十分に識別できるとは限りません。加法モデルの成分を他の変数を操作した因果効果と解釈するには別の設計が必要です。",
-    "crumbs": [
-      "カーネル理論とモデル設計",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>カーネルの合成と成分分解</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/09-kernel-composition.html#sec-index-09-05",
-    "href": "chapters/09-kernel-composition.html#sec-index-09-05",
-    "title": "9  カーネルの合成と成分分解",
-    "section": "9.5 加法と交互作用を実験で見分ける",
-    "text": "9.5 加法と交互作用を実験で見分ける\nE02では、二入力の合成応答を和または積で作ります。各シードで40点を学習し、同じ観測・ノイズ・入力配置でカーネルを比較します。領域内は設計の範囲で評価する格子。第1入力軸の端を保留した外挿域も別に評価します。ハイパーパラメータは事前に定め、各モデルの最適化による効果は入りません。RMSEは既知の潜在真値に対して、NLPD・CRPS・被覆率・幅は独立に生成した将来観測を対象に計算します。各値は20シードの中央値です。\n\n\n\n表 9.2: 領域内の20シードの中央値。全設定と四分位範囲は実験結果に収録。\n\n\n\n\n\n生成条件\nモデル\nRMSE\nNLPD\nCRPS\n被覆率\n幅\n\n\n\n\n加法\nMatérn\n0.196\n0.121\n0.140\n100.0%\n1.600\n\n\n加法\n和\n0.095\n-0.418\n0.089\n95.7%\n0.675\n\n\n加法\n積\n0.151\n0.055\n0.130\n100.0%\n1.494\n\n\n加法\n和＋積\n0.125\n-0.013\n0.119\n100.0%\n1.376\n\n\n交互作用\nMatérn\n0.215\n0.111\n0.145\n100.0%\n1.600\n\n\n交互作用\n和\n0.655\n6.498\n0.421\n45.1%\n0.675\n\n\n交互作用\n積\n0.154\n0.055\n0.129\n100.0%\n1.494\n\n\n交互作用\n和＋積\n0.190\n0.022\n0.132\n100.0%\n1.376\n\n\n\n\n\n\n領域内で、加法データでは和がRMSE約0.095、Matérnが約0.196でした。交互作用データでは積のRMSEが約0.154で、和は約0.655。さらに和の観測区間は狭く、交互作用データでの被覆率は約45%でした。この条件では「予測幅が小さい」ことが「精確に予測できる」ことにつながっていません。和と積を同時に入れると曲線は柔軟になりますが、二つの生成条件で常に指標が改善するわけではありません。予測の目的と観測数に応じて、単純なモデルを対照として残します。\n章のまとめ　和は独立な潜在成分を重ねる仮定、積は複数の条件に同時に依存する共分散です。成分の事後を読むときは、和を観測したことで生じる交差共分散と、観測配置による識別の限界を確認します。",
-    "crumbs": [
-      "カーネル理論とモデル設計",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>カーネルの合成と成分分解</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/09-kernel-composition.html#章末演習",
-    "href": "chapters/09-kernel-composition.html#章末演習",
-    "title": "9  カーネルの合成と成分分解",
-    "section": "9.6 章末演習",
-    "text": "9.6 章末演習\n\n確認。 二つの独立成分が分散2と1、ノイズ分散1のとき、和を1回観測した後の成分の交差共分散を求めてください。\n操作。 N05で学習ノイズを変え、成分の分散と和の分散の差を調べてください。\n発展。 x(2)x^{(2)} が増えると x(1)x^{(1)} の傾きが逆転する合成関数を作り、和・積・和＋積のどの仮定が合うか説明してください。\n\n\n\n\n\nDuvenaud, David K., Hannes Nickisch, と Carl Edward Rasmussen. 2011年. 「Additive Gaussian Processes」. Advances in Neural Information Processing Systems 24. https://papers.neurips.cc/paper_files/paper/2011/hash/4c5bde74a8f110656874902f07378009-Abstract.html.",
-    "crumbs": [
-      "カーネル理論とモデル設計",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>カーネルの合成と成分分解</span>"
     ]
   },
   {
@@ -3090,72 +2826,6 @@
     ]
   },
   {
-    "objectID": "chapters/41-regression-and-distribution-evaluation.html",
-    "href": "chapters/41-regression-and-distribution-evaluation.html",
-    "title": "41  回帰と予測分布の評価",
-    "section": "",
-    "text": "41.1 最初に予測対象を決める\n学習目標　点予測、予測密度、予測区間の使い道に合わせて評価指標を選びます。PITと残差から確率のずれを診断し、外挿性能と計算時間を記録します。\n材料強度の予測に、次回の測定値 Y*Y_* と、測定誤差を除いた潜在の強度 f*f_* があります。既存の観測記録で区間を評価するなら、通常は測定のばらつきを含む Y*Y_* の区間が対象です。合成実験では真の f*f_* に対する予測中心の誤差を別に調べられます。何を対象とした数値か判断できるように、表に明示します。\n観測法や損失も指標を左右します。二乗損失を最小にする予測は条件付き平均、絶対損失なら条件付き中央値です。例えば合格下限の判定や不良見逃し対策が目的なら、条件付き下側確率を別に評価します。",
-    "crumbs": [
-      "モデル評価・診断・選択",
-      "<span class='chapter-number'>41</span>  <span class='chapter-title'>回帰と予測分布の評価</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/41-regression-and-distribution-evaluation.html#点予測の指標と単位",
-    "href": "chapters/41-regression-and-distribution-evaluation.html#点予測の指標と単位",
-    "title": "41  回帰と予測分布の評価",
-    "section": "41.2 点予測の指標と単位",
-    "text": "41.2 点予測の指標と単位\n評価 nn 件の残差を ei=yi−ŷie_i=y_i-\\hat y_i とし、代表的な指標を\nMAE⁡=1n∑i=1n|ei|,RMSE⁡=1n∑i=1nei2(41.1)\n \\operatorname{MAE}=\\frac1n\\sum_{i=1}^n|e_i|,\\qquad\n \\operatorname{RMSE}=\\sqrt{\\frac1n\\sum_{i=1}^ne_i^2}\n \\qquad(41.1)\nと定義します。どちらも応答と同じ単位です。大きな誤差数件で結論が動く用途ではRMSEの変動が大きくなります。MAEは外れ値を無視する指標ではなく、二乗による強調がありません。ロットごとに測定数が違う場合は、観測行に等重みを置いた集計と、ロットごとに平均した値へ等重みを置く集計で対象が変わります。\n評価集合の平均 y‾\\bar y を使う決定係数は R2=1−∑iei2/∑i(yi−y‾)2R^2=1-\\sum_i e_i^2/\\sum_i(y_i-\\bar y)^2 です。評価集合で定数予測 y‾\\bar y より誤差が大きければ負になります。評価集合の平均は現場で予め利用できる予測器ではないので、訓練平均を使う対照も用意します。評価ラベルが一定のとき分母が0で定義できません。小さいfoldごとのR2R^2の平均と、全予測をまとめたR2R^2は一致しません。",
-    "crumbs": [
-      "モデル評価・診断・選択",
-      "<span class='chapter-number'>41</span>  <span class='chapter-title'>回帰と予測分布の評価</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/41-regression-and-distribution-evaluation.html#sec-index-41-03",
-    "href": "chapters/41-regression-and-distribution-evaluation.html#sec-index-41-03",
-    "title": "41  回帰と予測分布の評価",
-    "section": "41.3 予測密度とCDFを採点する",
-    "text": "41.3 予測密度とCDFを採点する\n予測密度 pip_i の負の対数を平均したNLPDは、実際の観測と整合する確率密度を評価します。正規予測 𝒩(μi,si2)\\mathcal N(\\mu_i,s_i^2) の場合は次の通りです。\nNLPD⁡=1n∑i=1n[12log(2π)+logsi+(yi−μi)22si2].(41.2)\n \\operatorname{NLPD}=\\frac1n\\sum_{i=1}^{n}\n \\left[\\tfrac12\\log(2\\pi)+\\log s_i+\n       \\frac{(y_i-\\mu_i)^2}{2s_i^2}\\right].\n \\qquad(41.2)\nsis_i は観測予測の標準偏差です。小さすぎる sis_i は外した点で大きな罰を受け、広げすぎれば log⁡si\\log s_i が増えます。密度は尺度に依存するのでNLPDが負のこともあります。y=a+bzy=a+bz、b&gt;0b&gt;0 で尺度を戻すなら pY(y)=pZ(z)/bp_Y(y)=p_Z(z)/b、従って負の対数密度に log⁡b\\log b を加えます。同じ物理単位で比較し、Foldごとに標準化したスコアをそのまま並べないようにします。\nCRPSは予測CDF FiF_i と観測のステップ関数の二乗差を積分します (Gneiting と Raftery 2007年)。\nCRPS(Fi,yi)=∫ℝ{Fi(t)−𝟏[yi≤t]}2dt.(41.3)\n \\mathrm{CRPS}(F_i,y_i)=\n \\int_{\\mathbb R}\\{F_i(t)-\\mathbf1[y_i\\le t]\\}^2\\,dt .\n \\qquad(41.3)\nA,A′A,A' が FiF_i からの独立標本なら、有限な一次絶対モーメントの下で 𝔼|A−yi|−12𝔼|A−A′|\\mathbb E|A-y_i|-\\tfrac12\\mathbb E|A-A'| と等しくなります。予測が一点に集中すれば絶対誤差になります。正規の場合は z=(yi−μi)/siz=(y_i-\\mu_i)/s_i、標準正規の密度とCDFを ϕ,Φ\\phi,\\Phi として、 si{z(2Φ(z)−1)+2ϕ(z)−1/π}s_i\\{z(2\\Phi(z)-1)+2\\phi(z)-1/\\sqrt\\pi\\} です。NLPDは裾や密度の外れに敏感で、CRPSは累積確率全体を応答単位で評価します。どちらも平均を取る範囲を合わせます。",
-    "crumbs": [
-      "モデル評価・診断・選択",
-      "<span class='chapter-number'>41</span>  <span class='chapter-title'>回帰と予測分布の評価</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/41-regression-and-distribution-evaluation.html#sec-index-41-04",
-    "href": "chapters/41-regression-and-distribution-evaluation.html#sec-index-41-04",
-    "title": "41  回帰と予測分布の評価",
-    "section": "41.4 被覆・幅・PITを組み合わせる",
-    "text": "41.4 被覆・幅・PITを組み合わせる\n点別90%の中央予測区間 [Fi−1(0.05),Fi−1(0.95)][F_i^{-1}(0.05),F_i^{-1}(0.95)] について、被覆は区間内に次回の観測が入った割合、幅は両端の差です。幅を無条件に広げると被覆は上げられます。校正を確認した上で、目的に必要な精細さを得るという観点で、両指標を一緒に読みます (Gneiting ほか 2007年)。複数点について同時に入る確率は点別の被覆から求まりません。\n連続で正しく指定された予測CDFなら、確率積分変換 Ui=Fi(Yi)U_i=F_i(Y_i) は一様で、任意の uu に対し P(Ui≤u)=uP(U_i\\le u)=u となります。端に集まるU字は予測が狭すぎる場合に、中に集まる山型は広すぎる場合に起こります。偏りで左右の非対称が出ることもあります。いずれも単独で原因が一意になる診断ではありません。複数の異なる入力群を混ぜると、片方の高めの予測ともう片方の低めの予測の偏りが互いに隠れます。ロット、材質、時点、予測平均の範囲ごとにPITや残差を点検します。\n\n\n\n\n\n\n図 41.1: 同じ1,600個の標準正規観測に平均0を固定し、予測標準偏差のみ0.5、1、2に変えた例。横破線は一様密度1。\n\n\n\nこの例のRMSEは全方式で約1.025です。90%区間の被覆率は狭い順に56.8%、90.0%、99.8%、幅は1.645、3.290、6.579でした。被覆率だけで選ぶと最も広い区間が選ばれますが、NLPDとCRPSは真の分散を使う中央の設定で最小でした。\nimport numpy as np\nfrom evaluation_scores import regression_summary\n\ny = np.array([-.8, .1, .7, 1.4])\nmean = np.zeros(4)\nscores = [regression_summary(y, mean, np.full(4, s))\n          for s in (.5, 1., 2.)]\nassert scores[0][\"rmse\"] == scores[1][\"rmse\"] == scores[2][\"rmse\"]\nassert scores[0][\"coverage90\"] &lt; scores[2][\"coverage90\"]\nassert scores[0][\"width90\"] &lt; scores[2][\"width90\"]",
-    "crumbs": [
-      "モデル評価・診断・選択",
-      "<span class='chapter-number'>41</span>  <span class='chapter-title'>回帰と予測分布の評価</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/41-regression-and-distribution-evaluation.html#sec-index-41-05",
-    "href": "chapters/41-regression-and-distribution-evaluation.html#sec-index-41-05",
-    "title": "41  回帰と予測分布の評価",
-    "section": "41.5 外挿と計算予算",
-    "text": "41.5 外挿と計算予算\n外挿の評価では、軸の範囲外、別レシピ、別設備、後の時点のどれを外としたか記録します。平均の改善があっても、予測区間が目標領域で狭すぎることがあります。第40章E08では段差を含む合成応答で、学習入力範囲外の被覆が全方式で名目を下回りました。範囲内の校正だけでは外側の保証は得られません。\n計算時間は探索・最終学習・予測を可能な範囲で分け、評価点数、精度、スレッド数、CPU・GPU、予測が周辺か共同かを記録します。密なGPの倍精度学習Gramひとつは 8n28n^2 バイトですが、ピークメモリには因子やベクトル、一時配列も含まれます。本部ではGramの容量推定とタイミングを記録し、学習・予測を同時に実行する小さな計算は合計として扱います。",
-    "crumbs": [
-      "モデル評価・診断・選択",
-      "<span class='chapter-number'>41</span>  <span class='chapter-title'>回帰と予測分布の評価</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/41-regression-and-distribution-evaluation.html#章末演習",
-    "href": "chapters/41-regression-and-distribution-evaluation.html#章末演習",
-    "title": "41  回帰と予測分布の評価",
-    "section": "41.6 章末演習",
-    "text": "41.6 章末演習\n\ny=(0,1,2)y=(0,1,2)、ŷ=(0,1,4)\\hat y=(0,1,4) についてMAE、RMSE、R2R^2 を計算してください。\n標準化後で予測した密度を元に戻すとき、y=3+2zy=3+2z ならNLPDに何を足すか答えてください。\n二つのロット種別で校正が逆方向にずれる場合の検証図を提案してください。\n\n\n\n\n\nGneiting, Tilmann, Fadoua Balabdaoui, と Adrian E. Raftery. 2007年. 「Probabilistic Forecasts, Calibration and Sharpness」. Journal of the Royal Statistical Society: Series B (Statistical Methodology) 69 (2): 243–68. https://doi.org/10.1111/j.1467-9868.2007.00587.x.\n\n\nGneiting, Tilmann, と Adrian E. Raftery. 2007年. 「Strictly Proper Scoring Rules, Prediction, and Estimation」. Journal of the American Statistical Association 102 (477): 359–78. https://doi.org/10.1198/016214506000001437.",
-    "crumbs": [
-      "モデル評価・診断・選択",
-      "<span class='chapter-number'>41</span>  <span class='chapter-title'>回帰と予測分布の評価</span>"
-    ]
-  },
-  {
     "objectID": "chapters/42-classification-and-ordinal-evaluation.html",
     "href": "chapters/42-classification-and-ordinal-evaluation.html",
     "title": "42  分類・順序回帰の評価",
@@ -3505,149 +3175,6 @@
     "crumbs": [
       "実践と意思決定",
       "<span class='chapter-number'>46</span>  <span class='chapter-title'>実データによるモデリング</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/47-probabilistic-models-and-bo.html",
-    "href": "chapters/47-probabilistic-models-and-bo.html",
-    "title": "47  確率モデルとベイズ最適化",
-    "section": "",
-    "text": "47.1 予測を実験の提案へつなぐ\n学習目標　潜在事後から同じ候補集合のスコアを計算し、1点と2点の提案を比較します。候補を観測した後の事後更新、複数出力の制約、不確実な実行条件を確認します。\nベイズ最適化（BO）では、実験ごとに費用がかかる目的関数の良い条件を探します。実験履歴 𝒟\\mathcal D からモデルの事後分布を作り、候補集合の中から次に観測する条件を選びます。ここでモデルは候補間の潜在値の共同分布を返し、獲得関数はそれを改善量などの選択基準へ変換します (Jones ほか 1998年; Balandat ほか 2020年)。\n同じ条件での平均性能 f(x)f(x) を最大化したい場合、候補の価値は潜在事後 p(f(x)∣𝒟)p(f(x)\\mid\\mathcal D) に依存します。次回の測定 Y*Y_* が規格を超える確率を使う場合は、観測誤差も含む予測分布が必要です。独立な測定誤差なら観測分散は潜在分散に測定分散を足します。どちらの目的かを決めずに大きな分散を探索に使うと、品質に関する情報より測定ノイズの大きい条件を優先する場合があります。",
-    "crumbs": [
-      "実践と意思決定",
-      "<span class='chapter-number'>47</span>  <span class='chapter-title'>確率モデルとベイズ最適化</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/47-probabilistic-models-and-bo.html#sec-index-47-02",
-    "href": "chapters/47-probabilistic-models-and-bo.html#sec-index-47-02",
-    "title": "47  確率モデルとベイズ最適化",
-    "section": "47.2 q点の同時事後とサンプルの形",
-    "text": "47.2 q点の同時事後とサンプルの形\ndd 次元の条件を同時に qq 点評価するとき、入力行列は q×dq\\times d です。単一出力GPは潜在ベクトルと q×qq\\times q の共分散を返します。候補間が強く相関すると、同じ性能の候補を並べても独立な改善機会は増えません。最大値の期待値、同時合格確率、候補間の改善量の比較は、点別平均と分散だけからは一般に求まりません。\nBoTorchのPosteriorでは、固定した候補2点で単一出力から128回引いた場合、標本の形は (128,2,1)(128,2,1) です。軸は標本、候補、出力です。複数のバッチ候補を並列に評価する場合は標本軸と候補軸の間にバッチ軸が加わります。N28は同じ核、同じ固定観測ノイズを指定したBoTorchの公開SingleTaskGPと、NumPyの条件付けを照合します。\nfrom phase11_decisions import public_posterior_demo\n\nresult = public_posterior_demo()\nassert result[\"sample_shape\"] == [128, 2, 1]\nassert result[\"mean_max_abs\"] &lt; 2e-7",
-    "crumbs": [
-      "実践と意思決定",
-      "<span class='chapter-number'>47</span>  <span class='chapter-title'>確率モデルとベイズ最適化</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/47-probabilistic-models-and-bo.html#sec-index-47-03",
-    "href": "chapters/47-probabilistic-models-and-bo.html#sec-index-47-03",
-    "title": "47  確率モデルとベイズ最適化",
-    "section": "47.3 ノイズのあるベースラインとバッチ改善量",
-    "text": "47.3 ノイズのあるベースラインとバッチ改善量\n既観測の入力集合を BB、新しい候補バッチを QQ とします。履歴の観測値には測定誤差があるので、最大観測値を潜在の最良値として固定すると上振れを選ぶ場合があります。E10の実習では、B∪QB\\cup Q 上で引いた同じ潜在標本 f(s)f^{(s)} を使い、その標本の既観測側の最大値をベースラインにします。\nα̂(Q)=1S∑s=1S[maxx∈Qf(s)(x)−maxb∈Bf(s)(b)]+.(47.1)\n \\widehat\\alpha(Q)=\\frac1S\\sum_{s=1}^S\n \\left[\n   \\max_{x\\in Q}f^{(s)}(x)-\\max_{b\\in B}f^{(s)}(b)\n \\right]_+ .\n \\qquad(47.1)\n[z]+=max⁡(z,0)[z]_+=\\max(z,0)、SS は標本数です。未知点とベースラインの事後相関を保つ点が重要です。実習では固定格子全体で1組の標本を作り、全候補を同じ標本で比較します。式 47.1 はノイズを考慮した改善量の基本的なMC形です。未観測候補が rr 個なら、q=2q=2 の全列挙には r(r−1)/2r(r-1)/2 通りあります。rr が大きいと候補集合の構造や計算予算に合わせて探索法を選ぶ必要があります。連続領域の数値最適化、QMCの使い方、対数安定化は第3巻で扱います。\n同じ標本の中で候補値が常に等しければ、その二点を並べても最大値は一点と同じです。候補点ごとに独立な周辺標本を作ると、最大値が異なる二標本を別々に観測するような評価になります。次の小例は配列の形と重複を検算します。\nimport numpy as np\nfrom phase11_decisions import improvement_scores\n\ndraws = np.array([[0., 1., 1.], [1., 0., 0.]])\nbase = np.array([0])\nsingle = improvement_scores(draws, base, np.array([[1]]))\npair = improvement_scores(draws, base, np.array([[1, 2]]))\nnp.testing.assert_allclose(single, [.5])\nnp.testing.assert_allclose(single, pair)",
-    "crumbs": [
-      "実践と意思決定",
-      "<span class='chapter-number'>47</span>  <span class='chapter-title'>確率モデルとベイズ最適化</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/47-probabilistic-models-and-bo.html#sec-index-47-04",
-    "href": "chapters/47-probabilistic-models-and-bo.html#sec-index-47-04",
-    "title": "47  確率モデルとベイズ最適化",
-    "section": "47.4 候補提案、観測、再計算",
-    "text": "47.4 候補提案、観測、再計算\nE10は一次元49点の有限候補、初期観測4件、追加6件を共有します。観測ノイズは標準偏差0.04です。RBFとMatérn 3/23/2 は同じ振幅と長さ尺度を使用し、MC標本数256を共通とします。q=1q=1 では1件ごとに更新し、q=2q=2 では2件のラベルを同時に得てから更新します。ランダム対照は2件ずつ重複なく測定し、最終推薦にはRBFの事後平均を使います。同じ核で取得規則の影響を見たい場合はRBFのq=2とランダムq=2を比べます。Matérnとの比較では核の違いも入ります。追加観測数と、実験ラウンド数を混同しないように記録します。\n\n\n\n\n\n\n図 47.1: 同じ候補格子でq=2を提案し、測定値を追加。帯は潜在の点別90%信用区間。縦破線は提案した二点。\n\n\n\n図 47.1 はこの更新を例示します。合成実験では真の応答が分かるため、評価済み候補の真値の最高と、有限候補全体の真値最高の差を単純リグレットとして記録します。運用を模した推奨リグレットでは、更新後の事後平均が最大の候補を選び、その真値との差を測ります。真値は取得規則や観測更新には使いません。\n\n\n\n表 47.1: 追加6観測の時点。共通の初期4点から始めた8試行の中央値\n\n\n\n\n\n事後の核・方式\nq\n単純リグレット\n推奨リグレット\n\n\n\n\nmatern\n1\n0.000\n0.010\n\n\nmatern\n2\n0.004\n0.008\n\n\nrandom\n2\n0.006\n0.223\n\n\nrbf\n1\n0.000\n0.008\n\n\nrbf\n2\n0.000\n0.008\n\n\n\n\n\n\n\n\n\n\n\n\n図 47.2: 固定格子の単純リグレットの8試行中央値。横軸は追加観測の件数。q=2は偶数件の時点で更新。\n\n\n\n追加6件時の単純リグレット中央値は多くの条件で0に近くなりました。有限格子を8試行するこの例では、Matérnのq=2で0.004、ランダムq=2で0.006でした。推奨リグレットはランダムq=2の0.223に対して、GPを使った取得で0.008〜0.010です。真の最大位置が異なる初期条件やノイズの設定で、この順位が保たれる保証はありません。",
-    "crumbs": [
-      "実践と意思決定",
-      "<span class='chapter-number'>47</span>  <span class='chapter-title'>確率モデルとベイズ最適化</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/47-probabilistic-models-and-bo.html#複数の出力と制約",
-    "href": "chapters/47-probabilistic-models-and-bo.html#複数の出力と制約",
-    "title": "47  確率モデルとベイズ最適化",
-    "section": "47.5 複数の出力と制約",
-    "text": "47.5 複数の出力と制約\n目的 ff の最大化と測定制約 g≥0g\\ge0 を同時に扱う場合、単一点の候補でも、一つの標本の中の f,gf,g を一緒に使います。実習の制約付きスコアは 𝔼[(F−b)+𝟏{G≥0}]\\mathbb E[(F-b)_+\\mathbf1\\{G\\ge0\\}] です。ベースライン bb を固定し、二出力が事後で独立なら、期待改善と実行可能確率の積になります。ベースラインも確率変数とする場合は、候補とベースラインの改善量全体について独立性を確認します。相関がある場合は、改善したときに制約も成立しがちかどうかで結果が変わります。N28の二変量正規例では相関0で積と共同積分が近く、相関の符号を変えると共同積分が大きく変わります。複数候補を同時に評価するときは候補間の依存も保ちます。",
-    "crumbs": [
-      "実践と意思決定",
-      "<span class='chapter-number'>47</span>  <span class='chapter-title'>確率モデルとベイズ最適化</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/47-probabilistic-models-and-bo.html#指示した条件と実際の条件がずれるとき",
-    "href": "chapters/47-probabilistic-models-and-bo.html#指示した条件と実際の条件がずれるとき",
-    "title": "47  確率モデルとベイズ最適化",
-    "section": "47.6 指示した条件と実際の条件がずれるとき",
-    "text": "47.6 指示した条件と実際の条件がずれるとき\n指示 xx が実際には x+δx+\\delta で実行されるなら、目的に応じて 𝔼δ[f(x+δ)]\\mathbb E_\\delta[f(x+\\delta)] や許容範囲に入る確率を予測します。離散摂動 δj\\delta_j と重み wjw_j の場合、平均応答は FR=∑jwjf(x+δj)F_R=\\sum_j w_j f(x+\\delta_j) です。事後平均は ∑jwjμj\\sum_jw_j\\mu_j、事後分散は w𝖳Kww^\\mathsf T K w なので、共同共分散が必要です。ここでの分散は摂動を平均した潜在性能の事後分散で、単発の実行で生じる摂動のばらつきとは分けます。N28の例は3つの摂動を使い、平均に基づく候補の順位が変わることを確認します。",
-    "crumbs": [
-      "実践と意思決定",
-      "<span class='chapter-number'>47</span>  <span class='chapter-title'>確率モデルとベイズ最適化</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/47-probabilistic-models-and-bo.html#章末演習",
-    "href": "chapters/47-probabilistic-models-and-bo.html#章末演習",
-    "title": "47  確率モデルとベイズ最適化",
-    "section": "47.7 章末演習",
-    "text": "47.7 章末演習\n\nq=2のとき候補間の相関を正に変えると、なぜ改善量が変わるかを標本で説明してください。\n制約と目的を掛け算で評価できる条件を述べ、共同分布が必要な場合の速度と精度を議論してください。\n指定条件の揺らぎを平均した目的と、単発で規格を外す確率を区別してください。\n\n\n\n\n\nBalandat, Maximilian, Brian Karrer, Daniel Jiang, ほか. 2020年. 「BoTorch: A Framework for Efficient Monte-Carlo Bayesian Optimization」. Advances in Neural Information Processing Systems 33: 21524–38. https://proceedings.neurips.cc/paper/2020/hash/f5b1b89d98b7286673128a5fb112cb9a-Abstract.html.\n\n\nJones, Donald R., Matthias Schonlau, と William J. Welch. 1998年. 「Efficient Global Optimization of Expensive Black-Box Functions」. Journal of Global Optimization 13: 455–92. https://doi.org/10.1023/A:1008306431147.",
-    "crumbs": [
-      "実践と意思決定",
-      "<span class='chapter-number'>47</span>  <span class='chapter-title'>確率モデルとベイズ最適化</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/48-probabilistic-models-and-al.html",
-    "href": "chapters/48-probabilistic-models-and-al.html",
-    "title": "48  確率モデルと能動学習",
-    "section": "",
-    "text": "48.1 予測器を改善するために観測する\n学習目標　回帰、二値、多クラス、順序、レベル集合の各対象について、候補の選び方と学習後の評価を対応付けます。予測の曖昧さと、観測による知識の増加を区別します。\n能動学習（AL）では、実験やラベル取得の予算を使って、目的領域での予測や境界判定を改善します。次に最大値の候補を測るBOとは評価目的が異なり、ALでは追加観測後の独立テストで予測を評価します。目標は平均的な回帰誤差、希少クラスの検出、品質等級の累積確率、規格を満たす領域などです。測定候補、校正集合、テスト集合を先に分け、テストラベルを取得スコアに使いません。",
-    "crumbs": [
-      "実践と意思決定",
-      "<span class='chapter-number'>48</span>  <span class='chapter-title'>確率モデルと能動学習</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/48-probabilistic-models-and-al.html#回帰での情報量",
-    "href": "chapters/48-probabilistic-models-and-al.html#回帰での情報量",
-    "title": "48  確率モデルと能動学習",
-    "section": "48.2 回帰での情報量",
-    "text": "48.2 回帰での情報量\n候補で潜在値が F∣𝒟∼𝒩(m,s2)F\\mid\\mathcal D\\sim\\mathcal N(m,s^2)、観測が Y=F+εY=F+\\varepsilon、独立な ε∼𝒩(0,τ2)\\varepsilon\\sim\\mathcal N(0,\\tau^2)、τ2&gt;0\\tau^2&gt;0 とします。観測のエントロピーから FF 条件付きのエントロピーを引くと、候補自身の潜在値への相互情報量は\nI(Y;F∣𝒟)=12log⁡(1+s2τ2).(48.1)\n I(Y;F\\mid\\mathcal D)=\n \\tfrac12\\log\\!\\left(1+\\frac{s^2}{\\tau^2}\\right).\n \\qquad(48.1)\n式 48.1 で測定ノイズが候補間で一定なら、潜在分散の順位と一致します。測定誤差の大きい候補では、観測の分散が大きくても、潜在値について新しく得られる情報は小さい場合があります。この式は候補自身に関する1点の情報量です。特定の保留領域や複数点全体の分散を減らす目的では、その領域との交差共分散が重要になります。反復測定を許す場合は同じ条件を再観測する価値も別途評価します。",
-    "crumbs": [
-      "実践と意思決定",
-      "<span class='chapter-number'>48</span>  <span class='chapter-title'>確率モデルと能動学習</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/48-probabilistic-models-and-al.html#sec-index-48-03",
-    "href": "chapters/48-probabilistic-models-and-al.html#sec-index-48-03",
-    "title": "48  確率モデルと能動学習",
-    "section": "48.3 クラスの予測エントロピーとBALD",
-    "text": "48.3 クラスの予測エントロピーとBALD\n二値なら観測ラベル Y∈{0,1}Y\\in\\{0,1\\}、多クラスや順序回帰なら Y∈{0,…,C−1}Y\\in\\{0,\\ldots,C-1\\} とします。潜在関数値を FF、ラベルの条件付き確率をベクトル p(Y∣F)p(Y\\mid F) とします。分布 pp のエントロピーを H(p)=−∑cpclog⁡pcH(p)=-\\sum_c p_c\\log p_c と置くと、潜在事後を SS 回引いた離散確率 p(s)p^{(s)} に対し\nI(Y;F∣𝒟)≃H(1S∑sp(s))−1S∑sH(p(s)).(48.2)\n I(Y;F\\mid\\mathcal D)\\simeq\n H\\!\\left(\\tfrac1S\\sum_s p^{(s)}\\right)\n     -\\tfrac1S\\sum_s H(p^{(s)}).\n \\qquad(48.2)\nと計算できます。エントロピーは凹なので、独立標本での第1項の期待値は真の周辺エントロピーを超えません。有限標本での値は近似であり、差が小さな候補の順位は標本を増やして確かめます。第1項だけを使う方法は、周辺でラベルが曖昧な候補を選びます。両項の差を使うBALDは、潜在の不確かさによりクラス確率自体が変わる候補を重く見る方法です (Houlsby ほか 2011年)。条件付き確率がどの潜在標本でも (0.5,0.5)(0.5,0.5) なら、両項は等しくIは0です。潜在標本の半分が (0.9,0.1)(0.9,0.1)、半分が逆なら、周辺エントロピーは同じでもIは正です。この区別は潜在モデルと尤度の仮定に依存します。\n二値GPではprobit、名義多クラスではSoftmax、順序回帰では順序probitの確率を各標本で計算します。順序回帰のエントロピーは順序損失を自動的に組み込みません。例えば等級3以上の確率の精度が目的なら、その境界の予測誤差を別に評価します。E10では名義はBrier、順序は正規化RPSを主に使います。\nimport numpy as np\nfrom phase11_decisions import information\n\nsamples = np.array([[[.9, .1], [.5, .5]],\n                    [[.1, .9], [.5, .5]]])\np, h, score = information(samples)\nnp.testing.assert_allclose(p, .5)\nnp.testing.assert_allclose(h, np.log(2))\nassert score[0] &gt; .35 and score[1] == 0",
-    "crumbs": [
-      "実践と意思決定",
-      "<span class='chapter-number'>48</span>  <span class='chapter-title'>確率モデルと能動学習</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/48-probabilistic-models-and-al.html#sec-index-48-04",
-    "href": "chapters/48-probabilistic-models-and-al.html#sec-index-48-04",
-    "title": "48  確率モデルと能動学習",
-    "section": "48.4 閾値付近を測るレベル集合推定",
-    "text": "48.4 閾値付近を測るレベル集合推定\n関心が A={x:f(x)≥h}A=\\{x:f(x)\\ge h\\} の境界なら、最高値を見つけるより、規格の上下が不確かな点を調べます。正規の潜在事後で s&gt;0s&gt;0 のとき、合格確率は Φ((μ−h)/s)\\Phi((\\mu-h)/s) です。Straddle型の指標 1.96s(x)−|μ(x)−h|1.96s(x)-|\\mu(x)-h| は、平均が閾値に近く潜在の不確かさが大きい点を優先します。点別信用区間と閾値の位置関係を使うヒューリスティックで、全候補に同時な被覆を保証する規則ではありません (Gotovos ほか 2013年)。\nE10は潜在の閾値を0.25とし、真値が閾値の±0.20以内の固定テスト点で誤判定率を別に記録します。このマスクの真値は合成データの採点時だけに利用します。実データでは既知の試験範囲や規格近傍の追加測定で、境界の評価集合を設計します。",
-    "crumbs": [
-      "実践と意思決定",
-      "<span class='chapter-number'>48</span>  <span class='chapter-title'>確率モデルと能動学習</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/48-probabilistic-models-and-al.html#sec-index-48-05",
-    "href": "chapters/48-probabilistic-models-and-al.html#sec-index-48-05",
-    "title": "48  確率モデルと能動学習",
-    "section": "48.5 同じ観測予算で取得して更新する",
-    "text": "48.5 同じ観測予算で取得して更新する\n各課題で候補プール32件から同じ6初期点を置き、8回追加観測します。校正80件とテスト110件は候補プールに入りません。回帰ではガウス情報量、分類ではエントロピーとBALD、レベル集合ではStraddleをランダム対照と比較します。毎回1件を追加して固定ハイパーパラメータの事後を再計算します。独立評価に使う温度は毎回校正集合だけで推定し、取得には元のモデル確率を使います。\n\n\n\n表 48.1: 保持した評価データで学習曲線を採点。8試行の中央値\n\n\n\n\n\n予測課題\n取得方式\n指標\n追加8観測時\n\n\n\n\n二値\nbald\nBrier\n0.391\n\n\n二値\nentropy\nBrier\n0.435\n\n\n二値\nrandom\nBrier\n0.398\n\n\nレベル集合\nrandom\n境界近傍誤判定率\n0.333\n\n\nレベル集合\nstraddle\n境界近傍誤判定率\n0.289\n\n\n多クラス\nbald\nBrier\n0.654\n\n\n多クラス\nentropy\nBrier\n0.652\n\n\n多クラス\nrandom\nBrier\n0.644\n\n\n順序\nbald\nRPS\n0.187\n\n\n順序\nentropy\nRPS\n0.175\n\n\n順序\nrandom\nRPS\n0.182\n\n\n回帰\ninformation\nCRPS\n0.118\n\n\n回帰\nrandom\nCRPS\n0.163\n\n\n\n\n\n\n\n\n\n\n\n\n図 48.1: 二値・多クラス・順序の独立テストの学習曲線。8試行の中央値。Brierはクラス成分の二乗和、RPSは境界数で正規化しています。\n\n\n\n\n\n\n\n\n\n図 48.2: 回帰の将来観測のCRPSと、レベル集合の境界近傍の誤判定率。8試行の中央値。\n\n\n\n表 48.1 と 図 48.2 の追加8件の回帰では、情報量方式のCRPS中央値0.118はランダムの0.163より小さくなりました。レベル集合の境界近傍誤判定率中央値はStraddleの0.289、ランダムの0.333でした。二値のBALDではBrier中央値0.391、ランダムでは0.398でした。図 48.1 の多クラスではランダムの0.644が両取得方式の0.652〜0.654を下回りました。少量データと一つの近似推論設定の結果です。校正後の値もCSVに保存し、学習曲線と最終時点の中央値を区別します。",
-    "crumbs": [
-      "実践と意思決定",
-      "<span class='chapter-number'>48</span>  <span class='chapter-title'>確率モデルと能動学習</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/48-probabilistic-models-and-al.html#章末演習",
-    "href": "chapters/48-probabilistic-models-and-al.html#章末演習",
-    "title": "48  確率モデルと能動学習",
-    "section": "48.6 章末演習",
-    "text": "48.6 章末演習\n\n同じ周辺エントロピーでBALDが0と正になる二つの例を計算してください。\n規格を満たす領域を推定するとき、最大化を目的とした候補と測定すべき候補の違いを挙げてください。\nラベル予算の最後に校正を評価するため、候補プールと校正・評価のデータをどう保存しますか。\n\n\n\n\n\nGotovos, Alkis, Nathalie Casati, Gregory Hitz, と Andreas Krause. 2013年. 「Active Learning for Level Set Estimation」. Proceedings of the Twenty-Third International Joint Conference on Artificial Intelligence, 1344–49. https://ijcai.org/proceedings/2013/202.\n\n\nHoulsby, Neil, Ferenc Huszár, Zoubin Ghahramani, と Máté Lengyel. 2011年. Bayesian Active Learning for Classification and Preference Learning. https://arxiv.org/abs/1112.5745.",
-    "crumbs": [
-      "実践と意思決定",
-      "<span class='chapter-number'>48</span>  <span class='chapter-title'>確率モデルと能動学習</span>"
     ]
   },
   {
@@ -4458,6 +3985,479 @@
     "crumbs": [
       "付録",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>事項索引</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-surrogate.html",
+    "href": "chapters/01-surrogate.html",
+    "title": "1  確率的サロゲートモデル",
+    "section": "",
+    "text": "1.1 どの強度を知りたいか\n学習目標　予測対象を定め、同じ点予測から異なる判断が生まれる理由を、予測分布と損失の式で説明する。ベイズ最適化と能動学習で必要になる予測量を区別する。\n熱処理温度を変えると、材料の強度が変わります。試片を一つ作って測るたびに時間と材料を消費するので、すべての温度を測るのは難しいとします。過去に六つの温度で測った強度があり、次に160 °C付近で試片を作るかを判断します。このように、評価の費用が高い系を、手元の観測から推定できる近似モデルをサロゲートモデルと呼びます。\n測定表で説明変数を温度、応答を強度と決めても、予測対象には選択肢があります。温度を一定にしたときの条件平均を知りたい場合には、測定間の揺れを分離します。次に作る試片が基準を超える確率を知りたい場合には、その揺れも含めます。複数温度で試作する場合、二つの強度が同時に高くなるかどうかも判断材料になります。どの量が必要かで、当てはめるモデルと評価の仕方が変わります。\n本部の測定値は、実験の考え方を確かめるための合成データです。第1巻第4章の六点を、第 4 章 で元の単位のまま再利用します。標準化した入力、潜在強度、観測強度の三つを区別して表に記録しておくと、学習と現場の判定を結び付けやすくなります。",
+    "crumbs": [
+      "数学的基礎とGP回帰",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>確率的サロゲートモデル</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-surrogate.html#どの強度を知りたいか",
+    "href": "chapters/01-surrogate.html#どの強度を知りたいか",
+    "title": "1  確率的サロゲートモデル",
+    "section": "",
+    "text": "表 1.1: 意思決定に必要な予測量の例。\n\n\n\n\n\n\n\n\n\n\n問い\n予測対象\n確認したい量\n\n\n\n\n平均的な強度の高い温度を選びたい\n温度と潜在強度の関係\n事後平均、潜在強度の信用区間\n\n\n次の試片の合否を見積もりたい\n1回の将来測定\n観測の予測分布、基準値を超える確率\n\n\n二温度を同時に試したい\n2点の潜在強度または測定値\n同時分布、双方が基準以上となる確率\n\n\n強度の曲線を少ない測定で知りたい\n入力領域にわたる関数\n測定後に減る不確実性、検証データ上の予測品質",
+    "crumbs": [
+      "数学的基礎とGP回帰",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>確率的サロゲートモデル</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-surrogate.html#sec-index-01-02",
+    "href": "chapters/01-surrogate.html#sec-index-01-02",
+    "title": "1  確率的サロゲートモデル",
+    "section": "1.2 点予測と条件付き分布",
+    "text": "1.2 点予測と条件付き分布\n観測済みの入力と応答を 𝒟=(X,𝒚)\\mathcal D=(X,\\boldsymbol y)、新しい入力を x⋆x_\\star とします。点を返すモデルは ŷ(x⋆)\\widehat y(x_\\star) を計算します。たとえば観測強度の条件付き平均を推定し、二乗損失で評価する使い方です。確率的モデルは、将来観測 Y⋆Y_\\star の条件付き分布 p(y⋆∣x⋆,𝒟)p(y_\\star\\mid x_\\star,\\mathcal D) も表します。密度、累積分布、分位点、平均、分散は同じ分布から取り出せます。\n確率的サロゲートを実装するときも、推論アルゴリズムそのものは決定論的で構いません。既知の係数を使って正規分布の平均と共分散を連立方程式で求める処理は、同じ入力に同じ数値を返します。確率を置く対象は未知量と将来の観測です。逆に、乱数で学習されたモデルの出力が毎回変わる場合も、そのばらつきがどの母集団・どの未知量に対するものかを定めてから予測分布として使います。\n条件付き分布には、集めた観測、観測範囲、モデルの仮定が反映されます。同じ温度でもロットで強度が違う状況でロットIDを使わなければ、その予測がどのロット構成を前提とするか考える必要があります。運用ロットの分布が変われば、学習時と同じ温度でも将来の強度分布が変わることがあります。誤差の見積もりを読む際は、条件に入った情報と、予測で新たに揺らす量を明記します。",
+    "crumbs": [
+      "数学的基礎とGP回帰",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>確率的サロゲートモデル</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-surrogate.html#損失から最適な予測を選ぶ",
+    "href": "chapters/01-surrogate.html#損失から最適な予測を選ぶ",
+    "title": "1  確率的サロゲートモデル",
+    "section": "1.3 損失から最適な予測を選ぶ",
+    "text": "1.3 損失から最適な予測を選ぶ\n将来値を YY、行動を aa、行動後の損失を L(a,Y)L(a,Y) とします。モデルの予測分布に基づく行動は、条件付き期待損失を小さくするものです。\na⋆∈arg⁡mina∈𝒜𝔼[L(a,Y)∣x⋆,𝒟].(1.1)\na^\\star\\in\\arg\\min_{a\\in\\mathcal A}\n\\mathbb E[L(a,Y)\\mid x_\\star,\\mathcal D] .\n \\qquad(1.1)\nL(a,Y)=(Y−a)2L(a,Y)=(Y-a)^2 の場合、μ=𝔼[Y∣x⋆,𝒟]\\mu=\\mathbb E[Y\\mid x_\\star,\\mathcal D] と置くと、Y−a=(Y−μ)+(μ−a)Y-a=(Y-\\mu)+(\\mu-a) です。展開した交差項の期待値はゼロで、期待損失は Var⁡(Y∣x⋆,𝒟)+(μ−a)2\\operatorname{Var}(Y\\mid x_\\star,\\mathcal D)+(\\mu-a)^2 になります。分散が有限なら a=μa=\\mu が最小化します。絶対損失なら中央値が最小化します。連続分布であれば 𝔼|Y−a|\\mathbb E|Y-a| の微分は 2FY(a)−12F_Y(a)-1 で、累積分布 FYF_Y が 1/21/2 となる点が解です。絶対値の損失における平均と中央値の違いは、第 2 章 の正規分布では見えにくいため、裾の非対称な分布でも確かめてください (Murphy 2022年, 決定理論)。\n片側の誤差が高価なときは分位点が現れます。u=Y−au=Y-a とし、Lα(a,Y)=αmax⁡(u,0)+(1−α)max⁡(−u,0)L_\\alpha(a,Y)=\\alpha\\max(u,0)+(1-\\alpha)\\max(-u,0)、0&lt;α&lt;10&lt;\\alpha&lt;1 とします。連続分布では微分が FY(a)−αF_Y(a)-\\alpha になるため、α\\alpha 分位点が最適です。たとえば必要量を過小に見積もることが過大に見積もることより4倍高価なら α=0.8\\alpha=0.8 とします。損失の単位がそろっているか、係数が実際の判断に合うかは予測と別に確認します。",
+    "crumbs": [
+      "数学的基礎とGP回帰",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>確率的サロゲートモデル</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-surrogate.html#同じ平均でも合否が変わる",
+    "href": "chapters/01-surrogate.html#同じ平均でも合否が変わる",
+    "title": "1  確率的サロゲートモデル",
+    "section": "1.4 同じ平均でも合否が変わる",
+    "text": "1.4 同じ平均でも合否が変わる\n次の試片に対する合格基準を c=74c=74 MPaとします。基準未満を採用した損失を CA=4C_\\mathrm A=4、基準以上を見送った損失を CR=1C_\\mathrm R=1、正しい判断の損失を0とします。p=Pr⁡(Y≥c∣x⋆,𝒟)p=\\Pr(Y\\ge c\\mid x_\\star,\\mathcal D) のとき、採用のリスクは CA(1−p)C_\\mathrm A(1-p)、見送りのリスクは CRpC_\\mathrm R p です。前者が後者以下になるのは\np≥CACA+CR=0.8(1.2)\np\\ \\ge\\ \\frac{C_\\mathrm A}{C_\\mathrm A+C_\\mathrm R}=0.8\n \\qquad(1.2)\nです。連続分布の例では境界の一点に確率質量がありません。離散化された測定値では Y=cY=c を合格に含めるかを先に決めます。\n図 1.1 の二つのモデルは平均が76 MPaで共通です。標準偏差が1 MPaのとき合格確率は約0.9772、5 MPaのとき約0.6554です。前者では採用、後者では見送りが期待損失を小さくします。図の網掛けは基準より左の下側確率に対応します。密度の縦軸の高さと、積分した確率を区別してください。費用比や閾値を変えると行動も変わるので、確率モデルの比較と判定ルールの選択を分けて検証できます。\n\n\n\n\n\n\n図 1.1: 平均76 MPaで標準偏差の異なる予測分布。破線と実線で区別し、基準未満の領域を薄く示した。合成設定。\n\n\n\nfrom gp_basics import threshold_action\n\naction = threshold_action(\n    mean=76.0, sd=5.0, threshold=74.0,\n    false_accept_cost=4, false_reject_cost=1,\n)\nprobability, risk_accept, risk_reject, choice = action\nassert 0.655 &lt; probability &lt; 0.656\nassert risk_accept &gt; risk_reject and choice == \"reject\"\nこの小例はモデルを適合する前に予測対象を設計する練習です。たとえば同じ平均・分散でも分布の裾の形が違うと、正規分布の計算で得た合格確率が変わります。運用で閾値近くの判定が重要なら、その領域の保留データで確率と観測頻度を確かめます。応答の単位をMPaからPaに変えると、平均と標準偏差はともに 10610^6 倍です。同じ物理閾値も同時に変えれば合格確率は保たれます。",
+    "crumbs": [
+      "数学的基礎とGP回帰",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>確率的サロゲートモデル</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-surrogate.html#帰納バイアスと簡単な対照",
+    "href": "chapters/01-surrogate.html#帰納バイアスと簡単な対照",
+    "title": "1  確率的サロゲートモデル",
+    "section": "1.5 帰納バイアスと簡単な対照",
+    "text": "1.5 帰納バイアスと簡単な対照\n観測点だけから、観測範囲外の強度の関数は一意に決まりません。入力が近いと平均強度も近い、滑らかな変化と急な切り替わりのどちらが起きやすい、温度以外の処理が強度に作用する。このような仮定は、データの足りない所でモデルがどのように補うかを決める帰納バイアスです。\n最初の比較として、定数平均、直線、滑らかなGPを考えます。定数モデルは温度差を無視した予測を返します。直線回帰は単調な傾向を前提とし、温度域外でもその傾きを延長します。GPでは平均関数と共分散関数の両方を設計し、観測で補正できる範囲を明示できます。柔軟さは、真の変化を拾う可能性と少数点のノイズを追う可能性の両方を増やします。簡単な対照モデルを用意すると、何を加えたときにどの評価が改善したかを確認できます。\nデータ量が少ないと、測定済みの点への適合はモデルの妥当性を判断する根拠として弱くなります。近い温度での補間が目的なら、その用途に近い保留点で平均と予測区間を見ます。未経験の温度域やロットに予測を持ち出すなら、一部の領域やロットを丸ごと保留します。これはモデルが答える質問と、精度を評価する質問を揃えるためです。",
+    "crumbs": [
+      "数学的基礎とGP回帰",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>確率的サロゲートモデル</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-surrogate.html#どの情報で条件付けるか",
+    "href": "chapters/01-surrogate.html#どの情報で条件付けるか",
+    "title": "1  確率的サロゲートモデル",
+    "section": "1.6 どの情報で条件付けるか",
+    "text": "1.6 どの情報で条件付けるか\n同じデータで二つの問いを作ると、モデルの条件がはっきりします。一つ目は「現在の炉と原料ロットで、温度を変えた後の強度」です。このとき炉とロットは固定した条件または既知の共変量です。二つ目は「来月の通常運用で、温度を決めたときに得る強度」です。来月用いるロットが事前には分からなければ、その混合比で予測を平均することになります。両方を p(y∣x)p(y\\mid x) と書いても、xx に保持した変数と、平均化した対象が違います。\n簡単な計算として、温度を固定し、二つのロットでの条件付き平均を72 MPaと78 MPa、各ロット内の標準偏差を2 MPa、来月のロットの使用確率をともに 1/21/2 とします。混合後の平均は75 MPaです。分散はロット内の4 MPa²に、二つの平均のばらつき9 MPa²を加えた13 MPa²になります。ロット内の測定を増やして両方の平均が精確になっても、ロットを選べない運用の揺れは残ります。この例では各ロット内が正規であっても、混合後の分布は二つの正規の混合です。分散を合わせた単一の正規分布が閾値確率まで再現するかは、基準値ごとに検証します。\n合成例で各観測の量を明示できるのと同様に、実データを扱う前には「行ID、温度と単位、既知のロット・測定日、観測強度、測定誤差の由来、保留する分割単位」を記述します。名目温度しか記録していなければ、実際の温度の揺れは入力にも影響します。繰り返した測定が同じ試片を測り直した結果か、独立に作った別試片かで、検証対象は異なります。記録が粗い場合は、どこまで識別できる予測かを明示し、その設定内でモデルを比較します。",
+    "crumbs": [
+      "数学的基礎とGP回帰",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>確率的サロゲートモデル</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-surrogate.html#予測モデルをどう評価するか",
+    "href": "chapters/01-surrogate.html#予測モデルをどう評価するか",
+    "title": "1  確率的サロゲートモデル",
+    "section": "1.7 予測モデルをどう評価するか",
+    "text": "1.7 予測モデルをどう評価するか\n点予測を二乗誤差で評価すると、予測平均が同じ二つのモデルには同じスコアが付きます。採用判断に確率を渡すなら、確率の品質を測る指標も必要です。合否結果を Z∈{0,1}Z\\in\\{0,1\\}、予測確率を pp とすると、Brierスコアは (p−Z)2(p-Z)^2 です。ここでは合格側だけを採点し、クラスごとの二乗を合計する第42章の規約は、同じ二値問題でこの値の2倍になります（セクション 42.3）。ZZ の真の合格確率が p0p_0 なら、期待スコアは p0(1−p0)+(p−p0)2p_0(1-p_0)+(p-p_0)^2 です。本章の二乗損失と同じ展開で、p=p0p=p_0 が最適になります。この評価は幅の広い予測と狭い予測の違いを、実際の合否を通じて評価できます。\n例えば p0=0.65p_0=0.65 の条件で、過去データから常に0.95と予測するモデルと0.66と予測するモデルを比べます。判定閾値を0.5にすれば両者の行動は同じですが、期待Brierスコアの追加分はそれぞれ0.09と0.0001です。確率の質が必要なのは、将来異なる費用比や基準で意思決定する場合にも、同じ予測を再利用するためです。一方、一度の実験だけで二つの確率を比較しても誤差が大きいので、独立な保留集合と用途に合った分割を使います。",
+    "crumbs": [
+      "数学的基礎とGP回帰",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>確率的サロゲートモデル</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-surrogate.html#boと能動学習への入口",
+    "href": "chapters/01-surrogate.html#boと能動学習への入口",
+    "title": "1  確率的サロゲートモデル",
+    "section": "1.8 BOと能動学習への入口",
+    "text": "1.8 BOと能動学習への入口\nベイズ最適化（BO）では、予算を使い切った時点の推薦を改善するために測定を配分します。能動学習では、関数・分類境界・工程窓など、今後の予測や判定に有用な情報を得るために測定を配分します。候補の強度平均が高いことと、観測によって未知の境界が絞れることは別の性質です。どちらの目的を選んでも、取得スコアを計算する前に、どの対象の同時事後が必要かを定義します。複数点の相関を無視した場合の影響は 第 4 章 の同時サンプリングで確認します (Balandat ほか 2020年)。\n章のまとめ　予測したい量と損失を最初に定義すると、点予測、周辺確率、同時分布の使いどころが決まります。予測分布は、データを追加したときの判断を統一的に表す道具です。",
+    "crumbs": [
+      "数学的基礎とGP回帰",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>確率的サロゲートモデル</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-surrogate.html#章末演習",
+    "href": "chapters/01-surrogate.html#章末演習",
+    "title": "1  確率的サロゲートモデル",
+    "section": "1.9 章末演習",
+    "text": "1.9 章末演習\n\n確認。 平均76 MPa・標準偏差5 MPaの例で、見送りの損失 CRC_\\mathrm R を4に変えると何を選びますか。\n操作。 N01で基準を70、76、80 MPaに変え、二つの標準偏差で合格確率を表にしてください。\n発展。 材料強度の評価で、個体の合否と条件平均の合否を判断する二つの場面を作り、どちらの分布を使うか説明してください。\n\n\n\n\n\nBalandat, Maximilian, Brian Karrer, Daniel Jiang, ほか. 2020年. 「BoTorch: A Framework for Efficient Monte-Carlo Bayesian Optimization」. Advances in Neural Information Processing Systems 33: 21524–38. https://proceedings.neurips.cc/paper/2020/hash/f5b1b89d98b7286673128a5fb112cb9a-Abstract.html.\n\n\nMurphy, Kevin P. 2022年. Probabilistic Machine Learning: An Introduction. MIT Press. https://mitpress.mit.edu/9780262046824/probabilistic-machine-learning/.",
+    "crumbs": [
+      "数学的基礎とGP回帰",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>確率的サロゲートモデル</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-gp-regression.html",
+    "href": "chapters/04-gp-regression.html",
+    "title": "4  ガウス過程回帰",
+    "section": "",
+    "text": "4.1 事前分布を二つの見方でつくる\n学習目標　平均関数、カーネル、観測ノイズからGP回帰の同時分布を組み立て、条件付き分布を導く。複数候補の同時サンプル、将来の観測、平均関数による外挿を実装で確認する。\n入力 x∈𝒳x\\in\\mathcal X の既知の特徴を ϕ(x)∈ℝp\\phi(x)\\in\\mathbb R^p とします。w∼𝒩(0,Λ)w\\sim\\mathcal N(0,\\Lambda) のもとで Fx=mf(x)+ϕ(x)𝖳wF_x=m_f(x)+\\phi(x)^\\mathsf T w と定めると、有限点の関数値は同じガウス重みの線形変換です。従って同時ガウスで、共分散は k(x,z)=ϕ(x)𝖳Λϕ(z)k(x,z)=\\phi(x)^\\mathsf T\\Lambda\\phi(z) です。特徴行列を Φ∈ℝn×p\\Phi\\in\\mathbb R^{n\\times p} とすれば、関数値共分散は ΦΛΦ𝖳\\Phi\\Lambda\\Phi^\\mathsf T です。これがベイズ線形回帰からの重み空間の見方です。\n関数空間の見方では、mfm_f と共分散関数 kθk_\\theta で直接、任意の有限入力列 X=(x1,…,xn)X=(x_1,\\ldots,x_n) に\nFX∼𝒩(mf(X),KXX),(KXX)ij=kθ(xi,xj)(4.1)\nF_X\\sim\\mathcal N\\bigl(m_f(X),K_{XX}\\bigr),\\qquad\n(K_{XX})_{ij}=k_\\theta(x_i,x_j)\n \\qquad(4.1)\nを与えます。平均の成分と共分散ブロックは入力順に並べます。入力の組ごとにカーネルを評価した K=[kθ(xi,xj)]i,j=1nK=[k_\\theta(x_i,x_j)]_{i,j=1}^n をGram行列と呼びます。全ての有限入力列で、任意の係数 a∈ℝna\\in\\mathbb R^n に対し a𝖳Ka≥0a^{\\mathsf T}Ka\\ge0 となることが、カーネルに求める半正定値性（PSD）です（セクション 7.1）。kθk_\\theta が対称でこの条件を満たせば、並べ替えと周辺化が同じカーネルによる分布と一致します。これをガウス過程 F∼𝒢𝒫(mf,kθ)F\\sim\\mathcal{GP}(m_f,k_\\theta) と呼びます。ベイズ線形回帰のカーネルも使えますし、有限個の特徴で表し切れない共分散関数も直接使えます (Rasmussen と Williams 2006年, 第2章)。\n一つの例はRBFカーネルです。入力距離をユークリッド距離とすると\nkθ(x,z)=sf2exp⁡(−‖x−z‖22ℓ2).(4.2)\nk_\\theta(x,z)\n=s_f^2\\exp\\!\\left(-\\frac{\\lVert x-z\\rVert^2}{2\\ell^2}\\right).\n \\qquad(4.2)\nℓ\\ell は長さ尺度で入力と同じ単位、sfs_f は信号標準偏差で応答と同じ単位です。k(x,x)=sf2k(x,x)=s_f^2 が事前分散です。温度を x=(T−140)/40x=(T-140)/40 に変換するなら、ℓ=0.22\\ell=0.22 は元の温度尺度で8.8 °Cに相当します。この例のカーネルの妥当性や、観測を入れる前に滑らかさをどう選ぶかは第II部で掘り下げます。",
+    "crumbs": [
+      "数学的基礎とGP回帰",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>ガウス過程回帰</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-gp-regression.html#sec-index-04-02",
+    "href": "chapters/04-gp-regression.html#sec-index-04-02",
+    "title": "4  ガウス過程回帰",
+    "section": "4.2 潜在値と観測値を同じ行列に入れる",
+    "text": "4.2 潜在値と観測値を同じ行列に入れる\nX∈ℝn×dX\\in\\mathbb R^{n\\times d} を学習入力、𝒚∈ℝn\\boldsymbol y\\in\\mathbb R^n を観測値、X⋆∈ℝn⋆×dX_\\star\\in\\mathbb R^{n_\\star\\times d} を予測入力とします。以下ではハイパーパラメータは固定し、観測は Y=FX+εY=F_X+\\varepsilon、ε∼𝒩(0,R)\\varepsilon\\sim\\mathcal N(0,R) は FF と独立とします。同分散・独立なら R=τ2InR=\\tau^2 I_n、既知の異なる観測分散なら R=diag⁡(τ12,…,τn2)R=\\operatorname{diag}(\\tau_1^2,\\ldots,\\tau_n^2) です。以下の導出自体は適切な既知の RR で成立します。\n(YF⋆)∼𝒩((mf(X)mf(X⋆)),(CyKX⋆K⋆XK⋆⋆)),Cy=KXX+R.(4.3)\n\\begin{pmatrix}Y\\\\ F_\\star\\end{pmatrix}\n\\sim\\mathcal N\\!\\left(\n\\begin{pmatrix}m_f(X)\\\\m_f(X_\\star)\\end{pmatrix},\n\\begin{pmatrix}\n C_y & K_{X\\star}\\\\\n K_{\\star X} & K_{\\star\\star}\n\\end{pmatrix}\\right),\n\\qquad C_y=K_{XX}+R .\n \\qquad(4.3)\nRR が観測ブロックだけに加わるのは、予測対象が潜在値 F⋆F_\\star で、訓練誤差がこれと独立だからです。KX⋆K_{X\\star} は n×n⋆n\\times n_\\star、K⋆X=KX⋆𝖳K_{\\star X}=K_{X\\star}^\\mathsf T です。CyC_y がSPDと仮定し、式 2.3 の A=YA=Y、B=F⋆B=F_\\star に当てはめます。\nμ⋆=mf(X⋆)+K⋆XCy−1{𝒚−mf(X)},Σ⋆=K⋆⋆−K⋆XCy−1KX⋆.(4.4)\n\\begin{aligned}\n\\mu_\\star&=m_f(X_\\star)+K_{\\star X} C_y^{-1}\\{\\boldsymbol y-m_f(X)\\},\\\\\n\\Sigma_\\star&=K_{\\star\\star}-K_{\\star X}C_y^{-1}K_{X\\star}.\n\\end{aligned}\n \\qquad(4.4)\n事後平均は、事前平均に観測残差の重み付き和を足した形です。重みは K⋆XK_{\\star X} と CyC_y の両方に依存します。近くに複数の観測があれば情報が重複するため、重みを単純にカーネル値の比にする必要はありません。右辺の減算は、固定したモデルのもとで観測により取り除かれた共分散を表します。行列として K⋆⋆−Σ⋆K_{\\star\\star}-\\Sigma_\\star はPSDです。ただし、再学習で θ\\theta を更新した二つのモデル間には、同じ大小関係をそのまま当てはめられません。\n新しい観測 Y⋆=F⋆+ε⋆Y_\\star=F_\\star+\\varepsilon_\\star に独立な正規ノイズを加え、その共分散を R⋆R_\\star とすれば、予測平均は μ⋆\\mu_\\star、予測共分散は Σ⋆+R⋆\\Sigma_\\star+R_\\star です。共通の計測誤差が学習と予測をまたぐ場合、式 4.3 の交差ブロック自体が変わるため、将来観測だけに R⋆R_\\star を足す式の前提を見直します。",
+    "crumbs": [
+      "数学的基礎とGP回帰",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>ガウス過程回帰</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-gp-regression.html#第1巻の小例を検算する",
+    "href": "chapters/04-gp-regression.html#第1巻の小例を検算する",
+    "title": "4  ガウス過程回帰",
+    "section": "4.3 第1巻の小例を検算する",
+    "text": "4.3 第1巻の小例を検算する\n第1巻第4章の無次元の例で X=(0,1)X=(0,1)、𝒚=(1,−0.5)𝖳\\boldsymbol y=(1,-0.5)^\\mathsf T、X⋆=(0.25,0.75)X_\\star=(0.25,0.75)、mf=0m_f=0、ℓ=0.5\\ell=0.5、sf2=1s_f^2=1、τ2=0.1\\tau^2=0.1 とします。CyC_y の対角は1.1、非対角は e−2e^{-2} です。例えば KX⋆K_{X\\star} の第1行は (e−0.125,e−1.125)(e^{-0.125},e^{-1.125}) になります。式の2本の連立方程式を解くと、次の値になります。\nμ⋆≃(0.6780−0.1894),Σ⋆≃(0.24890.17800.17800.2489).(4.5)\n\\mu_\\star\\simeq\\begin{pmatrix}0.6780\\\\-0.1894\\end{pmatrix},\\qquad\n\\Sigma_\\star\\simeq\n\\begin{pmatrix}\n0.2489&0.1780\\\\\n0.1780&0.2489\n\\end{pmatrix}.\n \\qquad(4.5)\n対角成分の平方根は潜在標準偏差です。二点の周辺分布だけを別々にサンプリングすると非対角成分が落ち、差 F0.25−F0.75F_{0.25}-F_{0.75} の分散を約0.498と見積もります。同時事後では約0.142です。平均が同じでも、二候補の比較と差の分布が変わります。\n\n\n\n\n\n\n図 4.1: 二候補のサンプル。両パネルで周辺平均と分散は同じ設定。左は共分散を保ち、右は独立を仮定している。\n\n\n\n各点の95%区間は周辺分位点から計算できます。二点がともに個別の95%区間に入る確率は同時分布で決まり、95%に固定されません。区間の集合を関数全体の信用帯として使うなら、評価したい点集合または領域と、同時被覆の構成を定めます。",
+    "crumbs": [
+      "数学的基礎とGP回帰",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>ガウス過程回帰</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-gp-regression.html#sec-index-04-04",
+    "href": "chapters/04-gp-regression.html#sec-index-04-04",
+    "title": "4  ガウス過程回帰",
+    "section": "4.4 元の単位で、平均と区間と外挿を比較する",
+    "text": "4.4 元の単位で、平均と区間と外挿を比較する\n第1巻の六つの処理温度で、実験教材に保存されていた合成観測値を使います。応答のMPa尺度は維持します。比較用に ℓ=0.22\\ell=0.22、sf=10s_f=10 MPa、τ=2\\tau=2 MPaを固定し、定数平均 72.572.5 MPaと線形平均 70+5x70+5x MPaを用います。線形平均は外挿時の仮定を調べる教材用の選択です。\n\n\n\n表 4.1: 第1巻第4章の合成材料データ。丸め前の値で計算する。\n\n\n\n\n\n正規化温度 xx\n元の温度 [°C]\n合成観測 [MPa]\n\n\n\n\n0.05\n142.0\n77.925\n\n\n0.25\n150.0\n83.063\n\n\n0.43\n157.2\n80.243\n\n\n0.62\n164.8\n65.729\n\n\n0.86\n174.4\n62.272\n\n\n0.96\n178.4\n74.108\n\n\n\n\n\n\n\n\n\n表 4.2: 単一出力・バッチ次元を持たない場合の数式とAPIの対応。\n\n\n\n\n\n\n\n\n\n\n変数\n数式での形状\nPythonの例\n\n\n\n\n学習入力 XX\nn×dn\\times d\nNumPy、GPyTorch、BoTorchとも本例では [6, 1]\n\n\n観測値 𝒚\\boldsymbol y\n長さ nn\nNumPy、GPyTorchは [6]、BoTorchの train_Y は [6, 1]\n\n\n予測平均 μ⋆\\mu_\\star\n長さ n⋆n_\\star\nBoTorchの単一出力の posterior.mean は [n_star, 1]\n\n\n予測共分散 Σ⋆\\Sigma_\\star\nn⋆×n⋆n_\\star\\times n_\\star\n多変量正規分布オブジェクトの covariance_matrix\n\n\n\n\n\n\nimport numpy as np\nfrom examples import (\n    MATERIAL_X, MATERIAL_Y, linear_material_mean, material_kernel,\n)\nfrom gp_basics import predict_gp\n\nquery = np.array([[0.24], [0.50], [0.81]])\nprediction = predict_gp(\n    MATERIAL_X, MATERIAL_Y, query, material_kernel,\n    linear_material_mean, train_noise_var=4.0,\n    query_noise_var=np.array([4.0, 9.0, 4.0]),\n)\nnp.testing.assert_allclose(\n    prediction.observation_cov - prediction.latent_cov,\n    np.diag([4.0, 9.0, 4.0]),\n)\n図 4.2 の上段では、将来観測の予測区間が潜在強度の信用区間より広くなります。外側の幅は、固定したモデルが仮定した観測分散に基づきます。下段では観測範囲を離れるに従い、二つの予測がそれぞれの事前平均に近付こうとします。RBFの交差共分散が離れた入力で小さくなるからです。実際の温度域の外に描いた曲線は、モデルの外挿挙動を示します。外側で合成の潜在真値を描いていないのは、外挿性能をこの図だけで評価できないためです。事前平均が異なるとどこで予測が分かれるかを確認し、根拠が弱い外挿は別の試験で検証します。\n\n\n\n\n\n\n図 4.2: 上は合成材料データでの潜在信用区間と将来観測の予測区間。下は定数平均と線形平均での外挿。縦の鎖線は140–180 °Cの教材上の検討範囲。",
+    "crumbs": [
+      "数学的基礎とGP回帰",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>ガウス過程回帰</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-gp-regression.html#新しい一件が予測をどう変えるか",
+    "href": "chapters/04-gp-regression.html#新しい一件が予測をどう変えるか",
+    "title": "4  ガウス過程回帰",
+    "section": "4.5 新しい一件が予測をどう変えるか",
+    "text": "4.5 新しい一件が予測をどう変えるか\n最初の学習データを条件に、ある温度の次の観測 YaY_a と、予測したい入力集合での潜在値 F⋆F_\\star の同時事後を考えます。y‾a=𝔼[Ya∣𝒟]\\bar y_a=\\mathbb E[Y_a\\mid\\mathcal D]、va=Var⁡(Ya∣𝒟)&gt;0v_a=\\operatorname{Var}(Y_a\\mid\\mathcal D)&gt;0、ca=Cov⁡(F⋆,Ya∣𝒟)c_a=\\operatorname{Cov}(F_\\star,Y_a\\mid\\mathcal D) とします。実際に yay_a が得られた後の更新は、第 2 章 の条件付けをもう一度使うと\nμ⋆new=μ⋆+caya−y‾ava,Σ⋆new=Σ⋆−caca𝖳va.(4.6)\n\\begin{aligned}\n\\mu_\\star^\\mathrm{new}&=\\mu_\\star+c_a\\frac{y_a-\\bar y_a}{v_a},\\\\\n\\Sigma_\\star^\\mathrm{new}&=\\Sigma_\\star-\\frac{c_a c_a^\\mathsf T}{v_a}.\n\\end{aligned}\n \\qquad(4.6)\nになります。cac_a の符号と大きさは、残差 ya−y‾ay_a-\\bar y_a が予測の各成分へ伝わる向きと重みを表します。更新で減るのは行列として高々階数1です。平均の補正は実際の測定値に依存しますが、共分散の補正は測定値を見る前に計算できます。標準偏差の小さい測定ほど同じ交差共分散に対して情報が多く、将来測定のノイズが大きいと vav_a が増えて縮小量は減ります。ハイパーパラメータを測定後に更新する場合は、これは固定設定内の部分に対応します。\nこの性質から、「次に観測してどこを詳しく知りたいか」を予測対象に入れた観測計画を考えられます。候補点の分散が大きくても、関心のある領域との交差共分散が小さければ、その領域の誤差はあまり減りません。既存点の近くでも将来観測の誤差を減らせる条件なら、どの点を反復するかを検討できます。本章は固定設定の計算までを扱い、実際の候補選択の比較は後の部で行います。",
+    "crumbs": [
+      "数学的基礎とGP回帰",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>ガウス過程回帰</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-gp-regression.html#重み空間に戻って検算する",
+    "href": "chapters/04-gp-regression.html#重み空間に戻って検算する",
+    "title": "4  ガウス過程回帰",
+    "section": "4.6 重み空間に戻って検算する",
+    "text": "4.6 重み空間に戻って検算する\n有限特徴の例で観測ノイズ RR と重み共分散 Λ\\Lambda がSPDなら、ww の事後の精度行列は Λ−1+Φ𝖳R−1Φ\\Lambda^{-1}+\\Phi^\\mathsf TR^{-1}\\Phi です。観測残差 r=𝒚−mf(X)r=\\boldsymbol y-m_f(X) を使うと、事後平均はこの精度の逆を Φ𝖳R−1r\\Phi^\\mathsf TR^{-1}r に作用させたものです。対して関数空間で先に観測の共分散 Cy=R+ΦΛΦ𝖳C_y=R+\\Phi\\Lambda\\Phi^\\mathsf T を求めれば、重みの平均への補正は ΛΦ𝖳Cy−1r\\Lambda\\Phi^\\mathsf TC_y^{-1}r です。後者に精度行列を左から掛けると Φ𝖳R−1r\\Phi^\\mathsf TR^{-1}r が得られ、両式が同じであることを確かめられます。予測点で特徴を評価し事後の重みを通せば、式 4.4 の予測と一致します。\n特徴が少数で観測件数が大きいときは、重み空間の方が小さい連立を解けます。カーネルを直接定めるモデルでは、次元 pp の有限特徴がそもそも得られない場合があります。近似特徴を使って計算量を落とす場合は、どの共分散と予測がどの程度変わったかを確認します。",
+    "crumbs": [
+      "数学的基礎とGP回帰",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>ガウス過程回帰</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-gp-regression.html#ライブラリと比較して契約を確かめる",
+    "href": "chapters/04-gp-regression.html#ライブラリと比較して契約を確かめる",
+    "title": "4  ガウス過程回帰",
+    "section": "4.7 ライブラリと比較して契約を確かめる",
+    "text": "4.7 ライブラリと比較して契約を確かめる\n参照Notebook N02では、同じカーネル・平均・観測分散でGPyTorchの ExactGP と照合します。評価モードのモデルに入力して潜在分布を得た後、尤度に将来の測定分散を明示して観測分布を作ります。BoTorchでは固定ノイズの SingleTaskGP を使い、平均・カーネルを明示して変換を外し、posterior の observation_noise に将来の測定分散を渡します。暗黙の標準化、デフォルトの事前分布、ノイズの扱いが違えば、同じクラス名でも演算を直接比較できません。標準ライブラリと最小実装の対応は、利用版の公開APIと実行で確認します (Gardner ほか 2018年; Balandat ほか 2020年)。\n\n\n\n表 4.3: ライブラリで同じ予測対象を取り出すときの対応。\n\n\n\n\n\n\n\n\n\n\n作業\nNumPyとSciPy\nGPyTorchまたはBoTorch\n\n\n\n\n固定モデルを構築\n平均、RBF、測定分散を指定\nExactGP または SingleTaskGP に同じ設定\n\n\n複数点の潜在値を予測\n平均と共分散を構成\n評価モードのモデル、または posterior\n\n\n将来の測定を予測\n潜在共分散に R⋆R_\\star を加える\n尤度に将来ノイズ、または observation_noise を渡す\n\n\n同時軌跡を引く\n多変量正規から一括抽出\n同じ事後の rsample\n\n\n\n\n\n\n密な直接法では nn 点の学習共分散を保持し、SPDならCholesky分解できます。同じ学習行列の分解を用いて複数予測点へ展開できます。必要な計算とメモリは 第 6 章 で数え、固定値を学習する方法は 第 5 章 で説明します。\n章のまとめ　GP回帰は観測と未知の潜在値の同時ガウス分布を作り、観測で条件付けます。共分散の非対角要素には候補間の依存が残り、将来測定の予測には観測モデルを組み合わせます。",
+    "crumbs": [
+      "数学的基礎とGP回帰",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>ガウス過程回帰</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-gp-regression.html#章末演習",
+    "href": "chapters/04-gp-regression.html#章末演習",
+    "title": "4  ガウス過程回帰",
+    "section": "4.8 章末演習",
+    "text": "4.8 章末演習\n\n確認。 式 4.5 の二点をそれぞれ分散0.1の独立ノイズで再測定する場合、二観測の差の分散を求めてください。\n操作。 N02で予測点を一つ重複させます。潜在値と独立な将来観測で、二つの出力の差を比較してください。\n発展。 トレンドが物理的に飽和すると考える場合、どのような平均関数と検証点を用意すべきか提案してください。\n\n\n\n\n\nBalandat, Maximilian, Brian Karrer, Daniel Jiang, ほか. 2020年. 「BoTorch: A Framework for Efficient Monte-Carlo Bayesian Optimization」. Advances in Neural Information Processing Systems 33: 21524–38. https://proceedings.neurips.cc/paper/2020/hash/f5b1b89d98b7286673128a5fb112cb9a-Abstract.html.\n\n\nGardner, Jacob R., Geoff Pleiss, David Bindel, Kilian Q. Weinberger, と Andrew Gordon Wilson. 2018年. 「GPyTorch: Blackbox Matrix-Matrix Gaussian Process Inference with GPU Acceleration」. Advances in Neural Information Processing Systems 31. https://proceedings.neurips.cc/paper_files/paper/2018/hash/27e8e17134dd7083b050476733207ea1-Abstract.html.\n\n\nRasmussen, Carl Edward, と Christopher K. I. Williams. 2006年. Gaussian Processes for Machine Learning. MIT Press. https://gaussianprocess.org/gpml/chapters/.",
+    "crumbs": [
+      "数学的基礎とGP回帰",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>ガウス過程回帰</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-kernel-composition.html",
+    "href": "chapters/09-kernel-composition.html",
+    "title": "9  カーネルの合成と成分分解",
+    "section": "",
+    "text": "9.1 温度と添加量の影響を分ける\n学習目標　和・積・和と積の組合せが何を仮定するかを説明する。全体の観測から、成分の事後平均・分散・交差共分散を計算し、識別できる範囲を判断する。\n温度と添加量が強度に影響するとします。両入力の効果を別々の曲線の和で表すなら、温度を変更したときの強度差は添加量に依存しません。逆に添加量が増えると強度の温度依存が逆転する場合は、加法だけで表すのは難しくなります。ここでは平均関数を固定し、どこでどれくらい関数が変わり得るかを共分散で表します。\n入力 x=(x(1),x(2))x=(x^{(1)},x^{(2)}) の各成分を見るカーネルを k1,k2k_1,k_2 とします。互いに独立なゼロ平均GP f1,f2f_1,f_2 を置き、\nf(x)=f1(x(1))+f2(x(2)),kadd(x,z)=k1(x(1),z(1))+k2(x(2),z(2))(9.1)\nf(x)=f_1(x^{(1)})+f_2(x^{(2)}),\\qquad\nk_{\\mathrm{add}}(x,z)=k_1(x^{(1)},z^{(1)})+k_2(x^{(2)},z^{(2)})\n \\qquad(9.1)\nとすると、有限点で独立なガウスベクトルを足すので、ff もGPです。一方、積カーネルでは k12=k1k2k_{12}=k_1 k_2 を直接共分散として用います。定常で kjk_j を相関で規格化すると、一方の入力に大きな違いがあるだけで積の値が小さくなり、共通の影響を受ける範囲が狭まります。正半定値性は第7章のSchur積定理または特徴のテンソル積で確認できます (Duvenaud ほか 2011年)。\n独立なGP f1,f2f_1,f_2 の値をそのまま掛けたランダム関数は、ゼロ平均の場合に積カーネルを共分散に持ちます。ただし一点で独立な正規変数の積は一般に正規分布になりません。GPの積カーネルは、共分散を k1k2k_1 k_2 にしたガウス過程を定義する操作です。値を掛けた生成モデルと同じ分布にするには別の仮定が必要です。",
+    "crumbs": [
+      "カーネル理論とモデル設計",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>カーネルの合成と成分分解</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-kernel-composition.html#sec-index-09-02",
+    "href": "chapters/09-kernel-composition.html#sec-index-09-02",
+    "title": "9  カーネルの合成と成分分解",
+    "section": "9.2 合成した事前分布を読む",
+    "text": "9.2 合成した事前分布を読む\n例えば k=k1+k2+γk1k2k=k_1+k_2+\\gamma k_1k_2、γ≥0\\gamma\\ge0 とすれば、主効果と交互作用を持つモデルになります。k1,k2k_1,k_2 が相関であれば、係数に応答分散の単位を持たせます。すでに応答の共分散としてスケーリングされた k1,k2k_1,k_2 を使う場合、積の単位は応答の4乗です。積を正規化してから独立した信号分散を掛けると、主効果と交互作用の振幅を比較しやすくなります。\n\n\n\n表 9.1: 代表的な合成と、その仮定の確認方法。\n\n\n\n\n\n\n\n\n\n\n構成\n帰納バイアス\n検証する条件\n\n\n\n\nk1+k2k_1+k_2\n一方の効果は他方の水準によらない\n変数を独立に動かしたときの差\n\n\nk1k2k_1k_2\n両方の入力の一致に相関が依存する\n学習していない組合せでの予測\n\n\nk1+k2+γk12k_1+k_2+\\gamma k_{12}\n主効果に交互作用を加えられる\n追加の分散を同定できる観測配置\n\n\n線形＋周期＋短尺度Matérn\nトレンド、周期、局所変動を共存させる\n十分な周期数、高密度部分、測定ノイズとの区別",
+    "crumbs": [
+      "カーネル理論とモデル設計",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>カーネルの合成と成分分解</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-kernel-composition.html#sec-index-09-03",
+    "href": "chapters/09-kernel-composition.html#sec-index-09-03",
+    "title": "9  カーネルの合成と成分分解",
+    "section": "9.3 和を観測した後の事後成分",
+    "text": "9.3 和を観測した後の事後成分\n成分を同じ XX で評価し、Y=f1(X)+f2(X)+εY=f_1(X)+f_2(X)+\\varepsilon を観測します。ε\\varepsilon は独立で共分散 RR。事前で成分は独立なので Cy=K1(X,X)+K2(X,X)+RC_y=K_1(X,X)+K_2(X,X)+R です。予測点で成分 ii と観測との交差共分散は Ki(X⋆,X)K_i(X_\\star,X)。従って、第2章のブロック条件付けを適用すると\n𝔼[fi(X⋆)∣𝒚]=Ki(X⋆,X)Cy−1𝒚,Cov⁡(fi(X⋆),fj(X⋆)∣𝒚)=𝟏(i=j)Ki(X⋆,X⋆)−Ki(X⋆,X)Cy−1Kj(X,X⋆).(9.2)\n\\begin{aligned}\n\\mathbb E[f_i(X_\\star)\\mid \\boldsymbol y]\n &=K_i(X_\\star,X)C_y^{-1}\\boldsymbol y,\\\\\n\\operatorname{Cov}(f_i(X_\\star),f_j(X_\\star)\\mid\\boldsymbol y)\n &=\\mathbf1(i=j)K_i(X_\\star,X_\\star)\\\\\n &\\quad-K_i(X_\\star,X)C_y^{-1}K_j(X,X_\\star).\n\\end{aligned}\n \\qquad(9.2)\ni≠ji\\ne j でも一般に右辺は0になりません。例えばある条件で「合計は高い」と分かると、一方を大きく見積もる代わりに他方を小さく見積もる関係が生じます。共分散の符号や大きさは成分と評価位置に依存します。和の事後分散は、対角ブロックを足すだけでなく、両方の交差ブロックを含めて計算します。\n一変量の手計算で f1,f2f_1,f_2 がともに分散1、観測ノイズ分散が0.25なら、Cy=2.25C_y=2.25、各成分の事後分散は 1−1/2.25=5/91-1/2.25=5/9、交差共分散は −1/2.25=−4/9-1/2.25=-4/9。和の事後分散は 2/92/9 です。成分分散だけ足すと 10/910/9 となり、全体の不確実性を大きく見積もります。\n\n\n\n\n\n\n図 9.1: 左は第2入力を0.43に固定したときの成分の事後平均と周辺95%信用区間。右は交差共分散を含む和の分散と成分分散の単純和。合成データ、seed 2026。\n\n\n\nimport numpy as np\nfrom kernel_experiments import component_example\n\n_, _, query, means, blocks, total = component_example()\nassert means.shape == (2, len(query))\nnp.testing.assert_allclose(means.sum(axis=0), total.mean, atol=1e-10)\nnp.testing.assert_allclose(\n    blocks.sum(axis=(0, 1)), total.latent_cov, atol=1e-10,\n)",
+    "crumbs": [
+      "カーネル理論とモデル設計",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>カーネルの合成と成分分解</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-kernel-composition.html#sec-index-09-04",
+    "href": "chapters/09-kernel-composition.html#sec-index-09-04",
+    "title": "9  カーネルの合成と成分分解",
+    "section": "9.4 識別性と中心化",
+    "text": "9.4 識別性と中心化\n二つの成分に似た長さ尺度や定数項があり、いつも同じ組合せの入力だけを測ると、全体の予測が合ってもどちらの成分が原因かは絞れません。f1f_1 に定数を足して f2f_2 から同じ定数を引くと、和は変わりません。成分を解釈したい場合は、平均関数に切片を置き、各成分について参照分布 μj\\mu_j での平均を0にする方法があります。\n特徴写像を ϕ̃(x)=ϕ(x)−∫ϕ(u)dμ(u)\\widetilde\\phi(x)=\\phi(x)-\\int\\phi(u)d\\mu(u) と中心化すれば、対応するカーネルは\nk̃(x,z)=k(x,z)−∫k(x,u)dμ(u)−∫k(v,z)dμ(v)+∬k(v,u)dμ(v)dμ(u).(9.3)\n\\begin{aligned}\n\\tilde k(x,z)=k(x,z)\n  &-\\int k(x,u)\\,d\\mu(u)-\\int k(v,z)\\,d\\mu(v)\\\\\n  &+\\iint k(v,u)\\,d\\mu(v)\\,d\\mu(u).\n\\end{aligned}\n \\qquad(9.3)\n有限の積分と適切な特徴平均を仮定すると、新しい特徴の内積なのでPSDを保ちます。何を中心とするかは μ\\mu の選択で変わります。訓練標本を参照にする場合は、訓練・保留で同じ中心を使います。入力が強く相関している場合、成分の平均を0にしても十分に識別できるとは限りません。加法モデルの成分を他の変数を操作した因果効果と解釈するには別の設計が必要です。",
+    "crumbs": [
+      "カーネル理論とモデル設計",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>カーネルの合成と成分分解</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-kernel-composition.html#sec-index-09-05",
+    "href": "chapters/09-kernel-composition.html#sec-index-09-05",
+    "title": "9  カーネルの合成と成分分解",
+    "section": "9.5 加法と交互作用を実験で見分ける",
+    "text": "9.5 加法と交互作用を実験で見分ける\nE02では、二入力の合成応答を和または積で作ります。各シードで40点を学習し、同じ観測・ノイズ・入力配置でカーネルを比較します。領域内は設計の範囲で評価する格子。第1入力軸の端を保留した外挿域も別に評価します。ハイパーパラメータは事前に定め、各モデルの最適化による効果は入りません。RMSEは既知の潜在真値に対して、NLPD・CRPS・被覆率・幅は独立に生成した将来観測を対象に計算します。各値は20シードの中央値です。\nRMSE（二乗平均平方根誤差）は点予測が潜在真値からどれだけ外れるかを、応答と同じ単位で測ります（セクション 41.2）。NLPD（負の対数予測密度）は実際に出た観測に割り当てた予測密度を採点し、CRPS（連続順位確率スコア）は予測の累積分布関数と観測位置で跳ぶ階段関数の差の二乗を積分します（セクション 41.3）。この表では三指標とも小さいほど良い値です。\n\n\n\n表 9.2: 領域内の20シードの中央値。全設定と四分位範囲は実験結果に収録。\n\n\n\n\n\n生成条件\nモデル\nRMSE\nNLPD\nCRPS\n被覆率\n幅\n\n\n\n\n加法\nMatérn\n0.196\n0.121\n0.140\n100.0%\n1.600\n\n\n加法\n和\n0.095\n-0.418\n0.089\n95.7%\n0.675\n\n\n加法\n積\n0.151\n0.055\n0.130\n100.0%\n1.494\n\n\n加法\n和＋積\n0.125\n-0.013\n0.119\n100.0%\n1.376\n\n\n交互作用\nMatérn\n0.215\n0.111\n0.145\n100.0%\n1.600\n\n\n交互作用\n和\n0.655\n6.498\n0.421\n45.1%\n0.675\n\n\n交互作用\n積\n0.154\n0.055\n0.129\n100.0%\n1.494\n\n\n交互作用\n和＋積\n0.190\n0.022\n0.132\n100.0%\n1.376\n\n\n\n\n\n\n領域内で、加法データでは和がRMSE約0.095、Matérnが約0.196でした。交互作用データでは積のRMSEが約0.154で、和は約0.655。さらに和の観測区間は狭く、交互作用データでの被覆率は約45%でした。この条件では「予測幅が小さい」ことが「精確に予測できる」ことにつながっていません。和と積を同時に入れると曲線は柔軟になりますが、二つの生成条件で常に指標が改善するわけではありません。予測の目的と観測数に応じて、単純なモデルを対照として残します。\n章のまとめ　和は独立な潜在成分を重ねる仮定、積は複数の条件に同時に依存する共分散です。成分の事後を読むときは、和を観測したことで生じる交差共分散と、観測配置による識別の限界を確認します。",
+    "crumbs": [
+      "カーネル理論とモデル設計",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>カーネルの合成と成分分解</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-kernel-composition.html#章末演習",
+    "href": "chapters/09-kernel-composition.html#章末演習",
+    "title": "9  カーネルの合成と成分分解",
+    "section": "9.6 章末演習",
+    "text": "9.6 章末演習\n\n確認。 二つの独立成分が分散2と1、ノイズ分散1のとき、和を1回観測した後の成分の交差共分散を求めてください。\n操作。 N05で学習ノイズを変え、成分の分散と和の分散の差を調べてください。\n発展。 x(2)x^{(2)} が増えると x(1)x^{(1)} の傾きが逆転する合成関数を作り、和・積・和＋積のどの仮定が合うか説明してください。\n\n\n\n\n\nDuvenaud, David K., Hannes Nickisch, と Carl Edward Rasmussen. 2011年. 「Additive Gaussian Processes」. Advances in Neural Information Processing Systems 24. https://papers.neurips.cc/paper_files/paper/2011/hash/4c5bde74a8f110656874902f07378009-Abstract.html.",
+    "crumbs": [
+      "カーネル理論とモデル設計",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>カーネルの合成と成分分解</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/41-regression-and-distribution-evaluation.html",
+    "href": "chapters/41-regression-and-distribution-evaluation.html",
+    "title": "41  回帰と予測分布の評価",
+    "section": "",
+    "text": "41.1 最初に予測対象を決める\n学習目標　点予測、予測密度、予測区間の使い道に合わせて評価指標を選びます。PITと残差から確率のずれを診断し、外挿性能と計算時間を記録します。\n材料強度の予測に、次回の測定値 Y*Y_* と、測定誤差を除いた潜在の強度 f*f_* があります。既存の観測記録で区間を評価するなら、通常は測定のばらつきを含む Y*Y_* の区間が対象です。合成実験では真の f*f_* に対する予測中心の誤差を別に調べられます。何を対象とした数値か判断できるように、表に明示します。\n観測法や損失も指標を左右します。二乗損失を最小にする予測は条件付き平均、絶対損失なら条件付き中央値です。例えば合格下限の判定や不良見逃し対策が目的なら、条件付き下側確率を別に評価します。",
+    "crumbs": [
+      "モデル評価・診断・選択",
+      "<span class='chapter-number'>41</span>  <span class='chapter-title'>回帰と予測分布の評価</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/41-regression-and-distribution-evaluation.html#sec-index-41-02",
+    "href": "chapters/41-regression-and-distribution-evaluation.html#sec-index-41-02",
+    "title": "41  回帰と予測分布の評価",
+    "section": "41.2 点予測の指標と単位",
+    "text": "41.2 点予測の指標と単位\n評価 nn 件の残差を ei=yi−ŷie_i=y_i-\\hat y_i とし、代表的な指標を\nMAE⁡=1n∑i=1n|ei|,RMSE⁡=1n∑i=1nei2(41.1)\n \\operatorname{MAE}=\\frac1n\\sum_{i=1}^n|e_i|,\\qquad\n \\operatorname{RMSE}=\\sqrt{\\frac1n\\sum_{i=1}^ne_i^2}\n \\qquad(41.1)\nと定義します。どちらも応答と同じ単位です。大きな誤差数件で結論が動く用途ではRMSEの変動が大きくなります。MAEは外れ値を無視する指標ではなく、二乗による強調がありません。ロットごとに測定数が違う場合は、観測行に等重みを置いた集計と、ロットごとに平均した値へ等重みを置く集計で対象が変わります。\n評価集合の平均 y‾\\bar y を使う決定係数は R2=1−∑iei2/∑i(yi−y‾)2R^2=1-\\sum_i e_i^2/\\sum_i(y_i-\\bar y)^2 です。評価集合で定数予測 y‾\\bar y より誤差が大きければ負になります。評価集合の平均は現場で予め利用できる予測器ではないので、訓練平均を使う対照も用意します。評価ラベルが一定のとき分母が0で定義できません。小さいfoldごとのR2R^2の平均と、全予測をまとめたR2R^2は一致しません。",
+    "crumbs": [
+      "モデル評価・診断・選択",
+      "<span class='chapter-number'>41</span>  <span class='chapter-title'>回帰と予測分布の評価</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/41-regression-and-distribution-evaluation.html#sec-index-41-03",
+    "href": "chapters/41-regression-and-distribution-evaluation.html#sec-index-41-03",
+    "title": "41  回帰と予測分布の評価",
+    "section": "41.3 予測密度とCDFを採点する",
+    "text": "41.3 予測密度とCDFを採点する\n予測密度 pip_i の負の対数を平均したNLPDは、実際の観測と整合する確率密度を評価します。正規予測 𝒩(μi,si2)\\mathcal N(\\mu_i,s_i^2) の場合は次の通りです。\nNLPD⁡=1n∑i=1n[12log(2π)+logsi+(yi−μi)22si2].(41.2)\n \\operatorname{NLPD}=\\frac1n\\sum_{i=1}^{n}\n \\left[\\tfrac12\\log(2\\pi)+\\log s_i+\n       \\frac{(y_i-\\mu_i)^2}{2s_i^2}\\right].\n \\qquad(41.2)\nsis_i は観測予測の標準偏差です。小さすぎる sis_i は外した点で大きな罰を受け、広げすぎれば log⁡si\\log s_i が増えます。密度は尺度に依存するのでNLPDが負のこともあります。y=a+bzy=a+bz、b&gt;0b&gt;0 で尺度を戻すなら pY(y)=pZ(z)/bp_Y(y)=p_Z(z)/b、従って負の対数密度に log⁡b\\log b を加えます。同じ物理単位で比較し、Foldごとに標準化したスコアをそのまま並べないようにします。\nCRPSは予測CDF FiF_i と観測のステップ関数の二乗差を積分します (Gneiting と Raftery 2007年)。\nCRPS(Fi,yi)=∫ℝ{Fi(t)−𝟏[yi≤t]}2dt.(41.3)\n \\mathrm{CRPS}(F_i,y_i)=\n \\int_{\\mathbb R}\\{F_i(t)-\\mathbf1[y_i\\le t]\\}^2\\,dt .\n \\qquad(41.3)\nA,A′A,A' が FiF_i からの独立標本なら、有限な一次絶対モーメントの下で 𝔼|A−yi|−12𝔼|A−A′|\\mathbb E|A-y_i|-\\tfrac12\\mathbb E|A-A'| と等しくなります。予測が一点に集中すれば絶対誤差になります。正規の場合は z=(yi−μi)/siz=(y_i-\\mu_i)/s_i、標準正規の密度とCDFを ϕ,Φ\\phi,\\Phi として、 si{z(2Φ(z)−1)+2ϕ(z)−1/π}s_i\\{z(2\\Phi(z)-1)+2\\phi(z)-1/\\sqrt\\pi\\} です。NLPDは裾や密度の外れに敏感で、CRPSは累積確率全体を応答単位で評価します。どちらも平均を取る範囲を合わせます。",
+    "crumbs": [
+      "モデル評価・診断・選択",
+      "<span class='chapter-number'>41</span>  <span class='chapter-title'>回帰と予測分布の評価</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/41-regression-and-distribution-evaluation.html#sec-index-41-04",
+    "href": "chapters/41-regression-and-distribution-evaluation.html#sec-index-41-04",
+    "title": "41  回帰と予測分布の評価",
+    "section": "41.4 被覆・幅・PITを組み合わせる",
+    "text": "41.4 被覆・幅・PITを組み合わせる\n点別90%の中央予測区間 [Fi−1(0.05),Fi−1(0.95)][F_i^{-1}(0.05),F_i^{-1}(0.95)] について、被覆は区間内に次回の観測が入った割合、幅は両端の差です。幅を無条件に広げると被覆は上げられます。校正を確認した上で、目的に必要な精細さを得るという観点で、両指標を一緒に読みます (Gneiting ほか 2007年)。複数点について同時に入る確率は点別の被覆から求まりません。\n連続で正しく指定された予測CDFなら、確率積分変換 Ui=Fi(Yi)U_i=F_i(Y_i) は一様で、任意の uu に対し P(Ui≤u)=uP(U_i\\le u)=u となります。端に集まるU字は予測が狭すぎる場合に、中に集まる山型は広すぎる場合に起こります。偏りで左右の非対称が出ることもあります。いずれも単独で原因が一意になる診断ではありません。複数の異なる入力群を混ぜると、片方の高めの予測ともう片方の低めの予測の偏りが互いに隠れます。ロット、材質、時点、予測平均の範囲ごとにPITや残差を点検します。\n\n\n\n\n\n\n図 41.1: 同じ1,600個の標準正規観測に平均0を固定し、予測標準偏差のみ0.5、1、2に変えた例。横破線は一様密度1。\n\n\n\nこの例のRMSEは全方式で約1.025です。90%区間の被覆率は狭い順に56.8%、90.0%、99.8%、幅は1.645、3.290、6.579でした。被覆率だけで選ぶと最も広い区間が選ばれますが、NLPDとCRPSは真の分散を使う中央の設定で最小でした。\nimport numpy as np\nfrom evaluation_scores import regression_summary\n\ny = np.array([-.8, .1, .7, 1.4])\nmean = np.zeros(4)\nscores = [regression_summary(y, mean, np.full(4, s))\n          for s in (.5, 1., 2.)]\nassert scores[0][\"rmse\"] == scores[1][\"rmse\"] == scores[2][\"rmse\"]\nassert scores[0][\"coverage90\"] &lt; scores[2][\"coverage90\"]\nassert scores[0][\"width90\"] &lt; scores[2][\"width90\"]",
+    "crumbs": [
+      "モデル評価・診断・選択",
+      "<span class='chapter-number'>41</span>  <span class='chapter-title'>回帰と予測分布の評価</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/41-regression-and-distribution-evaluation.html#sec-index-41-05",
+    "href": "chapters/41-regression-and-distribution-evaluation.html#sec-index-41-05",
+    "title": "41  回帰と予測分布の評価",
+    "section": "41.5 外挿と計算予算",
+    "text": "41.5 外挿と計算予算\n外挿の評価では、軸の範囲外、別レシピ、別設備、後の時点のどれを外としたか記録します。平均の改善があっても、予測区間が目標領域で狭すぎることがあります。第40章E08では段差を含む合成応答で、学習入力範囲外の被覆が全方式で名目を下回りました。範囲内の校正だけでは外側の保証は得られません。\n計算時間は探索・最終学習・予測を可能な範囲で分け、評価点数、精度、スレッド数、CPU・GPU、予測が周辺か共同かを記録します。密なGPの倍精度学習Gramひとつは 8n28n^2 バイトですが、ピークメモリには因子やベクトル、一時配列も含まれます。本部ではGramの容量推定とタイミングを記録し、学習・予測を同時に実行する小さな計算は合計として扱います。",
+    "crumbs": [
+      "モデル評価・診断・選択",
+      "<span class='chapter-number'>41</span>  <span class='chapter-title'>回帰と予測分布の評価</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/41-regression-and-distribution-evaluation.html#章末演習",
+    "href": "chapters/41-regression-and-distribution-evaluation.html#章末演習",
+    "title": "41  回帰と予測分布の評価",
+    "section": "41.6 章末演習",
+    "text": "41.6 章末演習\n\ny=(0,1,2)y=(0,1,2)、ŷ=(0,1,4)\\hat y=(0,1,4) についてMAE、RMSE、R2R^2 を計算してください。\n標準化後で予測した密度を元に戻すとき、y=3+2zy=3+2z ならNLPDに何を足すか答えてください。\n二つのロット種別で校正が逆方向にずれる場合の検証図を提案してください。\n\n\n\n\n\nGneiting, Tilmann, Fadoua Balabdaoui, と Adrian E. Raftery. 2007年. 「Probabilistic Forecasts, Calibration and Sharpness」. Journal of the Royal Statistical Society: Series B (Statistical Methodology) 69 (2): 243–68. https://doi.org/10.1111/j.1467-9868.2007.00587.x.\n\n\nGneiting, Tilmann, と Adrian E. Raftery. 2007年. 「Strictly Proper Scoring Rules, Prediction, and Estimation」. Journal of the American Statistical Association 102 (477): 359–78. https://doi.org/10.1198/016214506000001437.",
+    "crumbs": [
+      "モデル評価・診断・選択",
+      "<span class='chapter-number'>41</span>  <span class='chapter-title'>回帰と予測分布の評価</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/47-probabilistic-models-and-bo.html",
+    "href": "chapters/47-probabilistic-models-and-bo.html",
+    "title": "47  確率モデルとベイズ最適化",
+    "section": "",
+    "text": "47.1 予測を実験の提案へつなぐ\n学習目標　潜在事後から同じ候補集合のスコアを計算し、1点と2点の提案を比較します。候補を観測した後の事後更新、複数出力の制約、不確実な実行条件を確認します。\nベイズ最適化（BO）では、実験ごとに費用がかかる目的関数の良い条件を探します。実験履歴 𝒟\\mathcal D からモデルの事後分布を作り、候補集合の中から次に観測する条件を選びます。ここでモデルは候補間の潜在値の共同分布を返し、獲得関数はそれを改善量などの選択基準へ変換します (Jones ほか 1998年; Balandat ほか 2020年)。\n同じ条件での平均性能 f(x)f(x) を最大化したい場合、候補の価値は潜在事後 p(f(x)∣𝒟)p(f(x)\\mid\\mathcal D) に依存します。次回の測定 Y*Y_* が規格を超える確率を使う場合は、観測誤差も含む予測分布が必要です。独立な測定誤差なら観測分散は潜在分散に測定分散を足します。どちらの目的かを決めずに大きな分散を探索に使うと、品質に関する情報より測定ノイズの大きい条件を優先する場合があります。",
+    "crumbs": [
+      "実践と意思決定",
+      "<span class='chapter-number'>47</span>  <span class='chapter-title'>確率モデルとベイズ最適化</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/47-probabilistic-models-and-bo.html#sec-index-47-02",
+    "href": "chapters/47-probabilistic-models-and-bo.html#sec-index-47-02",
+    "title": "47  確率モデルとベイズ最適化",
+    "section": "47.2 q点の同時事後とサンプルの形",
+    "text": "47.2 q点の同時事後とサンプルの形\ndd 次元の条件を同時に qq 点評価するとき、入力行列は q×dq\\times d です。単一出力GPは潜在ベクトルと q×qq\\times q の共分散を返します。候補間が強く相関すると、同じ性能の候補を並べても独立な改善機会は増えません。最大値の期待値、同時合格確率、候補間の改善量の比較は、点別平均と分散だけからは一般に求まりません。\nBoTorchのPosteriorでは、固定した候補2点で単一出力から128回引いた場合、標本の形は (128,2,1)(128,2,1) です。軸は標本、候補、出力です。複数のバッチ候補を並列に評価する場合は標本軸と候補軸の間にバッチ軸が加わります。N28は同じ核、同じ固定観測ノイズを指定したBoTorchの公開SingleTaskGPと、NumPyの条件付けを照合します。\nfrom phase11_decisions import public_posterior_demo\n\nresult = public_posterior_demo()\nassert result[\"sample_shape\"] == [128, 2, 1]\nassert result[\"mean_max_abs\"] &lt; 2e-7",
+    "crumbs": [
+      "実践と意思決定",
+      "<span class='chapter-number'>47</span>  <span class='chapter-title'>確率モデルとベイズ最適化</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/47-probabilistic-models-and-bo.html#sec-index-47-03",
+    "href": "chapters/47-probabilistic-models-and-bo.html#sec-index-47-03",
+    "title": "47  確率モデルとベイズ最適化",
+    "section": "47.3 ノイズのあるベースラインとバッチ改善量",
+    "text": "47.3 ノイズのあるベースラインとバッチ改善量\n既観測の入力集合を BB、新しい候補バッチを QQ とします。履歴の観測値には測定誤差があるので、最大観測値を潜在の最良値として固定すると上振れを選ぶ場合があります。E10の実習では、B∪QB\\cup Q 上で引いた同じ潜在標本 f(s)f^{(s)} を使い、その標本の既観測側の最大値をベースラインにします。\nα̂(Q)=1S∑s=1S[maxx∈Qf(s)(x)−maxb∈Bf(s)(b)]+.(47.1)\n \\widehat\\alpha(Q)=\\frac1S\\sum_{s=1}^S\n \\left[\n   \\max_{x\\in Q}f^{(s)}(x)-\\max_{b\\in B}f^{(s)}(b)\n \\right]_+ .\n \\qquad(47.1)\n[z]+=max⁡(z,0)[z]_+=\\max(z,0)、SS は標本数です。未知点とベースラインの事後相関を保つ点が重要です。実習では固定格子全体で1組の標本を作り、全候補を同じ標本で比較します。式 47.1 はノイズを考慮した改善量の基本的なMC形です。未観測候補が rr 個なら、q=2q=2 の全列挙には r(r−1)/2r(r-1)/2 通りあります。rr が大きいと候補集合の構造や計算予算に合わせて探索法を選ぶ必要があります。連続領域の数値最適化、QMCの使い方、対数安定化は第3巻で扱います。\n同じ標本の中で候補値が常に等しければ、その二点を並べても最大値は一点と同じです。候補点ごとに独立な周辺標本を作ると、最大値が異なる二標本を別々に観測するような評価になります。次の小例は配列の形と重複を検算します。\nimport numpy as np\nfrom phase11_decisions import improvement_scores\n\ndraws = np.array([[0., 1., 1.], [1., 0., 0.]])\nbase = np.array([0])\nsingle = improvement_scores(draws, base, np.array([[1]]))\npair = improvement_scores(draws, base, np.array([[1, 2]]))\nnp.testing.assert_allclose(single, [.5])\nnp.testing.assert_allclose(single, pair)",
+    "crumbs": [
+      "実践と意思決定",
+      "<span class='chapter-number'>47</span>  <span class='chapter-title'>確率モデルとベイズ最適化</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/47-probabilistic-models-and-bo.html#sec-index-47-04",
+    "href": "chapters/47-probabilistic-models-and-bo.html#sec-index-47-04",
+    "title": "47  確率モデルとベイズ最適化",
+    "section": "47.4 候補提案、観測、再計算",
+    "text": "47.4 候補提案、観測、再計算\nE10は一次元49点の有限候補、初期観測4件、追加6件を共有します。観測ノイズは標準偏差0.04です。RBFとMatérn 3/23/2 は同じ振幅と長さ尺度を使用し、MC標本数256を共通とします。q=1q=1 では1件ごとに更新し、q=2q=2 では2件のラベルを同時に得てから更新します。ランダム対照は2件ずつ重複なく測定し、最終推薦にはRBFの事後平均を使います。同じ核で取得規則の影響を見たい場合はRBFのq=2とランダムq=2を比べます。Matérnとの比較では核の違いも入ります。追加観測数と、実験ラウンド数を混同しないように記録します。\n\n\n\n\n\n\n図 47.1: 同じ候補格子でq=2を提案し、測定値を追加。帯は潜在の点別90%信用区間。縦破線は提案した二点。\n\n\n\n図 47.1 はこの更新を例示します。探索する有限候補全体の真の最高値を f⋆f^\\star、初期点を含む時点 TT までの測定済み候補を STS_T、最後の推薦点を x̂T\\widehat x_T とします。この実験では全候補から事後平均が最大の点を推薦します。最大化での二つの指標は\nrTobs=f⋆−maxx∈STf(x)（単純リグレット）,rTrec=f⋆−f(x̂T)（推薦リグレット）\n\\begin{aligned}\nr_T^{\\mathrm{obs}} &= f^\\star-\\max_{x\\in S_T} f(x)\n&&\\text{（単純リグレット）},\\\\\nr_T^{\\mathrm{rec}} &= f^\\star-f(\\widehat x_T)\n&&\\text{（推薦リグレット）}\n\\end{aligned}\n\nです。試行済み最良点と推薦点の評価には、どちらも測定誤差を含まない真の応答 ff を使います。真値は合成実験の採点に使います。用語は第3巻3.2節と同じです。第1巻12.1節の単純リグレットは、このうち推薦リグレットに対応します。\n\n\n\n表 47.1: 追加6観測の時点。共通の初期4点から始めた8試行の中央値\n\n\n\n\n\n事後の核・方式\nq\n単純リグレット\n推薦リグレット\n\n\n\n\nmatern\n1\n0.000\n0.010\n\n\nmatern\n2\n0.004\n0.008\n\n\nrandom\n2\n0.006\n0.223\n\n\nrbf\n1\n0.000\n0.008\n\n\nrbf\n2\n0.000\n0.008\n\n\n\n\n\n\n\n\n\n\n\n\n図 47.2: 固定格子の単純リグレットの8試行中央値。横軸は追加観測の件数。q=2は偶数件の時点で更新。\n\n\n\n追加6件時の単純リグレット中央値は多くの条件で0に近くなりました。有限格子を8試行するこの例では、Matérnのq=2で0.004、ランダムq=2で0.006でした。推薦リグレットはランダムq=2の0.223に対して、GPを使った取得で0.008〜0.010です。真の最大位置が異なる初期条件やノイズの設定で、この順位が保たれる保証はありません。",
+    "crumbs": [
+      "実践と意思決定",
+      "<span class='chapter-number'>47</span>  <span class='chapter-title'>確率モデルとベイズ最適化</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/47-probabilistic-models-and-bo.html#複数の出力と制約",
+    "href": "chapters/47-probabilistic-models-and-bo.html#複数の出力と制約",
+    "title": "47  確率モデルとベイズ最適化",
+    "section": "47.5 複数の出力と制約",
+    "text": "47.5 複数の出力と制約\n目的 ff の最大化と測定制約 g≥0g\\ge0 を同時に扱う場合、単一点の候補でも、一つの標本の中の f,gf,g を一緒に使います。実習の制約付きスコアは 𝔼[(F−b)+𝟏{G≥0}]\\mathbb E[(F-b)_+\\mathbf1\\{G\\ge0\\}] です。ベースライン bb を固定し、二出力が事後で独立なら、期待改善と実行可能確率の積になります。ベースラインも確率変数とする場合は、候補とベースラインの改善量全体について独立性を確認します。相関がある場合は、改善したときに制約も成立しがちかどうかで結果が変わります。N28の二変量正規例では相関0で積と共同積分が近く、相関の符号を変えると共同積分が大きく変わります。複数候補を同時に評価するときは候補間の依存も保ちます。",
+    "crumbs": [
+      "実践と意思決定",
+      "<span class='chapter-number'>47</span>  <span class='chapter-title'>確率モデルとベイズ最適化</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/47-probabilistic-models-and-bo.html#指示した条件と実際の条件がずれるとき",
+    "href": "chapters/47-probabilistic-models-and-bo.html#指示した条件と実際の条件がずれるとき",
+    "title": "47  確率モデルとベイズ最適化",
+    "section": "47.6 指示した条件と実際の条件がずれるとき",
+    "text": "47.6 指示した条件と実際の条件がずれるとき\n指示 xx が実際には x+δx+\\delta で実行されるなら、目的に応じて 𝔼δ[f(x+δ)]\\mathbb E_\\delta[f(x+\\delta)] や許容範囲に入る確率を予測します。離散摂動 δj\\delta_j と重み wjw_j の場合、平均応答は FR=∑jwjf(x+δj)F_R=\\sum_j w_j f(x+\\delta_j) です。事後平均は ∑jwjμj\\sum_jw_j\\mu_j、事後分散は w𝖳Kww^\\mathsf T K w なので、共同共分散が必要です。ここでの分散は摂動を平均した潜在性能の事後分散で、単発の実行で生じる摂動のばらつきとは分けます。N28の例は3つの摂動を使い、平均に基づく候補の順位が変わることを確認します。",
+    "crumbs": [
+      "実践と意思決定",
+      "<span class='chapter-number'>47</span>  <span class='chapter-title'>確率モデルとベイズ最適化</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/47-probabilistic-models-and-bo.html#章末演習",
+    "href": "chapters/47-probabilistic-models-and-bo.html#章末演習",
+    "title": "47  確率モデルとベイズ最適化",
+    "section": "47.7 章末演習",
+    "text": "47.7 章末演習\n\nq=2のとき候補間の相関を正に変えると、なぜ改善量が変わるかを標本で説明してください。\n制約と目的を掛け算で評価できる条件を述べ、共同分布が必要な場合の速度と精度を議論してください。\n指定条件の揺らぎを平均した目的と、単発で規格を外す確率を区別してください。\n\n\n\n\n\nBalandat, Maximilian, Brian Karrer, Daniel Jiang, ほか. 2020年. 「BoTorch: A Framework for Efficient Monte-Carlo Bayesian Optimization」. Advances in Neural Information Processing Systems 33: 21524–38. https://proceedings.neurips.cc/paper/2020/hash/f5b1b89d98b7286673128a5fb112cb9a-Abstract.html.\n\n\nJones, Donald R., Matthias Schonlau, と William J. Welch. 1998年. 「Efficient Global Optimization of Expensive Black-Box Functions」. Journal of Global Optimization 13: 455–92. https://doi.org/10.1023/A:1008306431147.",
+    "crumbs": [
+      "実践と意思決定",
+      "<span class='chapter-number'>47</span>  <span class='chapter-title'>確率モデルとベイズ最適化</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/48-probabilistic-models-and-al.html",
+    "href": "chapters/48-probabilistic-models-and-al.html",
+    "title": "48  確率モデルと能動学習",
+    "section": "",
+    "text": "48.1 予測器を改善するために観測する\n学習目標　回帰、二値、多クラス、順序、レベル集合の各対象について、候補の選び方と学習後の評価を対応付けます。予測の曖昧さと、観測による知識の増加を区別します。\n能動学習（AL）では、実験やラベル取得の予算を使って、目的領域での予測や境界判定を改善します。次に最大値の候補を測るBOとは評価目的が異なり、ALでは追加観測後の独立テストで予測を評価します。目標は平均的な回帰誤差、希少クラスの検出、品質等級の累積確率、規格を満たす領域などです。測定候補、校正集合、テスト集合を先に分け、テストラベルを取得スコアに使いません。",
+    "crumbs": [
+      "実践と意思決定",
+      "<span class='chapter-number'>48</span>  <span class='chapter-title'>確率モデルと能動学習</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/48-probabilistic-models-and-al.html#回帰での情報量",
+    "href": "chapters/48-probabilistic-models-and-al.html#回帰での情報量",
+    "title": "48  確率モデルと能動学習",
+    "section": "48.2 回帰での情報量",
+    "text": "48.2 回帰での情報量\n候補で潜在値が F∣𝒟∼𝒩(m,s2)F\\mid\\mathcal D\\sim\\mathcal N(m,s^2)、観測が Y=F+εY=F+\\varepsilon、独立な ε∼𝒩(0,τ2)\\varepsilon\\sim\\mathcal N(0,\\tau^2)、τ2&gt;0\\tau^2&gt;0 とします。観測のエントロピーから FF 条件付きのエントロピーを引くと、候補自身の潜在値への相互情報量は\nI(Y;F∣𝒟)=12log⁡(1+s2τ2).(48.1)\n I(Y;F\\mid\\mathcal D)=\n \\tfrac12\\log\\!\\left(1+\\frac{s^2}{\\tau^2}\\right).\n \\qquad(48.1)\n式 48.1 で測定ノイズが候補間で一定なら、潜在分散の順位と一致します。測定誤差の大きい候補では、観測の分散が大きくても、潜在値について新しく得られる情報は小さい場合があります。この式は候補自身に関する1点の情報量です。特定の保留領域や複数点全体の分散を減らす目的では、その領域との交差共分散が重要になります。反復測定を許す場合は同じ条件を再観測する価値も別途評価します。",
+    "crumbs": [
+      "実践と意思決定",
+      "<span class='chapter-number'>48</span>  <span class='chapter-title'>確率モデルと能動学習</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/48-probabilistic-models-and-al.html#sec-index-48-03",
+    "href": "chapters/48-probabilistic-models-and-al.html#sec-index-48-03",
+    "title": "48  確率モデルと能動学習",
+    "section": "48.3 クラスの予測エントロピーとBALD",
+    "text": "48.3 クラスの予測エントロピーとBALD\n二値なら観測ラベル Y∈{0,1}Y\\in\\{0,1\\}、多クラスや順序回帰なら Y∈{0,…,C−1}Y\\in\\{0,\\ldots,C-1\\} とします。潜在関数値を FF、ラベルの条件付き確率をベクトル p(Y∣F)p(Y\\mid F) とします。分布 pp のエントロピーを H(p)=−∑cpclog⁡pcH(p)=-\\sum_c p_c\\log p_c と置くと、潜在事後を SS 回引いた離散確率 p(s)p^{(s)} に対し\nI(Y;F∣𝒟)≃H(1S∑sp(s))−1S∑sH(p(s)).(48.2)\n I(Y;F\\mid\\mathcal D)\\simeq\n H\\!\\left(\\tfrac1S\\sum_s p^{(s)}\\right)\n     -\\tfrac1S\\sum_s H(p^{(s)}).\n \\qquad(48.2)\nと計算できます。エントロピーは凹なので、独立標本での第1項の期待値は真の周辺エントロピーを超えません。有限標本での値は近似であり、差が小さな候補の順位は標本を増やして確かめます。第1項だけを使う方法は、周辺でラベルが曖昧な候補を選びます。両項の差を使うBALDは、潜在の不確かさによりクラス確率自体が変わる候補を重く見る方法です (Houlsby ほか 2011年)。条件付き確率がどの潜在標本でも (0.5,0.5)(0.5,0.5) なら、両項は等しくIは0です。潜在標本の半分が (0.9,0.1)(0.9,0.1)、半分が逆なら、周辺エントロピーは同じでもIは正です。この区別は潜在モデルと尤度の仮定に依存します。\n二値GPではprobit、名義多クラスではSoftmax、順序回帰では順序probitの確率を各標本で計算します。順序回帰のエントロピーは順序損失を自動的に組み込みません。例えば等級3以上の確率の精度が目的なら、その境界の予測誤差を別に評価します。E10では名義はBrier、順序は正規化RPSを主に使います。\nimport numpy as np\nfrom phase11_decisions import information\n\nsamples = np.array([[[.9, .1], [.5, .5]],\n                    [[.1, .9], [.5, .5]]])\np, h, score = information(samples)\nnp.testing.assert_allclose(p, .5)\nnp.testing.assert_allclose(h, np.log(2))\nassert score[0] &gt; .35 and score[1] == 0",
+    "crumbs": [
+      "実践と意思決定",
+      "<span class='chapter-number'>48</span>  <span class='chapter-title'>確率モデルと能動学習</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/48-probabilistic-models-and-al.html#sec-index-48-04",
+    "href": "chapters/48-probabilistic-models-and-al.html#sec-index-48-04",
+    "title": "48  確率モデルと能動学習",
+    "section": "48.4 閾値付近を測るレベル集合推定",
+    "text": "48.4 閾値付近を測るレベル集合推定\nレベル集合推定では、限られた観測から、潜在応答 f(x)f(x) がしきい値 hh 以上になる入力を見分けます。入力領域を 𝒳\\mathcal X、時点 tt の観測履歴を DtD_t とすると、次の三つを区別します。\nSh={x∈𝒳:f(x)≥h}（真の適合集合）,pt(x)=Pr⁡(f(x)≥h∣Dt)（点ごとの事後適合確率）,Ŝh,t={x∈𝒳:pt(x)≥η}（推定集合）.\n\\begin{aligned}\nS_h &= \\{x\\in\\mathcal X:f(x)\\ge h\\} &&\\text{（真の適合集合）},\\\\\np_t(x) &= \\Pr(f(x)\\ge h\\mid D_t) &&\\text{（点ごとの事後適合確率）},\\\\\n\\widehat S_{h,t} &= \\{x\\in\\mathcal X:p_t(x)\\ge\\eta\\} &&\\text{（推定集合）}.\n\\end{aligned}\n\nη\\eta は点を適合と判定するための確率閾値です。誤合格と見逃しの費用が等しければ η=0.5\\eta=0.5 を使えます。例えば確率が0.92、0.53、0.10の三条件では最初の二つが推定集合に入ります。0.53の条件は適否の判断が変わりやすく、追加観測の候補になります。連続領域では適合側と不適合側を分ける境界を、有限候補では個々の所属を調べます。\n潜在事後が平均 μt(x)\\mu_t(x)、標準偏差 st(x)&gt;0s_t(x)&gt;0 の正規分布なら、pt(x)=Φ((μt(x)−h)/st(x))p_t(x)=\\Phi((\\mu_t(x)-h)/s_t(x)) です。Φ\\Phi は標準正規の累積分布関数です。st(x)=0s_t(x)=0 では μt(x)≥h\\mu_t(x)\\ge h のとき1、それ以外で0です。次の観測を選ぶStraddle型スコア 1.96st(x)−|μt(x)−h|1.96s_t(x)-|\\mu_t(x)-h| は、平均が閾値に近く潜在の不確かさが大きい点を優先します。集合への所属は上の判定規則で決めます。点ごとの判定と集合全体についての同時保証は第4巻6.1節・6.9節を参照してください (Gotovos ほか 2013年)。\nE10は潜在の閾値を0.25とし、真値が閾値の±0.20以内の固定テスト点で誤判定率を別に記録します。このマスクの真値は合成データの採点時だけに利用します。実データでは既知の試験範囲や規格近傍の追加測定で、境界の評価集合を設計します。",
+    "crumbs": [
+      "実践と意思決定",
+      "<span class='chapter-number'>48</span>  <span class='chapter-title'>確率モデルと能動学習</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/48-probabilistic-models-and-al.html#sec-index-48-05",
+    "href": "chapters/48-probabilistic-models-and-al.html#sec-index-48-05",
+    "title": "48  確率モデルと能動学習",
+    "section": "48.5 同じ観測予算で取得して更新する",
+    "text": "48.5 同じ観測予算で取得して更新する\n各課題で候補プール32件から同じ6初期点を置き、8回追加観測します。校正80件とテスト110件は候補プールに入りません。回帰ではガウス情報量、分類ではエントロピーとBALD、レベル集合ではStraddleをランダム対照と比較します。毎回1件を追加して固定ハイパーパラメータの事後を再計算します。独立評価に使う温度は毎回校正集合だけで推定し、取得には元のモデル確率を使います。\n\n\n\n表 48.1: 保持した評価データで学習曲線を採点。8試行の中央値\n\n\n\n\n\n予測課題\n取得方式\n指標\n追加8観測時\n\n\n\n\n二値\nbald\nBrier\n0.391\n\n\n二値\nentropy\nBrier\n0.435\n\n\n二値\nrandom\nBrier\n0.398\n\n\nレベル集合\nrandom\n境界近傍誤判定率\n0.333\n\n\nレベル集合\nstraddle\n境界近傍誤判定率\n0.289\n\n\n多クラス\nbald\nBrier\n0.654\n\n\n多クラス\nentropy\nBrier\n0.652\n\n\n多クラス\nrandom\nBrier\n0.644\n\n\n順序\nbald\nRPS\n0.187\n\n\n順序\nentropy\nRPS\n0.175\n\n\n順序\nrandom\nRPS\n0.182\n\n\n回帰\ninformation\nCRPS\n0.118\n\n\n回帰\nrandom\nCRPS\n0.163\n\n\n\n\n\n\n\n\n\n\n\n\n図 48.1: 二値・多クラス・順序の独立テストの学習曲線。8試行の中央値。Brierはクラス成分の二乗和、RPSは境界数で正規化しています。\n\n\n\n\n\n\n\n\n\n図 48.2: 回帰の将来観測のCRPSと、レベル集合の境界近傍の誤判定率。8試行の中央値。\n\n\n\n表 48.1 と 図 48.2 の追加8件の回帰では、情報量方式のCRPS中央値0.118はランダムの0.163より小さくなりました。レベル集合の境界近傍誤判定率中央値はStraddleの0.289、ランダムの0.333でした。二値のBALDではBrier中央値0.391、ランダムでは0.398でした。図 48.1 の多クラスではランダムの0.644が両取得方式の0.652〜0.654を下回りました。少量データと一つの近似推論設定の結果です。校正後の値もCSVに保存し、学習曲線と最終時点の中央値を区別します。",
+    "crumbs": [
+      "実践と意思決定",
+      "<span class='chapter-number'>48</span>  <span class='chapter-title'>確率モデルと能動学習</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/48-probabilistic-models-and-al.html#章末演習",
+    "href": "chapters/48-probabilistic-models-and-al.html#章末演習",
+    "title": "48  確率モデルと能動学習",
+    "section": "48.6 章末演習",
+    "text": "48.6 章末演習\n\n同じ周辺エントロピーでBALDが0と正になる二つの例を計算してください。\n規格を満たす領域を推定するとき、最大化を目的とした候補と測定すべき候補の違いを挙げてください。\nラベル予算の最後に校正を評価するため、候補プールと校正・評価のデータをどう保存しますか。\n\n\n\n\n\nGotovos, Alkis, Nathalie Casati, Gregory Hitz, と Andreas Krause. 2013年. 「Active Learning for Level Set Estimation」. Proceedings of the Twenty-Third International Joint Conference on Artificial Intelligence, 1344–49. https://ijcai.org/proceedings/2013/202.\n\n\nHoulsby, Neil, Ferenc Huszár, Zoubin Ghahramani, と Máté Lengyel. 2011年. Bayesian Active Learning for Classification and Preference Learning. https://arxiv.org/abs/1112.5745.",
+    "crumbs": [
+      "実践と意思決定",
+      "<span class='chapter-number'>48</span>  <span class='chapter-title'>確率モデルと能動学習</span>"
     ]
   }
 ]

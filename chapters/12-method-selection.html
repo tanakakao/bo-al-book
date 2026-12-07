@@ -191,7 +191,7 @@ window.Quarto = {
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Pythonで学ぶベイズ最適化と能動学習</a> 
         <div class="sidebar-tools-main">
-    <a href="../BO_AL_book_vol1_v1.0.1.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+    <a href="../BO_AL_book_vol1_v1.0.3.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
 </div>
     </div>
       </div>
@@ -362,6 +362,7 @@ window.Quarto = {
   <li><a href="#失敗から原因を絞る" id="toc-失敗から原因を絞る" class="nav-link" data-scroll-target="#失敗から原因を絞る">12.4 失敗から原因を絞る</a></li>
   <li><a href="#研究課題と読み進め方" id="toc-研究課題と読み進め方" class="nav-link" data-scroll-target="#研究課題と読み進め方">12.5 研究課題と読み進め方</a></li>
   <li><a href="#章末演習とまとめ" id="toc-章末演習とまとめ" class="nav-link" data-scroll-target="#章末演習とまとめ">12.6 章末演習とまとめ</a></li>
+  <li><a href="#シリーズの読み進め方" id="toc-シリーズの読み進め方" class="nav-link" data-scroll-target="#シリーズの読み進め方">シリーズの読み進め方</a></li>
   </ul>
 </nav>
     </div>
@@ -440,7 +441,13 @@ window.Quarto = {
 </div>
 </figure>
 </div>
-<p>BOでは推薦 <span class="math inline">\(\hat x\)</span> と最適設定 <span class="math inline">\(x^\star\)</span> の平均応答の差 <span class="math inline">\(f(x^\star)-f(\hat x)\)</span> を、最大化における<strong>単純リグレット</strong>として測れます。<span class="math inline">\(f\)</span> は測定誤差を含めない目的の真の平均です。真の最大値を指定できる合成試験では直接計算しやすい一方、実験では最大値が未知なので、独立した確認測定を使って現行条件や基準手法と比較します。ALでは、ラベルを集めたい領域と、予測の性能を評価したい領域を明記します。必要に応じて運用時と同じ入力分布、または意味が明確な重みを設定します <span class="citation" data-cites="frazier2018 garnett2023 settles2009">(<a href="../references.html#ref-frazier2018" role="doc-biblioref">Frazier 2018年</a>; <a href="../references.html#ref-garnett2023" role="doc-biblioref">Garnett 2023年</a>; <a href="../references.html#ref-settles2009" role="doc-biblioref">Settles 2009年</a>)</span>。</p>
+<p><strong>リグレット</strong>は、基準とする最適な選択と、実際に選んだ条件との性能差です。最大化では、真の平均応答 <span class="math inline">\(f\)</span> を使い、最適設定 <span class="math inline">\(x^\star\)</span> と実験終了時の推薦 <span class="math inline">\(\widehat x\)</span> に対して</p>
+<p><span class="math display">\[
+r^{\mathrm{rec}}=f(x^\star)-f(\widehat x)
+\]</span></p>
+<p>と計算します。本巻では、この終端の差を<strong>単純リグレット</strong>と呼びます。例えば最適な温度で平均90 MPa、推薦した温度で平均86 MPaなら、リグレットは4 MPaです。最適な温度を推薦できれば0になります。</p>
+<p>第2巻47.4節と第3巻3.2節では、この差を<strong>推薦リグレット</strong>と呼び、測定した条件のうち真の平均応答が最大の点を使う<strong>単純リグレット</strong>と区別します。第3巻の<strong>累積リグレット</strong>は、決めた集計範囲内で試した各条件について、真の最適値との差を足した量です。初期点を含めるかは比較時に揃えて明示します。</p>
+<p>真の最大値が既知の合成試験ではこれらを直接計算できます。実験で真の最大値が未知なら、独立した確認測定を使って現行条件や基準手法と比較します。ALでは、ラベルを集めたい領域と予測性能を評価したい領域を明記します。必要に応じて運用時と同じ入力分布、または意味が明確な重みを設定します <span class="citation" data-cites="frazier2018 garnett2023 settles2009">(<a href="../references.html#ref-frazier2018" role="doc-biblioref">Frazier 2018年</a>; <a href="../references.html#ref-garnett2023" role="doc-biblioref">Garnett 2023年</a>; <a href="../references.html#ref-settles2009" role="doc-biblioref">Settles 2009年</a>)</span>。</p>
 </section>
 <section id="ix-section-12-2" class="level2">
 <h2 class="anchored" data-anchor-id="ix-section-12-2">12.2 実行する　判定と費用を結び付ける</h2>
@@ -584,6 +591,11 @@ window.Quarto = {
 <li><strong>発展。</strong> 「原料ロットが変わっても強度の合格確率を予測したい」という課題を選び、表の項目を1ページにまとめてください。どのロットを候補選択に使い、どのロットを評価に残しますか。</li>
 </ol>
 <p>実験の目的、観測できるデータ、次の候補の価値を順に定義できれば、モデルや最適化器を変えても説明の軸が保てます。まず小さな題材で一巡させ、試験の予算をどこに使い、最終判断にどの観測が効いたのかを振り返ってください。</p>
+</section>
+<section id="シリーズの読み進め方" class="level2">
+<h2 class="anchored" data-anchor-id="シリーズの読み進め方">シリーズの読み進め方</h2>
+<p>ガウス過程の予測を深めるなら、第2巻第4〜6章で、第4章の条件付き分布を行列計算、周辺尤度、数値安定性へつなげます。第2巻第17章では観測ノイズ、第31〜32章では非ガウス尤度と二値分類を扱います。</p>
+<p>次に測る条件の選び方を深めるなら、第2巻第47章を経て、第3巻第1〜6章で最終推薦、評価指標、獲得関数を学びます。本巻12.1節で「単純リグレット」と呼んだ最終推薦の差は、第3巻第3章では「推薦リグレット」です。第3巻では、実際に試した条件の最良潜在値との差も別に記録します。</p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">

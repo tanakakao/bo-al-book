@@ -191,7 +191,7 @@ window.Quarto = {
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Pythonで学ぶベイズ最適化と能動学習</a> 
         <div class="sidebar-tools-main">
-    <a href="../BO_AL_book_vol1_v1.0.1.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+    <a href="../BO_AL_book_vol1_v1.0.3.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
 </div>
     </div>
       </div>
@@ -442,7 +442,7 @@ window.Quarto = {
    =\mathbf a^{\mathsf T}K_{XX}\mathbf a\ \ge 0
 \tag{3.2}\]</span></span></p>
 <p>です。したがって、使うカーネルは、任意の有限入力集合から作る行列に対してこの条件を満たす必要があります。例えば、両点の分散を1とし、共分散を1.2と置くと、<span class="math inline">\(\mathbf a=(1,-1)^{\mathsf T}\)</span> の分散が <span class="math inline">\(2-2(1.2)=-0.4\)</span> となり、この組は共分散行列にできません <span class="citation" data-cites="rasmussen2006">(<a href="../references.html#ref-rasmussen2006" role="doc-biblioref">Rasmussen と Williams 2006年, sec. 4.1</a>)</span>。</p>
-<p>NotebookはCholesky分解でサンプルを得るため、密な入力集合の対角に微小な値を足しています。この教材では補正量は <span class="math inline">\(10^{-8}\,\mathrm{MPa}^2\)</span> です。これは数値安定性のための<strong>jitter</strong>で、第4章でデータの測定誤差を表す分散とは役割が異なります。</p>
+<p>正定値の共分散行列 <span class="math inline">\(K\)</span> を <span class="math inline">\(K=LL^{\mathsf T}\)</span> と表すことを<strong>Cholesky分解</strong>と呼びます。<span class="math inline">\(L\)</span> は対角成分が正の下三角行列です。Notebookでは標準正規ベクトル <span class="math inline">\(z\)</span> に <span class="math inline">\(L\)</span> を掛けると共分散が <span class="math inline">\(K\)</span> になることを使い、分解前に共分散行列の対角へ微小な値を足しています。<a href="../chapters/04-gp-prediction.html#ix-section-4-3">4.3節</a>では観測共分散を同じ方法で <span class="math inline">\(A=CC^{\mathsf T}\)</span> と分解します。この教材では補正量は <span class="math inline">\(10^{-8}\,\mathrm{MPa}^2\)</span> です。これは数値安定性のための<strong>jitter</strong>で、第4章でデータの測定誤差を表す分散とは役割が異なります。</p>
 </section>
 <section id="ix-section-3-4" class="level2">
 <h2 class="anchored" data-anchor-id="ix-section-3-4">3.4 RBFとMatérn</h2>

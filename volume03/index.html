@@ -54,11 +54,11 @@ code { overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
-<nav aria-label="この巻の配布ファイル"><a href="../">シリーズ一覧</a> · <a href="./BO_AL_book_vol3_v1.1.0.pdf">正式版PDF v1.1.0</a> · <a href="./BO_AL_book_vol3_v1.1.0_materials.zip">実習教材・原稿 ZIP</a> · <a href="./BO_AL_book_vol3_v1.0.0.pdf">旧版PDF v1.0.0</a></nav>
+<nav aria-label="この巻の配布ファイル"><a href="../">シリーズ一覧</a> · <a href="./BO_AL_book_vol3_v1.1.1.pdf">正式版PDF v1.1.1</a> · <a href="./BO_AL_book_vol3_v1.1.1_materials.zip">実習教材・原稿 ZIP</a> · <a href="./v1.1.0.html">前版 v1.1.0</a> · <a href="./v1.0.0.html">初版 v1.0.0</a></nav>
 <header id="title-block-header">
 <h1 class="title">Pythonで学ぶベイズ最適化と能動学習</h1>
 <p class="subtitle">第3巻 ベイズ最適化の理論と実装 ·
-構成改訂版（v1.1.0）</p>
+定義補訂版（v1.1.1）</p>
 <p class="author">tanakako</p>
 </header>
 <nav id="TOC" role="doc-toc">
@@ -641,7 +641,7 @@ MPa になると B の標準化スコアが A を上回り、PI の順位も逆�
 について微分可能なら
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∇</mi><mi>x</mi></msub><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">I</mi></mrow><mo>=</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>∇</mi><mi>x</mi></msub><mi>μ</mi><mo>+</mo><mi>ϕ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>∇</mi><mi>x</mi></msub><mi>s</mi></mrow><annotation encoding="application/x-tex">\nabla_x\mathrm{EI}=\Phi(z)\nabla_x\mu+\phi(z)\nabla_xs</annotation></semantics></math>
 です。両係数が小さい負の裾では、探索に使う勾配も小さくなります。次節では、数学上は正のEIがコンピューター上でゼロになるときの計算を扱います。</p>
-<h3 class="unnumbered unlisted" id="数学上のゼロと計算上のゼロ">4.4
+<h3 class="unnumbered unlisted" id="sec-analytic-logei">4.4
 数学上のゼロと計算上のゼロ</h3>
 <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>ϕ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>z</mi><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h(z)=\phi(z)+z\Phi(z)</annotation></semantics></math>
 と置くと、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">I</mi></mrow><mo>=</mo><mi>s</mi><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{EI}=s h(z)</annotation></semantics></math>
@@ -657,7 +657,7 @@ MPa になると B の標準化スコアが A を上回り、PI の順位も逆�
 と EI は同じ最大点を持ちます。離散格子では EI がゼロの候補を
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math>
 と置けます。全候補が真にゼロならスコアが区別を与えないので、再測定や別規則を使うかを方針として事前に定めます。</p>
-<h3 class="unnumbered unlisted" id="密度でくくってから計算する">4.5
+<h3 class="unnumbered unlisted" id="sec-stable-logei">4.5
 密度でくくってから計算する</h3>
 <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>−</mi><mi>a</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z=-a&lt;0</annotation></semantics></math>
 とします。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>a</mi><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>ϕ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r=a\Phi(-a)/\phi(a)</annotation></semantics></math>
@@ -815,15 +815,35 @@ f(x_t)\ge\alpha_t(x_t)-2\sqrt{\beta_t}s_{t-1}(x_t).
 <p>ここから一回のリグレットは
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msqrt><msub><mi>β</mi><mi>t</mi></msub></msqrt><msub><mi>s</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2\sqrt{\beta_t}s_{t-1}(x_t)</annotation></semantics></math>
 以下です。この不等式では、「最適点での真値は上側区間の端以下」「提案点の上側区間の端は全候補中で最大」「提案点での真値は下側区間の端以上」を順に使いました。</p>
-<p>次に、上の一試行の境界を足します。観測済みのデータと潜在関数を条件とすると新しい観測に残る分散は既知のノイズ分散です。潜在関数を条件に含めなければ、ノイズ分散に潜在事後分散が加わります。正規分布のエントロピーの差を逐次的に足した情報量は、固定した測定点列について
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msub><mo>∑</mo><mi>t</mi></msub><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msubsup><mi>s</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><mn>2</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msup><mi>τ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\tfrac12\sum_t\log(1+s_{t-1}^2(x_t)/\tau^2)</annotation></semantics></math>
-です。ここでは実現した各点列に対する計算量として使い、点列全体での最大を
+<p>次に、一試行ごとの境界を足すために<strong>最大情報利得</strong>を定めます。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒳</mi><annotation encoding="application/x-tex">\mathcal X</annotation></semantics></math>
+は有限候補集合、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+はその上の潜在関数、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>t</mi></msub><mo>=</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>ε</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">Y_t=F(x_t)+\varepsilon_t</annotation></semantics></math>
+は観測です。観測ノイズ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ε</mi><mi>t</mi></msub><annotation encoding="application/x-tex">\varepsilon_t</annotation></semantics></math>
+は独立な
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒩</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><msup><mi>τ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal N(0,\tau^2)</annotation></semantics></math>
+とします。点列
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mn>1</mn><mo>:</mo><mi>T</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mi>T</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x_{1:T}=(x_1,\ldots,x_T)</annotation></semantics></math>
+を固定して得る相互情報量を使い、</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mi>T</mi></msub><mo>=</mo><munder><mo>max</mo><mrow><msub><mi>x</mi><mrow><mn>1</mn><mo>:</mo><mi>T</mi></mrow></msub><mo>∈</mo><msup><mi>𝒳</mi><mi>T</mi></msup></mrow></munder><mi>I</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>F</mi><mo>;</mo><msub><mi>Y</mi><mrow><mn>1</mn><mo>:</mo><mi>T</mi></mrow></msub><mo>∣</mo><msub><mi>x</mi><mrow><mn>1</mn><mo>:</mo><mi>T</mi></mrow></msub><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> を固定</mtext></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>max</mo><mrow><msub><mi>x</mi><mrow><mn>1</mn><mo>:</mo><mi>T</mi></mrow></msub><mo>∈</mo><msup><mi>𝒳</mi><mi>T</mi></msup></mrow></munder><mfrac><mn>1</mn><mn>2</mn></mfrac><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><msubsup><mi>s</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><mn>2</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mi>τ</mi><mn>2</mn></msup></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\gamma_T=\max_{x_{1:T}\in\mathcal X^T} I(F;Y_{1:T}\mid x_{1:T}\text{ を固定})
+=\max_{x_{1:T}\in\mathcal X^T}\frac12\sum_{t=1}^T
+ \log\left(1+\frac{s_{t-1}^2(x_t)}{\tau^2}\right)
+</annotation></semantics></math></p>
+<p>と定義します。点列には同じ候補の再測定も含めます。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>s</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><mn>2</mn></msubsup><annotation encoding="application/x-tex">s_{t-1}^2</annotation></semantics></math>
+は、その点列の先頭
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t-1</annotation></semantics></math>
+件を観測した後の潜在事後分散です。新しい観測の分散は
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>s</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><mn>2</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msup><mi>τ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">s_{t-1}^2(x_t)+\tau^2</annotation></semantics></math>、潜在関数まで既知なら
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>τ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\tau^2</annotation></semantics></math>
+です。正規分布のエントロピーの差を相互情報量の連鎖律で足すと、上の和になります。</p>
+<p>このGPでは事後分散は位置で決まるため、適応的な探索でも、実際に選んだ点列に沿う上の和を
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>γ</mi><mi>T</mi></msub><annotation encoding="application/x-tex">\gamma_T</annotation></semantics></math>
-とします。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>u</mi><mi>/</mi><msup><mi>τ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mi>u</mi><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>τ</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\log(1+u/\tau^2)\ge u\log(1+\tau^{-2})</annotation></semantics></math>
-が
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">u\in[0,1]</annotation></semantics></math>
-で成り立つので、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>t</mi></msub><msubsup><mi>s</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><mn>2</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>2</mn><msub><mi>γ</mi><mi>T</mi></msub><mi>/</mi><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>τ</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sum_t s_{t-1}^2(x_t)\le 2\gamma_T/\log(1+\tau^{-2})</annotation></semantics></math>。Cauchy–Schwarz
-の不等式と
+で抑えられます。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">u\in[0,1]</annotation></semantics></math>
+で
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>u</mi><mi>/</mi><msup><mi>τ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mi>u</mi><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>τ</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\log(1+u/\tau^2)\ge u\log(1+\tau^{-2})</annotation></semantics></math>
+なので、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>t</mi></msub><msubsup><mi>s</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><mn>2</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>2</mn><msub><mi>γ</mi><mi>T</mi></msub><mi>/</mi><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>τ</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sum_t s_{t-1}^2(x_t)\le 2\gamma_T/\log(1+\tau^{-2})</annotation></semantics></math>
+です。Cauchy–Schwarzの不等式と
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mi>t</mi></msub><annotation encoding="application/x-tex">\beta_t</annotation></semantics></math>
 の単調性から、</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>≤</mo><msqrt><mfrac><mrow><mn>8</mn><mspace width="0.167em"></mspace><mi>T</mi><mspace width="0.167em"></mspace><msub><mi>β</mi><mi>T</mi></msub><mspace width="0.167em"></mspace><msub><mi>γ</mi><mi>T</mi></msub></mrow><mrow><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>τ</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">
@@ -1114,13 +1134,15 @@ MPaなら
 <p><strong>学習目標</strong>　一点のEIを共同改善量に拡張し、未知の既存最高値を共同事後で積分する。候補同士の相関がバッチの構成を変える理由を説明する。</p>
 <h3 class="unnumbered unlisted" id="バッチがもたらす改善">8.1
 バッチがもたらす改善</h3>
-<p>正確に測定した過去の最高値を
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+は一度に測る点の数、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mi>q</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">X=(x_1,\ldots,x_q)</annotation></semantics></math>
+はその候補列です。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>x</mi></msub><annotation encoding="application/x-tex">F_x</annotation></semantics></math>
+は入力
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+における潜在応答の事後確率変数、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒟</mi><annotation encoding="application/x-tex">\mathcal D</annotation></semantics></math>
+は手元の観測履歴です。過去の最高値が正確に分かる場合、それを固定の基準値
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
-とし、これから
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
-点を同時に測定します。候補列
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mi>q</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">X=(x_1,\ldots,x_q)</annotation></semantics></math>
-で、実験済みの最高値がいくら上がるかを効用とすると、</p>
+とします。このバッチで最高値が上がる量を効用とすると、</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>;</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>max</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><msub><mi>F</mi><msub><mi>x</mi><mn>1</mn></msub></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>F</mi><msub><mi>x</mi><mi>q</mi></msub></msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>−</mo><mi>b</mi><mo>=</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><munder><mo>max</mo><mrow><mn>1</mn><mo>≤</mo><mi>j</mi><mo>≤</mo><mi>q</mi></mrow></munder><msub><mi>F</mi><msub><mi>x</mi><mi>j</mi></msub></msub><mo>−</mo><mi>b</mi><msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>+</mo></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
 I(X;b)=\max\bigl(b,F_{x_1},\ldots,F_{x_q}\bigr)-b
 =\bigl(\max_{1\le j\le q}F_{x_j}-b\bigr)_+.
@@ -1151,9 +1173,14 @@ q\mathrm{EI}(X)=\int_0^\infty\Pr(G&gt;t)\,dt
 が標本ごとに成立する端点の例です。数値計算用のジッターで完全相関を崩すと、きわめて小さな見かけの追加改善が生じ得ます。</p>
 <h3 class="unnumbered unlisted" id="基準も未知なら一緒に引く">8.3
 基準も未知なら一緒に引く</h3>
-<p>ノイズ付き履歴では、第7章の
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>B</mi></msub><annotation encoding="application/x-tex">M_B</annotation></semantics></math>
-を標本ごとに作ります。潜在量を共通の事後標本で評価する無制約・単目的の形は</p>
+<p>ノイズ付き履歴では、既測定の入力を
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>b</mi><mi>m</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">B=(b_1,\ldots,b_m)</annotation></semantics></math>
+とし、その潜在値のベクトルを
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>B</mi></msub><mo>=</mo><msubsup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>F</mi><msub><mi>b</mi><mi>i</mi></msub></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></msubsup></mrow><annotation encoding="application/x-tex">F_B=(F_{b_i})_{i=1}^m</annotation></semantics></math>、候補側を
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>X</mi></msub><mo>=</mo><msubsup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>F</mi><msub><mi>x</mi><mi>j</mi></msub></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>q</mi></msubsup></mrow><annotation encoding="application/x-tex">F_X=(F_{x_j})_{j=1}^q</annotation></semantics></math>
+とします。一回の共同事後標本から両方のベクトルを取り、基準最高値
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>B</mi></msub><mo>=</mo><msub><mo>max</mo><mi>i</mi></msub><msub><mi>F</mi><msub><mi>b</mi><mi>i</mi></msub></msub></mrow><annotation encoding="application/x-tex">M_B=\max_i F_{b_i}</annotation></semantics></math>
+を標本ごとに作ります。このとき無制約・単目的の qNEI は</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">I</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>𝔼</mi><mrow><msub><mi>F</mi><mi>B</mi></msub><mo>,</mo><msub><mi>F</mi><mi>X</mi></msub><mo>∣</mo><mi>𝒟</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">[</mo><msub><mrow><mo stretchy="true" form="prefix">(</mo><munder><mo>max</mo><mi>j</mi></munder><msub><mi>F</mi><msub><mi>x</mi><mi>j</mi></msub></msub><mo>−</mo><munder><mo>max</mo><mi>i</mi></munder><msub><mi>F</mi><msub><mi>b</mi><mi>i</mi></msub></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo></msub><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
 q\mathrm{NEI}(X)=
 \mathbb E_{F_B,F_X\mid\mathcal D}
@@ -1384,7 +1411,7 @@ MCとQMCの積分誤差。相関0.45の二点における qEI
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∇</mi><mi>X</mi></msub><msub><mi>μ</mi><mi>j</mi></msub><mo>+</mo><msub><mi>∇</mi><mi>X</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>L</mi><mi>j</mi></msub><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\nabla_X\mu_j+\nabla_X(L_j\varepsilon)</annotation></semantics></math>
 です。改善なしの領域では標本勾配はゼロです。最大値の同点や改善ゼロちょうどでは微分可能性が崩れ得ます。標本平均の微分を計算できても、期待値の下で微分と積分を交換するには、局所的な支配関数などの条件を別に確認します。</p>
 <p>探索で使った標本上の最大値は、その標本向けに良くなりやすいので、選んだ候補同士は独立したスクランブルと大きい標本数で再評価します。入力候補ごとに別々の標本を使うより、同じ検証用の基底標本で候補を並べて採点すると、差の推定のばらつきを抑えられることがあります。</p>
-<h3 class="unnumbered unlisted" id="平滑化して対数で集計する">9.4
+<h3 class="unnumbered unlisted" id="sec-batch-logei">9.4
 平滑化して対数で集計する</h3>
 <p>標本
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
@@ -1785,7 +1812,7 @@ MPaだったとき、保留点なしとありの追加改善を計算してく�
 の形に揃えます。境界ちょうどを候補に含める場合は、戻した実装値で丸め後の和と上限を検査します。
 <a
 href="https://botorch.readthedocs.io/en/latest/optim.html">BoTorch最適化API</a></p>
-<h3 class="unnumbered unlisted" id="測定して初めて分かる条件">12.2
+<h3 class="unnumbered unlisted" id="sec-constraint-sign">12.2
 測定して初めて分かる条件</h3>
 <p>潜在平均強度を
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math>、施工性の指標を
@@ -1798,6 +1825,14 @@ href="https://botorch.readthedocs.io/en/latest/optim.html">BoTorch最適化API</
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>L</mi><mo>−</mo><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>g</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>U</mi><mo>≤</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
 g_1(x)=L-w(x)\le0,\qquad g_2(x)=w(x)-U\le0.
 </annotation></semantics></math></p>
+<p>第1・2巻の<strong>適合余裕</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">k</mi></mrow></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g_{\mathrm{slack}}\ge0</annotation></semantics></math>
+を、この巻では<strong>規格差</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mrow><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>=</mo><mi>−</mi><msub><mi>g</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">k</mi></mrow></msub><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g_{\mathrm{violation}}=-g_{\mathrm{slack}}\le0</annotation></semantics></math>
+として表します。例えば下限を0.2だけ上回る候補は、適合余裕が
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.2</mn></mrow><annotation encoding="application/x-tex">+0.2</annotation></semantics></math>、規格差が
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.2</mn></mrow><annotation encoding="application/x-tex">-0.2</annotation></semantics></math>
+です。後者がBoTorchの出力制約に渡す符号で、負の標本を適合側として扱います。理論式では規格差が0の境界も含めます。</p>
 <p>目的は
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>max</mo><mrow><mi>x</mi><mo>∈</mo><msub><mi>𝒳</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub></mrow></msub><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\max_{x\in\mathcal X_\mathrm{in}} f(x)</annotation></semantics></math>、制約は
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g_j(x)\le0</annotation></semantics></math>
@@ -1862,7 +1897,7 @@ href="https://www.cs.princeton.edu/~rpa/pubs/gelbart2014constraints.pdf">Gelbart
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
 を正確に知っているとします。候補の潜在強度
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
-と規格差
+と、<a href="#sec-constraint-sign">§12.2</a>の符号で表した規格差
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>G</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">G_1,\ldots,G_k</annotation></semantics></math>
 に対し、事象
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><msub><mo>⋂</mo><mi>j</mi></msub><mo stretchy="false" form="prefix">{</mo><msub><mi>G</mi><mi>j</mi></msub><mo>≤</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">C=\bigcap_j\{G_j\le0\}</annotation></semantics></math>
@@ -1962,7 +1997,7 @@ id="基準がないときと基準も不確かなとき">13.3
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mn>0</mn></msub><annotation encoding="application/x-tex">b_0</annotation></semantics></math>
 を基準と定める、または新たな合格を得る価値を別に定義します。N08の二標本例では未採用時を0と置き、標本ごとの改善量が4と1になります。基準の実行可能性と最良値を周辺確率や点推定で置き換えると、同じ標本内での目的と制約の組み合わせが変わります。
 <a href="https://arxiv.org/abs/1706.07094">Lethamほか 2019</a></p>
-<h3 class="unnumbered unlisted" id="初期点がすべて不合格の周回">13.4
+<h3 class="unnumbered unlisted" id="sec-logcei">13.4
 初期点がすべて不合格の周回</h3>
 <p>21点の合成格子で、三つの初期点から追加6回を行います。最初は規格差のGPから求めた実行可能確率（PoF）で候補を選びます。合格を得た後は同じ事後で
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>log</mo><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">I</mi></mrow><mo>+</mo><mo>log</mo><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\log\mathrm{EI}+\log\Pr(C)</annotation></semantics></math>
@@ -2055,7 +2090,7 @@ alt="図14.1 合否ラベルで学習したGP分類器と候補提案。合否�
 <figcaption aria-hidden="true">図14.1
 合否ラベルで学習したGP分類器と候補提案。合否ラベルと事後予測確率。点線は、独立な目的のEIも含めて評価した次の候補。</figcaption>
 </figure>
-<h3 class="unnumbered unlisted" id="一回の適合確率と継続的な安全">14.2
+<h3 class="unnumbered unlisted" id="sec-certified-safe-set">14.2
 一回の適合確率と継続的な安全</h3>
 <p>候補の事後適合確率が高いという判断を各ラウンドで繰り返しても、全ラウンドで制約を満たす確率を述べるには追加の計算が必要です。各ラウンドの違反確率が高々
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>δ</mi><mi>t</mi></msub><annotation encoding="application/x-tex">\delta_t</annotation></semantics></math>
@@ -2073,13 +2108,22 @@ alt="図14.1 合否ラベルで学習したGP分類器と候補提案。合否�
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><msub><mo>ℓ</mo><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>L</mi><mi>s</mi></msub><mo stretchy="false" form="prefix">∥</mo><mi>x</mi><mo>−</mo><mi>z</mi><mo stretchy="false" form="postfix">∥</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
 s(x)\ge \ell_t(z)-L_s\lVert x-z\rVert.
 </annotation></semantics></math></p>
-<p>したがって、安全が確認された出発点
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
-から右辺が0以上の範囲へ展開できます。N09はこの不等式を格子で検算します。たとえば
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0.4</mn></mrow><annotation encoding="application/x-tex">z=0.4</annotation></semantics></math>
-で
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>ℓ</mo><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0.68</mn></mrow><annotation encoding="application/x-tex">\ell_t(z)=0.68</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>s</mi></msub><mo>=</mo><mn>2.5</mn></mrow><annotation encoding="application/x-tex">L_s=2.5</annotation></semantics></math>
-なら半径0.272までです。SafeOpt系の保証は、初期安全点、使用するモデルや信頼境界の仮定、安全に到達できる集合に依存します。未知領域により良い条件があっても、安全を保つ経路が証明できる点を対象とします。
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mn>0</mn></msub><annotation encoding="application/x-tex">S_0</annotation></semantics></math>
+を安全が既知の初期点とし、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝒞</mi><mi>t</mi></msub><annotation encoding="application/x-tex">\mathcal C_t</annotation></semantics></math>
+をそれまでに確認・認証した出発点の集合とします（初期状態では
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝒞</mi><mi>t</mi></msub><mo>=</mo><msub><mi>S</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\mathcal C_t=S_0</annotation></semantics></math>）。全ての使用時点と出発点で
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><msub><mo>ℓ</mo><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">s(z)\ge\ell_t(z)</annotation></semantics></math>
+が同時に成立する事象の上で、次の測定に使える<strong>安全集合</strong>を</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝒮</mi><mi>t</mi></msub><mo>=</mo><msub><mi>𝒞</mi><mi>t</mi></msub><mspace width="0.222em"></mspace><mo>∪</mo><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>∈</mo><mi>𝒳</mi><mo>:</mo><mo>∃</mo><mi>z</mi><mo>∈</mo><msub><mi>𝒞</mi><mi>t</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mo>ℓ</mo><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>L</mi><mi>s</mi></msub><mo stretchy="false" form="prefix">∥</mo><mi>x</mi><mo>−</mo><mi>z</mi><mo stretchy="false" form="postfix">∥</mo><mo>≥</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">
+\mathcal S_t=\mathcal C_t\ \cup\
+\{x\in\mathcal X:\exists z\in\mathcal C_t,\ 
+  \ell_t(z)-L_s\lVert x-z\rVert\ge0\}
+</annotation></semantics></math></p>
+<p>と置けます。ここで
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒳</mi><annotation encoding="application/x-tex">\mathcal X</annotation></semantics></math>
+は測定可能な入力の集合です。N09はこの不等式を格子で検算します。例えば
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0.4</mn></mrow><annotation encoding="application/x-tex">z=0.4</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>ℓ</mo><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0.68</mn></mrow><annotation encoding="application/x-tex">\ell_t(z)=0.68</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>s</mi></msub><mo>=</mo><mn>2.5</mn></mrow><annotation encoding="application/x-tex">L_s=2.5</annotation></semantics></math>
+なら、その点から半径0.272までを認証できます。追加の点を次の出発点に使うことで、初期点から安全に到達できる範囲を広げます。SafeOpt系の保証は初期安全点、信頼境界、Lipschitz定数などの仮定に依存します。
 <a href="https://proceedings.mlr.press/v37/sui15.html">Suiほか
 2015</a></p>
 <figure>
@@ -2152,8 +2196,8 @@ p_\mathrm{pass}(x)=\mathbb E_{\Delta\mid x}\left[\Pr(Y_{x+\Delta}\ge h\mid\mathc
 <tbody>
 <tr class="odd">
 <td>実験を投入する前</td>
-<td>入力の制限と実験中に守る安全条件</td>
-<td>第12章、§14.2</td>
+<td>入力の制限、実験中に守る条件と安全集合への所属</td>
+<td>第12章、<a href="#sec-certified-safe-set">§14.2</a></td>
 </tr>
 <tr class="even">
 <td>次に測る条件を選ぶとき</td>
@@ -2263,7 +2307,7 @@ D_w(y)=\max_j w_j(z_j^\star-y_j),\qquad w_j&gt;0
 </ol>
 <h2 class="unnumbered" id="ch-16">第 16 章 超体積と期待超体積改善</h2>
 <p><strong>学習目標</strong>　二目的の超体積を手計算し、参照点を変えると改善量の順位が変わる理由を説明する。改善量の領域を分割し、独立な正規予測でEHVIを計算する。</p>
-<h3 class="unnumbered unlisted" id="支配領域の面積">16.1
+<h3 class="unnumbered unlisted" id="sec-hypervolume">16.1
 支配領域の面積</h3>
 <p>最大化向きの目的ベクトル集合
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
@@ -2413,23 +2457,26 @@ href="https://proceedings.neurips.cc/paper/2020/hash/6fec24eac8f18ed793f5eaad3dd
 <h3 class="unnumbered unlisted"
 id="基準フロント自体が標本ごとに変わる">17.1
 基準フロント自体が標本ごとに変わる</h3>
-<p>ノイズ付き履歴では、測定済みの条件が実際にPareto非劣か、規格を満たすかも不明です。既測定集合
+<p><a href="#sec-hypervolume">§16.1</a>の超体積
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">V</mi></mrow><annotation encoding="application/x-tex">\mathrm{HV}</annotation></semantics></math>
+を、ノイズ付き履歴からの改善に使います。全標本で参照点
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mn>0</mn></msub><annotation encoding="application/x-tex">r_0</annotation></semantics></math>
+を固定します。既測定入力の集合
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
-と新しい候補集合
+と新しい候補入力の集合
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
-の目的値と規格差を一緒に標本化します。標本
+について、潜在目的値と規格差を一緒に引きます。標本
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
-で規格を満たした点の目的ベクトル集合を
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>P</mi><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></msubsup><annotation encoding="application/x-tex">P_B^{(r)}</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>P</mi><mi>X</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></msubsup><annotation encoding="application/x-tex">P_X^{(r)}</annotation></semantics></math>
-と書くと、</p>
+ごとに適合点の目的ベクトルを集め、基準側を
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>P</mi><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></msubsup><annotation encoding="application/x-tex">P_B^{(r)}</annotation></semantics></math>、候補側を
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>P</mi><mi>X</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></msubsup><annotation encoding="application/x-tex">P_X^{(r)}</annotation></semantics></math>
+と書きます。超体積では各比較対象の適合ベクトルのうちPareto非劣なものだけが寄与するため、基準側のフロントも標本ごとに再計算されます。</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">V</mi><mi mathvariant="normal">I</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>𝔼</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">V</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>P</mi><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></msubsup><mo>∪</mo><msubsup><mi>P</mi><mi>X</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></msubsup><mo>;</mo><msub><mi>r</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">V</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>P</mi><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></msubsup><mo>;</mo><msub><mi>r</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>∣</mo><mi>𝒟</mi><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
 q\mathrm{NEHVI}(X)=
 \mathbb E\!\left[\mathrm{HV}(P_B^{(r)}\cup P_X^{(r)};r_0)
 -\mathrm{HV}(P_B^{(r)};r_0)\mid\mathcal D\right].
 </annotation></semantics></math></p>
-<p>ここで
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mn>0</mn></msub><annotation encoding="application/x-tex">r_0</annotation></semantics></math>
-は固定の参照点です。同じ標本の基準と候補を比較します。基準側に合格点がない標本は空集合とし、超体積は0です。すべての候補が不合格ならその標本の改善は0です。基準を観測値や事後平均のフロントに固定すると、支配関係が標本ごとに入れ替わる影響を落とします。基準の潜在値が確定していれば、対応する固定フロントの
+<p>式の二つの超体積は同じ標本から計算します。基準側に合格点がない標本は空集合とし、超体積は0です。すべての候補が不合格ならその標本の改善は0です。基準を観測値や事後平均のフロントに固定すると、支配関係が標本ごとに入れ替わる影響を落とします。基準の潜在値が確定していれば、対応する固定フロントの
 qEHVI に戻ります。 <a
 href="https://papers.nips.cc/paper/2021/hash/11704817e347269b7254e744b5e22dac-Abstract.html">Daultonほか
 2021</a></p>
@@ -4110,10 +4157,20 @@ href="#ch-23">23章</a></td>
 href="#ch-20">20章</a></td>
 </tr>
 <tr class="even">
-<td>LogEI／LogCEI</td>
-<td>EIまたは制約付きEIの対数。バッチ用Log系では平滑化を確認する。</td>
-<td><a href="#ch-6">6章</a>、<a href="#ch-9">9章</a>、<a
-href="#ch-13">13章</a>、<a href="#ch-22">22章</a></td>
+<td>LogEI</td>
+<td>一点での解析的なEIの対数。</td>
+<td><a href="#sec-analytic-logei">§4.4</a>、<a
+href="#sec-stable-logei">§4.5</a></td>
+</tr>
+<tr class="odd">
+<td>qLogEI／qLogNEI</td>
+<td>バッチ改善量を平滑化して対数で集計する。</td>
+<td><a href="#sec-batch-logei">§9.4</a></td>
+</tr>
+<tr class="even">
+<td>LogCEI</td>
+<td>制約付き期待改善の対数。</td>
+<td><a href="#sec-logcei">§13.4</a></td>
 </tr>
 <tr class="odd">
 <td>MES</td>
@@ -4449,7 +4506,7 @@ href="#notebook-materials">N16</a></td>
 </table>
 <h3 class="unnumbered unlisted" id="書籍の引用">書籍の引用</h3>
 <p>tanakako（2026）『Pythonで学ぶベイズ最適化と能動学習 第3巻
-ベイズ最適化の理論と実装』構成改訂版（v1.1.0）。参照箇所の章・節または
+ベイズ最適化の理論と実装』定義補訂版（v1.1.1）。参照箇所の章・節または
 Notebook 番号を添えてください。</p>
 </body>
 </html>

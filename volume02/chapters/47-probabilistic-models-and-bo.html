@@ -720,7 +720,16 @@ div.csl-indent {
 </figcaption>
 </figure>
 </div>
-<p><a href="#fig-p11-bo-update" class="quarto-xref">図&nbsp;<span>47.1</span></a> はこの更新を例示します。合成実験では真の応答が分かるため、評価済み候補の真値の最高と、有限候補全体の真値最高の差を単純リグレットとして記録します。運用を模した推奨リグレットでは、更新後の事後平均が最大の候補を選び、その真値との差を測ります。真値は取得規則や観測更新には使いません。</p>
+<p><a href="#fig-p11-bo-update" class="quarto-xref">図&nbsp;<span>47.1</span></a> はこの更新を例示します。探索する有限候補全体の真の最高値を <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>f</mi><mo>⋆</mo></msup><annotation encoding="application/x-tex">f^\star</annotation></semantics></math>、初期点を含む時点 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> までの測定済み候補を <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>T</mi></msub><annotation encoding="application/x-tex">S_T</annotation></semantics></math>、最後の推薦点を <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>x</mi><mo accent="true">̂</mo></mover><mi>T</mi></msub><annotation encoding="application/x-tex">\widehat x_T</annotation></semantics></math> とします。この実験では全候補から事後平均が最大の点を推薦します。最大化での二つの指標は</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msubsup><mi>r</mi><mi>T</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msubsup></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msup><mi>f</mi><mo>⋆</mo></msup><mo>−</mo><munder><mi mathvariant="normal">max</mi><mrow><mi>x</mi><mo>∈</mo><msub><mi>S</mi><mi>T</mi></msub></mrow></munder><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mtext mathvariant="normal">（単純リグレット）</mtext><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msubsup><mi>r</mi><mi>T</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi></mrow></msubsup></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msup><mi>f</mi><mo>⋆</mo></msup><mo>−</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>x</mi><mo accent="true">̂</mo></mover><mi>T</mi></msub><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mtext mathvariant="normal">（推薦リグレット）</mtext></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+r_T^{\mathrm{obs}} &amp;= f^\star-\max_{x\in S_T} f(x)
+&amp;&amp;\text{（単純リグレット）},\\
+r_T^{\mathrm{rec}} &amp;= f^\star-f(\widehat x_T)
+&amp;&amp;\text{（推薦リグレット）}
+\end{aligned}
+</annotation></semantics></math></p>
+<p>です。試行済み最良点と推薦点の評価には、どちらも測定誤差を含まない真の応答 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> を使います。真値は合成実験の採点に使います。用語は第3巻3.2節と同じです。第1巻12.1節の単純リグレットは、このうち推薦リグレットに対応します。</p>
 <div id="tbl-e10-bo" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-e10-bo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -733,7 +742,7 @@ div.csl-indent {
 <th>事後の核・方式</th>
 <th style="text-align: right;">q</th>
 <th style="text-align: right;">単純リグレット</th>
-<th style="text-align: right;">推奨リグレット</th>
+<th style="text-align: right;">推薦リグレット</th>
 </tr>
 </thead>
 <tbody>
@@ -782,7 +791,7 @@ div.csl-indent {
 </figcaption>
 </figure>
 </div>
-<p>追加6件時の単純リグレット中央値は多くの条件で0に近くなりました。有限格子を8試行するこの例では、Matérnのq=2で0.004、ランダムq=2で0.006でした。推奨リグレットはランダムq=2の0.223に対して、GPを使った取得で0.008〜0.010です。真の最大位置が異なる初期条件やノイズの設定で、この順位が保たれる保証はありません。</p>
+<p>追加6件時の単純リグレット中央値は多くの条件で0に近くなりました。有限格子を8試行するこの例では、Matérnのq=2で0.004、ランダムq=2で0.006でした。推薦リグレットはランダムq=2の0.223に対して、GPを使った取得で0.008〜0.010です。真の最大位置が異なる初期条件やノイズの設定で、この順位が保たれる保証はありません。</p>
 </section>
 <section id="複数の出力と制約" class="level2" data-number="47.5">
 <h2 data-number="47.5" class="anchored" data-anchor-id="複数の出力と制約"><span class="header-section-number">47.5</span> 複数の出力と制約</h2>
