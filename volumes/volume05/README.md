@@ -1,0 +1,8 @@
+# 第5巻 ベイズ最適化の発展理論と実装
+
+tanakako ／ 第1版 v1.0.0 ／ 2026年12月14日
+
+- [正式版PDF](https://tanakakao.github.io/bo-al-book/volume05/BO_AL_book_vol5_v1.0.0.pdf)
+- [Python実習・再現データ](https://tanakakao.github.io/bo-al-book/volume05/BO_AL_book_vol5_v1.0.0_materials.zip)
+- [本文制作ソース](https://tanakakao.github.io/bo-al-book/volume05/BO_AL_book_vol5_v1.0.0_sources.zip)
+- [公開ページと利用条件](https://tanakakao.github.io/bo-al-book/volume05/)
