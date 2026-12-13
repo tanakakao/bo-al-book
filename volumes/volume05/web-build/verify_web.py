@@ -3,6 +3,7 @@ import argparse
 import base64
 from collections import Counter
 from pathlib import Path
+import re
 from urllib.parse import unquote, urlsplit
 
 from lxml import html
@@ -49,6 +50,9 @@ def verify(site):
             assert target in anchors, (filename, href)
             assert not url.fragment or unquote(url.fragment) in anchors[target], (filename, href)
             internal_count += 1
+    style_css = (site / "math.css").read_text()
+    font_paths = set(re.findall(r"url\((fonts/[^()]+\.woff2)\)", style_css))
+    assert font_paths and all((site / p).read_bytes()[:4] == b"wOF2" for p in font_paths)
     assert kinds["ref-"] == 70 and kinds["eq-"] == 279 and kinds["tab-"] == 51, kinds
     assert kinds["images"] == kinds["fig-"] == 96, kinds
     assert kinds["math"] >= kinds["eq-"]

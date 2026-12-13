@@ -304,12 +304,18 @@ def toc_page(chapters):
     return shell("index.html", TITLE, body)
 
 
-def math_css(katex):
-    css = (katex / "dist/katex.min.css").read_text()
-    def inline(m):
-        file = katex / "dist/fonts" / m[1]
-        return "url(data:font/woff2;base64," + base64.b64encode(file.read_bytes()).decode() + ") format(\"woff2\")"
-    return re.sub(r'url\(fonts/([^/()]+\.woff2)\) format\("woff2"\),url\(fonts/[^()]+\.woff\) format\("woff"\),url\(fonts/[^()]+\.ttf\) format\("truetype"\)', inline, css)
+def math_styles(katex, output):
+    css = (katex / "dist/katex.css").read_text()
+    css = re.sub(
+        r'(url\(fonts/[^()]+\.woff2\) format\("woff2"\))\s*,\s*'
+        r'url\(fonts/[^()]+\.woff\) format\("woff"\)\s*,\s*'
+        r'url\(fonts/[^()]+\.ttf\) format\("truetype"\)', r"\1", css)
+    fonts = set(re.findall(r"url\(fonts/([^()]+\.woff2)\)", css))
+    assert fonts and not re.search(r"url\(fonts/[^()]+\.(?:woff|ttf)\)", css)
+    (output / "fonts").mkdir(exist_ok=True)
+    for name in fonts:
+        shutil.copyfile(katex / "dist/fonts" / name, output / "fonts" / name)
+    (output / "math.css").write_text(css)
 
 
 def build(source, output, katex):
@@ -346,9 +352,7 @@ def build(source, output, katex):
         following = chapters[i + 1] if i + 1 < len(chapters) else None
         (output / chapter["file"]).write_text(chapter_html(doc, chapter, before, following))
     (output / "index.html").write_text(toc_page(chapters))
-    css = math_css(katex)
-    assert "url(fonts/" not in css and "data:font/woff2" in css
-    (output / "math.css").write_text(css)
+    math_styles(katex, output)
     shutil.copyfile(katex / "LICENSE", output / "KaTeX-LICENSE.txt")
     shutil.copyfile(HERE / "book.css", output / "book.css")
     kinds = Counter(a.split("-", 1)[0] for a in targets)
