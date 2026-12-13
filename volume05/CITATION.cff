@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "引用には著者名、巻題、版、公開URLを記載してください。"
+type: software
+title: "Pythonで学ぶベイズ最適化・能動学習 第5巻 ベイズ最適化の発展理論と実装"
+authors:
+  - name: tanakako
+version: 1.0.0
+date-released: 2026-12-14
+url: https://tanakakao.github.io/bo-al-book/volume05/
+repository-code: https://github.com/tanakakao/bo-al-book
+preferred-citation:
+  type: book
+  title: "Pythonで学ぶベイズ最適化・能動学習 第5巻 ベイズ最適化の発展理論と実装"
+  authors:
+    - name: tanakako
+  edition: v1.0.0
+  year: 2026
+  url: https://tanakakao.github.io/bo-al-book/volume05/
