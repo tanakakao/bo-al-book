@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="発展的なベイズ最適化の理論とPython実装を解説する日本語教科書。第5巻のウェブ版。">
+<title>付録D　手法一覧・比較表 | 第5巻</title>
+<link rel="canonical" href="https://tanakakao.github.io/bo-al-book/volume05/web/appendix-d.html">
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="math.css">
+</head>
+<body>
+<a class="skip" href="#content">本文へ移動</a>
+<header class="site-header"><div class="inner">
+<a class="book-name" href="index.html">第5巻 ベイズ最適化の発展理論と実装</a>
+<nav aria-label="共通ナビゲーション"><a href="index.html#toc">目次</a><a href="../BO_AL_book_vol5_v1.0.0.pdf">PDF</a><a href="../">教材・制作資料</a></nav>
+</div></header>
+<main id="content" class="content"><h1 class="unnumbered" id="app-d">付録D　手法一覧・比較表</h1>
+<details class="chapter-toc" open><summary>このページの目次</summary><ul><li><a href="#sec-d-1">D.1　基準・高次元構造</a></li><li><a href="#sec-d-2">D.2　離散・組合せ・組成</a></li><li><a href="#sec-d-3">D.3　費用・忠実度・部分観測</a></li><li><a href="#sec-d-4">D.4　安全性・入力摂動・リスク</a></li><li><a href="#sec-d-5">D.5　関連タスク・事前知識</a></li><li><a href="#sec-d-6">D.6　選好と多属性</a></li><li><a href="#sec-d-7">D.7　文脈依存・因果介入</a></li><li><a href="#sec-d-8">D.8　複数の手法を組み合わせる条件</a></li></ul></details><h2 id="sec-d-1">D.1　基準・高次元構造</h2>
+<p>手法の選択は、第36章の問題診断から始める。Coreは基本理論、Establishedは理論・実装・応用が比較的確立した手法、Emergingは発展途上の手法、Experimentalは一般性の検証が進む手法、Out
+of
+Scopeは本巻の主要範囲外を指す。各記述の保証は対応する本文の仮定の下で読む。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表"><table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>手法と本文</th>
+<th>対象とモデル</th>
+<th>獲得関数・候補探索</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GP-UCB（<a href="chapter-01.html#sec-1-2">1.2節</a>）</td>
+<td>基準の単目的。GP。</td>
+<td>平均と信頼幅。列挙・連続最適化。</td>
+</tr>
+<tr class="even">
+<td>SAASBO（<a href="chapter-04.html#sec-4-6">4.6節</a>）</td>
+<td>高次元・疎。逆長さ尺度に縮小事前を置く完全ベイズGP。</td>
+<td>事後平均したEI等。SAAと多始点。</td>
+</tr>
+<tr class="odd">
+<td>MAP-SAAS（<a href="chapter-04.html#sec-4-6">4.6節</a>）</td>
+<td>高次元・推論時間制約。縮小事前の下で点推定GP。</td>
+<td>点推定GPのEI等。多始点。</td>
+</tr>
+<tr class="even">
+<td>REMBO（<a href="chapter-05.html#sec-5-2">5.2節</a>）</td>
+<td>回転を含む低内在次元。乱数線形写像上のGP。</td>
+<td>EI等。埋め込み座標で最適化して写像。</td>
+</tr>
+<tr class="odd">
+<td>ALEBO（<a href="chapter-05.html#sec-5-3">5.3節</a>）</td>
+<td>埋め込みと箱制約。誘導距離を用いるGP。</td>
+<td>EI等。線形不等式下で連続最適化。</td>
+</tr>
+<tr class="even">
+<td>加法GP・Add-GP-UCB（<a href="chapter-05.html#sec-5-6">5.6節</a>）</td>
+<td>相互作用が低次。小さな変数群ごとのGP。</td>
+<td>成分信頼幅の和。分解・共有座標は共同最適化。</td>
+</tr>
+<tr class="odd">
+<td>TuRBO-1／m（<a href="chapter-06.html#sec-6-5">6.5節</a>）</td>
+<td>高次元・複数局所領域。領域ごとの局所GP。</td>
+<td>Thompson sampling。領域内候補プールと更新。</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="基準高次元構造の仮定と適用例">基準・高次元構造の仮定と適用例</h3>
+<p><strong>GP-UCB</strong>（Core） <span class="citation" data-cites="srinivas2010">(<a href="references.html#ref-srinivas2010" role="doc-biblioref">Srinivas ほか
+2010年</a>)</span>。<strong>前提</strong>　同時信頼区間と有界な事前分散。
+<strong>保証と評価</strong>　付録B.1の有限集合リグレット。
+<strong>計算</strong>　厳密GP学習は密行列の分解。
+<strong>利点と限界</strong>　探索幅を明示。信頼幅の較正と近似最大化。
+<strong>適用例</strong>　実験条件調整。</p>
+<p><strong>SAASBO</strong>（Established） <span class="citation" data-cites="eriksson2021">(<a href="references.html#ref-eriksson2021" role="doc-biblioref">Eriksson と Jankowiak
+2021年</a>)</span>。<strong>前提</strong>　軸整列・少数の重要変数。
+<strong>保証と評価</strong>　疎性の診断と経験評価。
+<strong>計算</strong>　仮想モデルごとの予測とNUTS。
+<strong>利点と限界</strong>　変数の不確実性を伝播。回転された有効軸や多くの弱い作用。
+<strong>適用例</strong>　多数の配合因子。</p>
+<p><strong>MAP-SAAS</strong>（Established） <span class="citation" data-cites="eriksson2021">(<a href="references.html#ref-eriksson2021" role="doc-biblioref">Eriksson と Jankowiak
+2021年</a>)</span>。<strong>前提</strong>　疎構造と安定な事後モード。
+<strong>保証と評価</strong>　原著SAASBOの事後積分とは仕様差。
+<strong>計算</strong>　複数の初期値で事後モードを探索。
+<strong>利点と限界</strong>　完全ベイズより軽量化しやすい。尺度の多峰性を拾いにくい。
+<strong>適用例</strong>　多数の装置設定。</p>
+<p><strong>REMBO</strong>（Established） <span class="citation" data-cites="wang2016">(<a href="references.html#ref-wang2016" role="doc-biblioref">Wang
+ほか
+2016年</a>)</span>。<strong>前提</strong>　低次元への依存と探索領域の到達性。
+<strong>保証と評価</strong>　ランクは確率1・有限箱には別条件。
+<strong>計算</strong>　低次元の探索を複数写像で反復。
+<strong>利点と限界</strong>　軸整列を要求しない。クリップで座標が潰れる。
+<strong>適用例</strong>　シミュレータ校正。</p>
+<p><strong>ALEBO</strong>（Established） <span class="citation" data-cites="letham2020">(<a href="references.html#ref-letham2020" role="doc-biblioref">Letham ほか
+2020年</a>)</span>。<strong>前提</strong>　有効部分空間と実行可能なリフト。
+<strong>保証と評価</strong>　実行可能性と実験リグレットを別評価。
+<strong>計算</strong>　制約付きの取得最大化。
+<strong>利点と限界</strong>　境界写像のひずみを抑制。埋め込み次元と計量の選択に依存。
+<strong>適用例</strong>　制約付き設定探索。</p>
+<p><strong>加法GP・Add-GP-UCB</strong>（Established） <span class="citation" data-cites="kandasamy2015">(<a href="references.html#ref-kandasamy2015" role="doc-biblioref">Kandasamy ほか
+2015年</a>)</span>。<strong>前提</strong>　少数次元の加法構造。
+<strong>保証と評価</strong>　付録B.3の条件付き境界。
+<strong>計算</strong>　成分数と各成分の次元に依存。
+<strong>利点と限界</strong>　各成分を分析できる。観測後の成分共分散と群誤指定。
+<strong>適用例</strong>　工程別の因子設計。</p>
+<p><strong>TuRBO-1／m</strong>（Established） <span class="citation" data-cites="eriksson2019">(<a href="references.html#ref-eriksson2019" role="doc-biblioref">Eriksson ほか
+2019年</a>)</span>。<strong>前提</strong>　局所規則性と十分な再初期化予算。
+<strong>保証と評価</strong>　原著の性能例は経験的。
+<strong>計算</strong>　領域ごとのGP学習と予測。
+<strong>利点と限界</strong>　局所尺度と並列資源を活用。狭い領域の固定・早期打切り。
+<strong>適用例</strong>　多峰性チューニング。</p>
+<h2 id="sec-d-2">D.2　離散・組合せ・組成</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表"><table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>手法と本文</th>
+<th>対象とモデル</th>
+<th>獲得関数・候補探索</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>カテゴリGP・混合カーネル（<a href="chapter-07.html#sec-7-4">7.4節</a>）</td>
+<td>名義カテゴリと連続変数。和・積の混合GP。</td>
+<td>EI等。カテゴリ条件付き最適化。</td>
+</tr>
+<tr class="even">
+<td>潜在埋め込みGP（<a href="chapter-07.html#sec-7-5">7.5節</a>）</td>
+<td>カテゴリの類似性を学習。カテゴリを潜在座標化するGP。</td>
+<td>EI等。カテゴリ列挙と連続最適化。</td>
+</tr>
+<tr class="odd">
+<td>BOCS（<a href="chapter-08.html#sec-8-3">8.3節</a>）</td>
+<td>二値組合せ。疎な二次回帰。</td>
+<td>Thompson型。半正定値緩和・焼きなまし等。</td>
+</tr>
+<tr class="even">
+<td>COMBO（<a href="chapter-08.html#sec-8-5">8.5節</a>）</td>
+<td>積グラフ上の組合せ。拡散カーネルGP。</td>
+<td>EI等。離散近傍探索。</td>
+</tr>
+<tr class="odd">
+<td>条件付き・組成BO（<a href="chapter-10.html#sec-10-7">10.7節</a>）</td>
+<td>階層・成分選択と単体。活性集合・単体座標に即したGP。</td>
+<td>EI等または多目的取得。台集合を選び単体上で最適化。</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="離散組合せ組成の仮定と適用例">離散・組合せ・組成の仮定と適用例</h3>
+<p><strong>カテゴリGP・混合カーネル</strong>（Established） <span class="citation" data-cites="ru2020">(<a href="references.html#ref-ru2020" role="doc-biblioref">Ru ほか
+2020年</a>)</span>。<strong>前提</strong>　カテゴリ間の共有構造。
+<strong>保証と評価</strong>　正定値性はカーネル構成で確保。
+<strong>計算</strong>　水準数と組合せ数に依存。
+<strong>利点と限界</strong>　カテゴリと連続の交互作用。未観測カテゴリの類似性は仮定依存。
+<strong>適用例</strong>　材質と温度。</p>
+<p><strong>潜在埋め込みGP</strong>（Established） <span class="citation" data-cites="zhang2020latent">(<a href="references.html#ref-zhang2020latent" role="doc-biblioref">Zhang ほか
+2020年</a>)</span>。<strong>前提</strong>　類似性を低次元距離で表せる。
+<strong>保証と評価</strong>　潜在座標の同定に制約が必要。
+<strong>計算</strong>　埋め込みとGPを同時推定。
+<strong>利点と限界</strong>　水準間の関係を解釈。少標本の幾何は不安定。
+<strong>適用例</strong>　触媒種類と条件。</p>
+<p><strong>BOCS</strong>（Established） <span class="citation" data-cites="baptista2018">(<a href="references.html#ref-baptista2018" role="doc-biblioref">Baptista と Poloczek
+2018年</a>)</span>。<strong>前提</strong>　高次相互作用が限定的。
+<strong>保証と評価</strong>　連続緩和と丸めの品質は別問題。
+<strong>計算</strong>　候補部分で二次組合せ問題。
+<strong>利点と限界</strong>　相互作用係数を読める。強い高次相互作用を表せない。
+<strong>適用例</strong>　部品選択。</p>
+<p><strong>COMBO</strong>（Established） <span class="citation" data-cites="oh2019">(<a href="references.html#ref-oh2019" role="doc-biblioref">Oh ほか
+2019年</a>)</span>。<strong>前提</strong>　グラフ辺に沿った関数の滑らかさ。
+<strong>保証と評価</strong>　カーネルの正定値性・探索は局所。
+<strong>計算</strong>　ラプラシアンと候補近傍に依存。
+<strong>利点と限界</strong>　多水準と隣接関係を表現。グラフの辺が誤ると共有が偏る。
+<strong>適用例</strong>　組合せ材料候補。</p>
+<p><strong>条件付き・組成BO</strong>（Established） <span class="citation" data-cites="scheffe1958">(<a href="references.html#ref-scheffe1958" role="doc-biblioref">Scheffé
+1958年</a>)</span>。<strong>前提</strong>　零成分と活性座標の定義が一貫。
+<strong>保証と評価</strong>　合法候補生成は制約を直接保証。
+<strong>計算</strong>　台集合の数に伴い増加。
+<strong>利点と限界</strong>　比率と材料種を共同選択。希少な台集合でデータ不足。
+<strong>適用例</strong>　材料配合。</p>
+<h2 id="sec-d-3">D.3　費用・忠実度・部分観測</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表"><table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>手法と本文</th>
+<th>対象とモデル</th>
+<th>獲得関数・候補探索</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>費用調整EI・KG（<a href="chapter-11.html#sec-11-3">11.3節</a>）</td>
+<td>異種費用・予算。GPと必要なら費用モデル。</td>
+<td>EI/c・KG/c等。予算内の行動を最適化。</td>
+</tr>
+<tr class="even">
+<td>自己回帰co-kriging（<a href="chapter-12.html#sec-12-2">12.2節</a>）</td>
+<td>複数精度間の共有。低精度GPの線形結合と誤差GP。</td>
+<td>目標応答の取得に接続。精度別行動の最適化。</td>
+</tr>
+<tr class="odd">
+<td>Multi-Fidelity KG（<a href="chapter-13.html#sec-13-2">13.2節</a>）</td>
+<td>目標精度を間接学習。相関付き忠実度GP。</td>
+<td>目標精度の終端価値増分。仮想観測を用いた最適化と目標射影。</td>
+</tr>
+<tr class="even">
+<td>Multi-Fidelity MES（<a href="chapter-13.html#sec-13-3">13.3節</a>）</td>
+<td>最大値の精度別情報。GPと目標最大値の近似標本。</td>
+<td>目標最大値との相互情報。精度条件付き取得最大化。</td>
+</tr>
+<tr class="odd">
+<td>Decoupled KG・HVKG（<a href="chapter-14.html#sec-14-5">14.5節</a>）</td>
+<td>目的・制約の部分測定。部分観測つきの多出力事後。</td>
+<td>終端効用の情報価値。入力・マスク・忠実度を探索。</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="費用忠実度部分観測の仮定と適用例">費用・忠実度・部分観測の仮定と適用例</h3>
+<p><strong>費用調整EI・KG</strong>（Established） <span class="citation" data-cites="lee2020">(<a href="references.html#ref-lee2020" role="doc-biblioref">Lee
+ほか
+2020年</a>)</span>。<strong>前提</strong>　正の費用・終端効用が共通。
+<strong>保証と評価</strong>　一段の基準と多段ベルマン値は別。
+<strong>計算</strong>　KGは仮想更新と内側最適化。
+<strong>利点と限界</strong>　試行数以外で比較できる。費用比は安価な行動へ偏り得る。
+<strong>適用例</strong>　異なる装置時間。</p>
+<p><strong>自己回帰co-kriging</strong>（Core） <span class="citation" data-cites="kennedy2000">(<a href="references.html#ref-kennedy2000" role="doc-biblioref">Kennedy と O’Hagan
+2000年</a>)</span>。<strong>前提</strong>　精度間の係数とずれのモデルが妥当。
+<strong>保証と評価</strong>　予測分散は採用したモデルの下で成立。
+<strong>計算</strong>　全水準の観測数の分解。
+<strong>利点と限界</strong>　系統ずれを推定できる。目標精度のデータ不足で識別困難。
+<strong>適用例</strong>　近似解析と実測。</p>
+<p><strong>Multi-Fidelity KG</strong>（Established） <span class="citation" data-cites="wu2017">(<a href="references.html#ref-wu2017" role="doc-biblioref">Wu と Frazier
+2017年</a>)</span>。<strong>前提</strong>　精度間の情報移転・費用定義。
+<strong>保証と評価</strong>　一段価値はモデルの下で定義。
+<strong>計算</strong>　仮想標本と内側最大化。
+<strong>利点と限界</strong>　安価な間接観測を比較。候補と射影が不整合なら誤評価。
+<strong>適用例</strong>　粗・密メッシュ。</p>
+<p><strong>Multi-Fidelity MES</strong>（Established） <span class="citation" data-cites="takeno2020">(<a href="references.html#ref-takeno2020" role="doc-biblioref">Takeno ほか
+2020年</a>)</span>。<strong>前提</strong>　最大値分布・精度間相関を近似可能。
+<strong>保証と評価</strong>　情報量の近似誤差は別途評価。
+<strong>計算</strong>　最大値標本と相関積分。
+<strong>利点と限界</strong>　目標最大値に直接着目。情報量は実験終端効用と異なり得る。
+<strong>適用例</strong>　可変精度解析。</p>
+<p><strong>Decoupled KG・HVKG</strong>（Established） <span class="citation" data-cites="daulton2023">(<a href="references.html#ref-daulton2023" role="doc-biblioref">Daulton ほか
+2023年</a>)</span>。<strong>前提</strong>　測定可能なマスクと出力の事後が整合。
+<strong>保証と評価</strong>　一段の期待終端改善。
+<strong>計算</strong>　仮想標本数とマスク数に依存。
+<strong>利点と限界</strong>　測定対象自体を最適化。終端値と取得最大化の近似が重い。
+<strong>適用例</strong>　材料の特性測定。</p>
+<h2 id="sec-d-4">D.4　安全性・入力摂動・リスク</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表"><table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>手法と本文</th>
+<th>対象とモデル</th>
+<th>獲得関数・候補探索</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SafeOpt（<a href="chapter-16.html#sec-16-5">16.5節</a>）</td>
+<td>評価中の安全性。安全応答の信頼区間。</td>
+<td>最大化候補・拡張候補の信頼幅。認証済み集合で列挙。</td>
+</tr>
+<tr class="even">
+<td>頑健BO・入力摂動（<a href="chapter-17.html#sec-17-4">17.4節</a>）</td>
+<td>実行入力のばらつき。潜在GPと摂動分布。</td>
+<td>頑健応答の情報量等。固定シナリオのSAA。</td>
+</tr>
+<tr class="odd">
+<td>リスク尺度BO（<a href="chapter-17.html#sec-17-3">17.3節</a>）</td>
+<td>下側の報酬を重視。共同事後と環境シナリオ。</td>
+<td>リスク応答の一段価値等。MCと連続最適化。</td>
+</tr>
+<tr class="even">
+<td>DRO・文脈分布（<a href="chapter-18.html#sec-18-3">18.3節</a>）</td>
+<td>環境分布のずれ。応答GP・分布の曖昧集合。</td>
+<td>最悪期待値の信頼上限等。内側分布問題と外側選択。</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="安全性入力摂動リスクの仮定と適用例">安全性・入力摂動・リスクの仮定と適用例</h3>
+<p><strong>SafeOpt</strong>（Established） <span class="citation" data-cites="sui2015">(<a href="references.html#ref-sui2015" role="doc-biblioref">Sui
+ほか
+2015年</a>)</span>。<strong>前提</strong>　初期安全点・同時被覆・Lipschitz性。
+<strong>保証と評価</strong>　到達可能集合で高確率保証。
+<strong>計算</strong>　候補と安全関係の計算。
+<strong>利点と限界</strong>　継続的に安全集合を拡張。到達不能な領域は対象外。
+<strong>適用例</strong>　装置調整。</p>
+<p><strong>頑健BO・入力摂動</strong>（Established） <span class="citation" data-cites="frohlich2020">(<a href="references.html#ref-frohlich2020" role="doc-biblioref">Fröhlich ほか
+2020年</a>)</span>。<strong>前提</strong>　実行入力の分布と応答が適切。
+<strong>保証と評価</strong>　付録B.6の安定性は別途仮定。
+<strong>計算</strong>　候補×シナリオを共同予測。
+<strong>利点と限界</strong>　ばらつき下の推薦を直接評価。分布外の環境と極端な尾部。
+<strong>適用例</strong>　工程設定。</p>
+<p><strong>リスク尺度BO</strong>（Established） <span class="citation" data-cites="cakmak2020">(<a href="references.html#ref-cakmak2020" role="doc-biblioref">Cakmak ほか
+2020年</a>)</span>。<strong>前提</strong>　尾部標本の代表性・リスク規約の明示。
+<strong>保証と評価</strong>　安定性定理の仮定を参照。
+<strong>計算</strong>　小さい尾部質量ほど必要標本増。
+<strong>利点と限界</strong>　低頻度の低性能を効用に反映。分位境界とモデルずれ。
+<strong>適用例</strong>　歩留のばらつき。</p>
+<p><strong>DRO・文脈分布</strong>（Emerging） <span class="citation" data-cites="kirschner2020">(<a href="references.html#ref-kirschner2020" role="doc-biblioref">Kirschner ほか
+2020年</a>)</span>。<strong>前提</strong>　真の分布を含む集合の妥当性。
+<strong>保証と評価</strong>　原著固有の距離・観測条件下で保証。
+<strong>計算</strong>　内側問題を各候補で解く。
+<strong>利点と限界</strong>　分布ずれへの感度を明示。半径の選択と過度な保守性。
+<strong>適用例</strong>　供給元変化。</p>
+<h2 id="sec-d-5">D.5　関連タスク・事前知識</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表"><table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>手法と本文</th>
+<th>対象とモデル</th>
+<th>獲得関数・候補探索</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Multi-task BO（<a href="chapter-20.html#sec-20-5">20.5節</a>）</td>
+<td>関連タスクから転移。ICM・LMCなどの多タスクGP。</td>
+<td>標的タスクの価値。タスク断面または評価タスクも選択。</td>
+</tr>
+<tr class="even">
+<td>RGPE（<a href="chapter-21.html#sec-21-3">21.3節</a>）</td>
+<td>複数の学習済みタスク。独立GPの順位重み付き和。</td>
+<td>合成事後のEI等。標的空間の取得最適化。</td>
+</tr>
+<tr class="odd">
+<td>TAF（<a href="chapter-21.html#sec-21-4">21.4節</a>）</td>
+<td>過去タスクと改善基準を共有。タスクごとの予測モデル。</td>
+<td>タスク別取得値の重み付き和。標的空間で最大化。</td>
+</tr>
+<tr class="even">
+<td>Prior-guided・PFNs4BO（<a href="chapter-22.html#sec-22-5">22.5節</a>）</td>
+<td>最適化履歴や学習済み事前。元タスクで学習した事前または予測器。</td>
+<td>位置事前で重み付けした取得等。標的候補のスコア最大化。</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="関連タスク事前知識の仮定と適用例">関連タスク・事前知識の仮定と適用例</h3>
+<p><strong>Multi-task BO</strong>（Established） <span class="citation" data-cites="swersky2013">(<a href="references.html#ref-swersky2013" role="doc-biblioref">Swersky ほか
+2013年</a>)</span>。<strong>前提</strong>　タスク共有構造・評価費用の整合。
+<strong>保証と評価</strong>　モデル上の分散低下と正の転移は別。
+<strong>計算</strong>　全タスク観測の共同推論。
+<strong>利点と限界</strong>　情報共有を共分散で表せる。誤相関による負の転移。
+<strong>適用例</strong>　関連製品の工程。</p>
+<p><strong>RGPE</strong>（Established） <span class="citation" data-cites="feurer2018">(<a href="references.html#ref-feurer2018" role="doc-biblioref">Feurer ほか
+2018年</a>)</span>。<strong>前提</strong>　標的の順位で関連性を測れる。
+<strong>保証と評価</strong>　重み計算は有限標本の推定。
+<strong>計算</strong>　各元モデルの順位標本を計算。
+<strong>利点と限界</strong>　元モデルを再利用。標的観測が少ないと不安定。
+<strong>適用例</strong>　既往試験の活用。</p>
+<p><strong>TAF</strong>（Established） <span class="citation" data-cites="wistuba2018">(<a href="references.html#ref-wistuba2018" role="doc-biblioref">Wistuba ほか
+2018年</a>)</span>。<strong>前提</strong>　目的尺度・改善基準と重みの整合。
+<strong>保証と評価</strong>　標的を単独で上回る保証を仮定しない。
+<strong>計算</strong>　元タスク数に比例して取得計算。
+<strong>利点と限界</strong>　既存モデルを独立管理。誘導の方向を誤ると性能低下。
+<strong>適用例</strong>　速度と精度の調整。</p>
+<p><strong>Prior-guided・PFNs4BO</strong>（Emerging） <span class="citation" data-cites="hvarfner2022 muller2023">(<a href="references.html#ref-hvarfner2022" role="doc-biblioref">Hvarfner ほか 2022年</a>;
+<a href="references.html#ref-muller2023" role="doc-biblioref">Müller ほか
+2023年</a>)</span>。<strong>前提</strong>　訓練分布と新規問題の整合。
+<strong>保証と評価</strong>　手法固有条件・分布外は別評価。
+<strong>計算</strong>　事前学習と推論を分けて計測。
+<strong>利点と限界</strong>　過去試行を初期段階から利用。分布変化で負の転移。
+<strong>適用例</strong>　過去の探索履歴。</p>
+<h2 id="sec-d-6">D.6　選好と多属性</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表"><table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>手法と本文</th>
+<th>対象とモデル</th>
+<th>獲得関数・候補探索</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Preference GP（<a href="chapter-23.html#sec-23-4">23.4節</a>）</td>
+<td>対比較から潜在効用。GPとprobit尤度。</td>
+<td>予測又は選好BOの取得へ。潜在値のMAPとLaplace。</td>
+</tr>
+<tr class="even">
+<td>Preferential BO・qEUBO（<a href="chapter-24.html#sec-24-2">24.2節</a>）</td>
+<td>潜在効用を最大化。比較尤度つきGP。</td>
+<td>候補中の最良効用の期待。比較集合を共同最適化。</td>
+</tr>
+<tr class="odd">
+<td>BOPE（<a href="chapter-25.html#sec-25-4">25.4節</a>）</td>
+<td>複数属性と人の評価。応答モデルと潜在効用モデル。</td>
+<td>選好探索と設計評価を交互に選択。属性候補と入力候補の別最適化。</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="選好と多属性の仮定と適用例">選好と多属性の仮定と適用例</h3>
+<p><strong>Preference GP</strong>（Established） <span class="citation" data-cites="chu2005">(<a href="references.html#ref-chu2005" role="doc-biblioref">Chu と
+Ghahramani
+2005年</a>)</span>。<strong>前提</strong>　比較差尺度と観測モデルの妥当性。
+<strong>保証と評価</strong>　加法定数の同定に規約が必要。
+<strong>計算</strong>　比較とGPの行列計算。
+<strong>利点と限界</strong>　相対回答から順位を学習。非定常選好と比較グラフの断絶。
+<strong>適用例</strong>　デザイン評価。</p>
+<p><strong>Preferential BO・qEUBO</strong>（Established） <span class="citation" data-cites="gonzalez2017 astudillo2023qeubo">(<a href="references.html#ref-gonzalez2017" role="doc-biblioref">González ほか 2017年</a>;
+<a href="references.html#ref-astudillo2023qeubo" role="doc-biblioref">Astudillo ほか
+2023年</a>)</span>。<strong>前提</strong>　比較選択モデルと効用の整合。
+<strong>保証と評価</strong>　qEUBOの結果は論文の比較条件に依存。
+<strong>計算</strong>　共同標本で候補集合を評価。
+<strong>利点と限界</strong>　比較の費用を意思決定へ組込める。比較誤りや疲労の影響。
+<strong>適用例</strong>　外観評価。</p>
+<p><strong>BOPE</strong>（Established） <span class="citation" data-cites="lin2022">(<a href="references.html#ref-lin2022" role="doc-biblioref">Lin
+ほか
+2022年</a>)</span>。<strong>前提</strong>　可到達属性域・選好モデルの整合。
+<strong>保証と評価</strong>　評価と比較の配分は問題依存。
+<strong>計算</strong>　二つのモデルと二種類の行動。
+<strong>利点と限界</strong>　トレードオフを学習。回答者の揺れや提示バイアス。
+<strong>適用例</strong>　性能と外観。</p>
+<h2 id="sec-d-7">D.7　文脈依存・因果介入</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表"><table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>手法と本文</th>
+<th>対象とモデル</th>
+<th>獲得関数・候補探索</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Contextual GP-UCB（<a href="chapter-27.html#sec-27-3">27.3節</a>）</td>
+<td>決定前に文脈を観測。決定・文脈の結合GP。</td>
+<td>観測文脈断面のUCB。文脈別実行可能集合で最大化。</td>
+</tr>
+<tr class="even">
+<td>Causal BO（<a href="chapter-31.html#sec-31-3">31.3節</a>）</td>
+<td>操作対象と値の決定。因果グラフと介入効果のGP。</td>
+<td>費用付き因果EI等。介入集合と介入値の探索。</td>
+</tr>
+<tr class="odd">
+<td>制約付き因果BO（<a href="chapter-32.html#sec-32-1">32.1節</a>）</td>
+<td>介入効果と実行条件。目的・制約の因果モデル。</td>
+<td>制約付き因果取得。実行可能な介入集合を探索。</td>
+</tr>
+<tr class="even">
+<td>因果エントロピー最適化（<a href="chapter-32.html#sec-32-3">32.3節</a>）</td>
+<td>観測か介入かを選択。構造と関数の事後。</td>
+<td>最適介入に関する情報量。費用と介入候補を比較。</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="文脈依存因果介入の仮定と適用例">文脈依存・因果介入の仮定と適用例</h3>
+<p><strong>Contextual GP-UCB</strong>（Established） <span class="citation" data-cites="krause2011">(<a href="references.html#ref-krause2011" role="doc-biblioref">Krause と Ong
+2011年</a>)</span>。<strong>前提</strong>　決定時に文脈利用可・同時被覆。
+<strong>保証と評価</strong>　付録B.2の方策に対するリグレット。
+<strong>計算</strong>　結合データと候補の予測。
+<strong>利点と限界</strong>　環境別の行動を学べる。潜在文脈・条件付き分布変化。
+<strong>適用例</strong>　原材料ロット差。</p>
+<p><strong>Causal BO</strong>（Emerging） <span class="citation" data-cites="aglietti2020">(<a href="references.html#ref-aglietti2020" role="doc-biblioref">Aglietti ほか
+2020年</a>)</span>。<strong>前提</strong>　候補機構・識別・操作可能性。
+<strong>保証と評価</strong>　識別と介入集合削減は各定理の条件下。
+<strong>計算</strong>　候補集合と介入期待値の積分。
+<strong>利点と限界</strong>　観測情報を利用して介入を絞る。誤グラフや未測定交絡。
+<strong>適用例</strong>　工程への介入。</p>
+<p><strong>制約付き因果BO</strong>（Emerging） <span class="citation" data-cites="aglietti2023constrained">(<a href="references.html#ref-aglietti2023constrained" role="doc-biblioref">Aglietti ほか
+2023年</a>)</span>。<strong>前提</strong>　結果と制約の因果構造・観測設計。
+<strong>保証と評価</strong>　介入の効果と試行中安全の保証は異なる。
+<strong>計算</strong>　複数結果と介入ごとの効果推定。
+<strong>利点と限界</strong>　目標と制約を介入として評価。制約応答の識別失敗。
+<strong>適用例</strong>　工程変更。</p>
+<p><strong>因果エントロピー最適化</strong>（Experimental） <span class="citation" data-cites="branchini2023">(<a href="references.html#ref-branchini2023" role="doc-biblioref">Branchini ほか
+2023年</a>)</span>。<strong>前提</strong>　候補グラフと実験が識別に資する。
+<strong>保証と評価</strong>　候補モデル外では保証を置かない。
+<strong>計算</strong>　グラフ・効果・最適点の積分。
+<strong>利点と限界</strong>　最適化と構造不確実性を関連付け。同定不能なら情報取得の価値が低い。
+<strong>適用例</strong>　装置機構の診断。</p>
+<h2 id="sec-d-8">D.8　複数の手法を組み合わせる条件</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表"><table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>組合せ</th>
+<th>揃える数学的条件</th>
+<th>検査</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>混合と多目的</td>
+<td>同じ合法候補集合・基準点・目的方向</td>
+<td>各カテゴリの連続断面と共同バッチ事後を確かめる。</td>
+</tr>
+<tr class="even">
+<td>忠実度と部分測定</td>
+<td>目標忠実度の効用と観測マスクに沿う尤度</td>
+<td>マスク変更前後の訓練行数と目標応答を比較する。</td>
+</tr>
+<tr class="odd">
+<td>転移と忠実度</td>
+<td>同じ標的と水準間バイアスの表現</td>
+<td>元タスクの類似性と低忠実度の相関を別々に除外して比較する。</td>
+</tr>
+<tr class="even">
+<td>文脈と安全</td>
+<td>文脈が決定前に利用可能で、各断面を同時被覆</td>
+<td>初期安全点と移動経路の運用条件を確認する。</td>
+</tr>
+<tr class="odd">
+<td>摂動と多目的</td>
+<td>各目的の周辺分布に加えて共同シナリオを保持</td>
+<td>頑健な目的ベクトルと運用時の超体積を評価する。</td>
+</tr>
+<tr class="even">
+<td>選好と制約</td>
+<td>選好が定義される属性範囲と実行可能集合の整合</td>
+<td>比較だけの行動と測定実験の費用を記録する。</td>
+</tr>
+<tr class="odd">
+<td>因果と費用</td>
+<td>操作可能集合と比較可能な介入後効用</td>
+<td>識別条件と費用計上先を固定して比較する。</td>
+</tr>
+</tbody>
+</table>
+</div><p>第33章の複合問題では、候補を提案できること、観測後の事後分布を更新できること、共通の終端効用で比較できることを順に確かめる。</p>
+<nav class="chapter-nav" aria-label="前後のページ"><a href="appendix-c.html">← 前へ　付録C　数値計算と実装上の注意</a><a class="next" rel="next" href="appendix-e.html">次へ　付録E　ライブラリ対応表</a></nav></main>
+<footer class="site-footer">tanakako ／ 第1版 v1.0.0　<a href="../LICENSE.md">利用条件</a>　<a href="../../">シリーズ一覧</a></footer>
+</body>
+</html>

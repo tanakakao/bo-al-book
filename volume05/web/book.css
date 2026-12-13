@@ -1,0 +1,70 @@
+:root {
+  color-scheme: light;
+  --text: #192c3a;
+  --heading: #143c60;
+  --link: #17558b;
+  --muted: #41586a;
+  --rule: #d8e3eb;
+  --paper: #fff;
+  --panel: #f2f6f9;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font: 1rem/1.8 system-ui, "Noto Sans CJK JP", sans-serif;
+}
+a { color: var(--link); text-underline-offset: .16em; }
+a:focus-visible, summary:focus-visible, [tabindex="0"]:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+.skip { position: absolute; left: -1000px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 2; background: white; padding: .3rem .6rem; }
+.site-header { border-bottom: 1px solid var(--rule); background: var(--panel); }
+.site-header .inner, .content, .site-footer { max-width: 58rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
+.site-header .inner { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .45rem 1.4rem; padding-block: .8rem; }
+.book-name { font-weight: 650; text-decoration: none; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; font-size: .9rem; }
+.content { padding-block: 2.25rem 3rem; min-width: 0; }
+h1, h2, h3, h4 { color: var(--heading); line-height: 1.45; overflow-wrap: anywhere; }
+h1 { margin: 0 0 1rem; font-size: clamp(1.65rem, 4.3vw, 2.42rem); }
+h2 { margin-top: 2.1rem; font-size: clamp(1.2rem, 3.2vw, 1.55rem); }
+h3 { margin-top: 1.8rem; font-size: 1.12rem; }
+p { margin-block: .85rem; }
+.section-context, .edition { color: var(--muted); font-size: .92rem; margin: 0 0 .45rem; }
+.chapter-toc { margin-block: 1.35rem; padding: .75rem 1rem; background: var(--panel); border-left: 3px solid #759ab6; }
+summary { cursor: pointer; font-weight: 630; color: var(--heading); }
+.chapter-toc ul, .book-toc ul { list-style: none; margin: .45rem 0; padding-inline-start: 0; }
+.chapter-toc li, .book-toc li { margin: .25rem 0; }
+.main-links, .chapter-nav { display: flex; gap: .7rem 1.4rem; flex-wrap: wrap; }
+.read-button { color: white; background: var(--link); padding: .55rem .9rem; border-radius: .3rem; font-weight: 650; text-decoration: none; }
+.chapter-nav { padding-top: 1.1rem; margin-top: 2rem; border-top: 1px solid var(--rule); justify-content: space-between; }
+.chapter-nav a { flex: 1 1 17rem; overflow-wrap: anywhere; }
+.chapter-nav .next { text-align: right; }
+.site-footer { border-top: 1px solid var(--rule); padding-block: 1.1rem 1.8rem; font-size: .9rem; color: var(--muted); }
+figure { margin: 1.55rem 0; text-align: center; }
+figure img { max-width: 100%; height: auto; }
+figcaption, caption { color: var(--muted); font-size: .94rem; line-height: 1.55; }
+figcaption { margin-top: .5rem; text-align: left; }
+.table-scroll { position: relative; max-width: 100%; overflow-x: auto; margin: 1.5rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: .94rem; }
+caption { text-align: left; margin-bottom: .5rem; }
+th, td { vertical-align: top; border-bottom: 1px solid var(--rule); padding: .45rem .6rem; text-align: start; overflow-wrap: anywhere; }
+th { color: var(--heading); background: var(--panel); }
+td p, th p { margin-block: .35rem; }
+pre { padding: .85rem 1rem; background: var(--panel); overflow-x: auto; border-radius: .3rem; }
+pre code { white-space: pre; overflow-wrap: normal; }
+code { font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-size: .92em; overflow-wrap: anywhere; }
+.katex-display, .math.display { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: .22rem; scrollbar-width: thin; }
+.katex-display > .katex { min-width: max-content; padding-inline: .15rem; }
+.math.inline { display: inline; }
+.content :is(h2, h3, h4, figure, table, .math.display) { scroll-margin-top: 1rem; }
+.content #refs { overflow-wrap: anywhere; }
+.csl-entry { padding-left: 1.6rem; text-indent: -1.6rem; margin-bottom: .75rem; }
+@media (max-width: 38rem) {
+  .content { padding-top: 1.45rem; line-height: 1.75; }
+  .chapter-nav .next { text-align: left; }
+  .table-scroll table { min-width: 26rem; }
+}

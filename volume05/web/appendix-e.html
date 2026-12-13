@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="発展的なベイズ最適化の理論とPython実装を解説する日本語教科書。第5巻のウェブ版。">
+<title>付録E　ライブラリ対応表 | 第5巻</title>
+<link rel="canonical" href="https://tanakakao.github.io/bo-al-book/volume05/web/appendix-e.html">
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="math.css">
+</head>
+<body>
+<a class="skip" href="#content">本文へ移動</a>
+<header class="site-header"><div class="inner">
+<a class="book-name" href="index.html">第5巻 ベイズ最適化の発展理論と実装</a>
+<nav aria-label="共通ナビゲーション"><a href="index.html#toc">目次</a><a href="../BO_AL_book_vol5_v1.0.0.pdf">PDF</a><a href="../">教材・制作資料</a></nav>
+</div></header>
+<main id="content" class="content"><h1 class="unnumbered" id="app-e">付録E　ライブラリ対応表</h1>
+<details class="chapter-toc" open><summary>このページの目次</summary><ul><li><a href="#sec-e-1">E.1　BoTorchの取得・最適化</a></li><li><a href="#sec-e-2">E.2　モデル部品と拡張</a></li><li><a href="#sec-e-3">E.3　robotorchanの公開例</a></li><li><a href="#sec-e-4">E.4　周辺ライブラリ</a></li><li><a href="#sec-e-5">E.5　対応を読み替えるときの確認</a></li></ul></details><h2 id="sec-e-1">E.1　BoTorchの取得・最適化</h2>
+<p>2026年12月13日確認。BoTorch 0.18.1、GPyTorch 1.15.2、PyTorch 2.15.0
+CPU版を使用した。本表の「既収録の実行」は掲載済みの実行記録を確認した項目、「付録実習で実行」はN36で再計算した項目、「公開文書」は仕様の確認である。表の実行は記載の構成と入力に限る。</p>
+<p><strong>SAAS・完全ベイズ</strong>（BoTorch・既収録の実行）</p>
+<p>SaasFullyBayesianSingleTaskGP、<br>
+fit_fully_bayesian_model_nuts。<br>
+探索例の設定。全ての縮小事前やGPの保証は対象外。 <a href="https://botorch.readthedocs.io/en/v0.18.1/models.html">確認先</a>。</p>
+<p><strong>混合変数とカテゴリ</strong>（BoTorch・既収録の実行）</p>
+<p>MixedSingleTaskGP、<br>
+optimize_acqf_mixed、<br>
+optimize_acqf_mixed_alternating。<br>
+制約形式と共同バッチ生成をOptimizerごとに確認。 <a href="https://botorch.readthedocs.io/en/v0.18.1/optim.html">確認先</a>。</p>
+<p><strong>多目的・離散候補</strong>（BoTorch・既収録の実行）</p>
+<p>qLogNoisyExpectedHypervolumeImprovement、<br>
+optimize_acqf_discrete。<br>
+有限候補集合での検証。部分測定と同じ仕様を仮定しない。 <a href="https://botorch.readthedocs.io/en/v0.18.1/acquisition.html">確認先</a>。</p>
+<p><strong>忠実度・費用</strong>（BoTorch・既収録の実行）</p>
+<p>SingleTaskMultiFidelityGP、<br>
+qMultiFidelityKnowledgeGradient、<br>
+qMultiFidelityMaxValueEntropy。<br>
+目標射影と費用を個別に指定した設定。 <a href="https://botorch.readthedocs.io/en/v0.18.1/acquisition.html">確認先</a>。</p>
+<p><strong>多目的と部分測定</strong>（BoTorch・既収録の実行）</p>
+<p>qHypervolumeKnowledgeGradient、<br>
+ModelListGP。<br>
+前者は出力別取得、後者は独立モデルの一出力だけ更新。 <a href="https://botorch.readthedocs.io/en/v0.18.1/acquisition.html">確認先</a>。</p>
+<p><strong>保留結果・幻想モデル</strong>（BoTorch・付録実習で実行）</p>
+<p>SingleTaskGP.fantasize、<br>
+SobolQMCNormalSampler。<br>
+観測ノイズを含む標準fantasy。未観測出力の独立追加とは別。 <a href="https://botorch.readthedocs.io/en/v0.18.1/models.html">確認先</a>。</p>
+<h2 id="sec-e-2">E.2　モデル部品と拡張</h2>
+<p><strong>入力摂動・リスク</strong>（BoTorch・既収録の実行）</p>
+<p>InputPerturbation、<br>
+CVaR、<br>
+qSimpleRegret。<br>
+BoTorchの有限標本の順位規約と、<a href="chapter-17.html#eq-17-5">式(17.5)</a>の尾部質量の按分を区別。 <a href="https://botorch.readthedocs.io/en/v0.18.1/acquisition.html">確認先</a>。</p>
+<p><strong>多タスク・文脈断面</strong>（BoTorch・既収録の実行）</p>
+<p>MultiTaskGP、<br>
+optimize_acqfのfixed_features。<br>
+文脈分布変化や未知文脈を自動処理する機能とは区別。 <a href="https://botorch.readthedocs.io/en/v0.18.1/models.html">確認先</a>。</p>
+<p><strong>選好・比較後の効用</strong>（BoTorch・既収録の実行）</p>
+<p>PairwiseGP、<br>
+qExpectedUtilityOfBestOption、<br>
+LearnedObjective。<br>
+probit比較と対応する効用モデル設定に限定。 <a href="https://botorch.readthedocs.io/en/v0.18.1/acquisition.html">確認先</a>。</p>
+<p><strong>モデル部品</strong>（GPyTorch・実行と公開文書）</p>
+<p>ExactMarginalLogLikelihood、<br>
+IndexKernel、<br>
+AdditiveKernel。<br>
+周辺尤度は実習で実行、カーネル一覧は文書確認。GPyTorchは探索ループを担当しない。
+<a href="https://docs.gpytorch.ai/en/v1.15.2/kernels.html">確認先</a>。</p>
+<p><strong>安全性・因果の統合</strong>（BoTorch／GPyTorch・実行は部品・教科書実装）</p>
+<p>SingleTaskGP等を審査や介入表現に組み込む。<br>
+SafeOpt原著、または一般SCM機構の一式として認証しない。 <a href="https://botorch.readthedocs.io/en/v0.18.1/models.html">確認先</a>。</p>
+<h2 id="sec-e-3">E.3　robotorchanの公開例</h2>
+<p>実行版コミットは
+<code>75fc83e7b273461054fa3b14d2b7801d094f9a51</code>。確認したmainの先端は
+<code>ff3a7c873a464e1d8bc5dab5e108b9c88b1b016e</code>。この版でも、公開APIを使う例を含むN00〜N36の全Notebookを実行した。対応範囲は記録した実習の設定に限る。</p>
+<p><strong>組合せ・混合</strong>（robotorchan・既収録の実行）</p>
+<p>RN07a・RN07bの組合せ実習、<br>
+MixedVariableSpace。<br>
+一般積グラフや任意の制約が原著と同じ範囲とは限らない。</p>
+<p><strong>転移</strong>（robotorchan・既収録の実行）</p>
+<p>RGPE、<br>
+TAFの公開候補生成。<br>
+個別実行ログにある単発・混合バッチの範囲。</p>
+<p><strong>文脈・因果</strong>（robotorchan・既収録の実行）</p>
+<p>文脈固定の候補生成、<br>
+GPStructuralCausalModel、<br>
+CausalBOStudy。<br>
+グラフを既知としたGP-SCMと介入。未知グラフの自動同定は対象外。</p>
+<p><strong>Study・二値分類</strong>（robotorchan・既収録の実行）</p>
+<p>create_study、<br>
+Trial、<br>
+MixedVariableSpace、<br>
+BinarySingleTaskGPClassifier。<br>
+同一Studyで全機能を合成した例とは区別。乱数列完全復元は未検証。</p>
+<p><strong>制作時のmain</strong>（robotorchan・全実習を再実行）</p>
+<p>公開APIを使用する例を含む全Notebook。<br>
+適用範囲は各実習の構成・入力・記録した依存版に限る。</p>
+<h2 id="sec-e-4">E.4　周辺ライブラリ</h2>
+<p>周辺ライブラリの公式文書と、保存した比較結果を参照する。比較時の探索戦略、訓練データ、予算は第35章と対応表の証拠列で照合できる。</p>
+<p><strong>試行管理・複数目的・出力制約</strong>（Ax・公開文書）</p>
+<p>Client.configure_optimization。<br>
+本書の合成複合例と同条件での実行は未検証。 <a href="https://ax.dev/docs/recipes/outcome-constraints/">確認先</a>。</p>
+<p><strong>多目的・制約のサンプラー</strong>（Optuna・保存結果と公開文書）</p>
+<p>TPESampler、<br>
+NSGAIISampler、<br>
+constraints_func。<br>
+保存したTPEの条件と公式にあるNSGA-II等を区別。 <a href="https://optuna.readthedocs.io/en/v5.1.0/reference/samplers/index.html">確認先</a>。</p>
+<p><strong>多忠実度モデリング</strong>（Emukit・公開文書）</p>
+<p>LinearMultiFidelityKernel。<br>
+制作時点で別版が存在。文書版で確認したカーネルの範囲。 <a href="https://emukit.readthedocs.io/en/latest/api/emukit.multi_fidelity.kernels.html">確認先</a>。</p>
+<p><strong>対比較モデル</strong>（AEPsych・公開文書）</p>
+<p>PairwiseProbitModel。<br>
+本書内で追加実行は未実施。比較実験運用は別に検証する。 <a href="https://aepsych.org/docs/gp_intro">確認先</a>。</p>
+<h2 id="sec-e-5">E.5　対応を読み替えるときの確認</h2>
+<p>公開APIの存在、対象バージョンでの実行、既存手法の定理の適用はそれぞれ異なる。例えばGPの信頼区間を計算できても、それだけでSafeOptと同じ安全拡張規則にはならない。混合Optimizerと多出力モデルを使う場合、共同事後と取得関数が要求するshape、制約の符号、丸め後の条件を
+<a href="appendix-c.html#sec-c-3">C.3節</a>、<a href="appendix-c.html#sec-c-4">C.4節</a>
+の順に照合する。</p>
+<p>本書の説明用実装は、安定した全候補列挙や固定共分散の例も含む。製品版の大規模Optimizerや未知因果グラフの同定に関する包括的な対応状況は、表の確認範囲外である。対応表のTSVには版、正確な公開API名、証拠ファイルと出典を収めた。</p>
+<nav class="chapter-nav" aria-label="前後のページ"><a href="appendix-d.html">← 前へ　付録D　手法一覧・比較表</a><a class="next" rel="next" href="appendix-f.html">次へ　付録F　用語・記号一覧</a></nav></main>
+<footer class="site-footer">tanakako ／ 第1版 v1.0.0　<a href="../LICENSE.md">利用条件</a>　<a href="../../">シリーズ一覧</a></footer>
+</body>
+</html>

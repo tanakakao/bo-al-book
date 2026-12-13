@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="発展的なベイズ最適化の理論とPython実装を解説する日本語教科書。第5巻のウェブ版。">
+<title>付録F　用語・記号一覧 | 第5巻</title>
+<link rel="canonical" href="https://tanakakao.github.io/bo-al-book/volume05/web/appendix-f.html">
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="math.css">
+</head>
+<body>
+<a class="skip" href="#content">本文へ移動</a>
+<header class="site-header"><div class="inner">
+<a class="book-name" href="index.html">第5巻 ベイズ最適化の発展理論と実装</a>
+<nav aria-label="共通ナビゲーション"><a href="index.html#toc">目次</a><a href="../BO_AL_book_vol5_v1.0.0.pdf">PDF</a><a href="../">教材・制作資料</a></nav>
+</div></header>
+<main id="content" class="content"><h1 class="unnumbered" id="app-f">付録F　用語・記号一覧</h1>
+<details class="chapter-toc" open><summary>このページの目次</summary><ul><li><a href="#sec-f-1">F.1　逐次意思決定</a></li><li><a href="#sec-f-2">F.2　空間とモデル</a></li><li><a href="#sec-f-3">F.3　評価構造・安全・頑健性</a></li><li><a href="#sec-f-4">F.4　転移・選好・文脈</a></li><li><a href="#sec-f-5">F.5　因果と実装・評価</a></li><li><a href="#sec-f-6">F.6　共通の記号</a></li><li><a href="#sec-f-7">F.7　章別の記号</a></li></ul></details><h2 id="sec-f-1">F.1　逐次意思決定</h2>
+<p>節番号から本文の定義・導出箇所へ移動できる。本文中の用語の予告は索引に含めていない。共通の最適化向きは最大化であり、章別の符号規約はF.7節に示す。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表"><table>
+<colgroup>
+<col style="width: 22%">
+<col style="width: 27%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>用語・略語</th>
+<th>英語</th>
+<th>定義・参照節</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>探索空間</td>
+<td>Search space</td>
+<td>型・境界・入力制約を満たす設計点の集合。 <a href="chapter-01.html#sec-1-1">1.1節</a>。</td>
+</tr>
+<tr class="even">
+<td>潜在応答</td>
+<td>Latent response</td>
+<td>観測雑音を加える前の未知の応答。事後分布を持つ。 <a href="chapter-01.html#sec-1-1">1.1節</a>。</td>
+</tr>
+<tr class="odd">
+<td>ガウス過程（GP）</td>
+<td>Gaussian process</td>
+<td>任意の有限入力集合上の関数値が同時正規分布に従う確率過程。 <a href="chapter-01.html#sec-1-2">1.2節</a>。</td>
+</tr>
+<tr class="even">
+<td>事後分布</td>
+<td>Posterior distribution</td>
+<td>データに条件づけた未知量の分布。平均・分散と共同依存を含む。 <a href="chapter-01.html#sec-1-2">1.2節</a>。</td>
+</tr>
+<tr class="odd">
+<td>獲得関数</td>
+<td>Acquisition function</td>
+<td>履歴に基づき評価行動へ値を割り当てる関数。効用や情報量などで定義する。
+<a href="chapter-01.html#sec-1-2">1.2節</a>。</td>
+</tr>
+<tr class="even">
+<td>タスク</td>
+<td>Task</td>
+<td>関連する目的関数や実験条件を識別する変数。 <a href="chapter-02.html#sec-2-1">2.1節</a>。</td>
+</tr>
+<tr class="odd">
+<td>文脈</td>
+<td>Context</td>
+<td>決定に先立って利用可能な環境条件。基本設定では決定者の操作対象外。
+<a href="chapter-02.html#sec-2-1">2.1節</a>。</td>
+</tr>
+<tr class="even">
+<td>忠実度</td>
+<td>Fidelity</td>
+<td>目標応答に関する評価精度・情報源を区別する変数。目標水準を別に指定する。
+<a href="chapter-02.html#sec-2-1">2.1節</a>。</td>
+</tr>
+<tr class="odd">
+<td>評価マスク</td>
+<td>Evaluation mask</td>
+<td>どの出力を測定するかを表す非空の0/1ベクトル。 <a href="chapter-02.html#sec-2-2">2.2節</a>。</td>
+</tr>
+<tr class="even">
+<td>評価行動</td>
+<td>Evaluation action</td>
+<td>入力、忠実度、測定対象などを含む実験時点での選択。 <a href="chapter-02.html#sec-2-2">2.2節</a>。</td>
+</tr>
+<tr class="odd">
+<td>確率的制約</td>
+<td>Probabilistic constraint</td>
+<td>制約成立確率に下限を課す条件。確率を取る対象を指定する。 <a href="chapter-02.html#sec-2-3">2.3節</a>。</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="効用評価費用リグレット">効用・評価費用・リグレット</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表"><table>
+<colgroup>
+<col style="width: 22%">
+<col style="width: 27%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>用語・略語</th>
+<th>英語</th>
+<th>定義・参照節</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>終端効用</td>
+<td>Terminal utility</td>
+<td>実験終了後の推薦に対するスカラー価値。多目的ならPareto集合や効用関数で測る。
+<a href="chapter-02.html#sec-2-4">2.4節</a>。</td>
+</tr>
+<tr class="even">
+<td>評価費用</td>
+<td>Evaluation cost</td>
+<td>評価行動が消費する資源。単位と確定・確率の別を指定する。 <a href="chapter-02.html#sec-2-5">2.5節</a>。</td>
+</tr>
+<tr class="odd">
+<td>情報価値（VOI）</td>
+<td>Value of information</td>
+<td>追加観測によって得られる最適な事後意思決定価値の期待増分。 <a href="chapter-02.html#sec-2-5">2.5節</a>。</td>
+</tr>
+<tr class="even">
+<td>単純リグレット</td>
+<td>Simple regret</td>
+<td>真の最適値と試行済みの最良真値との差。 <a href="chapter-02.html#sec-2-6">2.6節</a>。</td>
+</tr>
+<tr class="odd">
+<td>推薦リグレット</td>
+<td>Recommendation regret</td>
+<td>真の最適値と終端に推薦した点の真値との差。 <a href="chapter-02.html#sec-2-6">2.6節</a>。</td>
+</tr>
+<tr class="even">
+<td>累積リグレット</td>
+<td>Cumulative regret</td>
+<td>各時点の実行した決定とその時点の最適な真値の差の和。 <a href="chapter-02.html#sec-2-6">2.6節</a>。</td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="sec-f-2">F.2　空間とモデル</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表"><table>
+<colgroup>
+<col style="width: 22%">
+<col style="width: 27%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>用語・略語</th>
+<th>英語</th>
+<th>定義・参照節</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>距離集中</td>
+<td>Distance concentration</td>
+<td>特定の分布と距離において相対的な距離のばらつきが縮小すること。 <a href="chapter-03.html#sec-3-2">3.2節</a>。</td>
+</tr>
+<tr class="even">
+<td>自動関連度決定（ARD）</td>
+<td>Automatic relevance determination</td>
+<td>各入力軸に別のカーネル尺度を与える方法。 <a href="chapter-03.html#sec-3-4">3.4節</a>。</td>
+</tr>
+<tr class="odd">
+<td>有効次元</td>
+<td>Effective dimension</td>
+<td>指定した関数近似と誤差尺度で、目的関数が依存する方向の次元。 <a href="chapter-03.html#sec-3-5">3.5節</a>。</td>
+</tr>
+<tr class="even">
+<td>内在次元</td>
+<td>Intrinsic dimension</td>
+<td>分布の台またはデータ多様体の自由次元。局所・大域を区別する。 <a href="chapter-03.html#sec-3-5">3.5節</a>。</td>
+</tr>
+<tr class="odd">
+<td>疎性</td>
+<td>Sparsity</td>
+<td>対象とする係数や変数のうち、少数が主に作用する構造。 <a href="chapter-03.html#sec-3-6">3.6節</a>。</td>
+</tr>
+<tr class="even">
+<td>縮小事前分布</td>
+<td>Shrinkage prior</td>
+<td>大半の成分をゼロ付近としながら大きな成分を許す事前。 <a href="chapter-04.html#sec-4-1">4.1節</a>。</td>
+</tr>
+<tr class="odd">
+<td>馬蹄型事前分布</td>
+<td>Horseshoe prior</td>
+<td>正規の尺度を半Cauchy型の大域・局所尺度で与える事前分布。 <a href="chapter-04.html#sec-4-2">4.2節</a>。</td>
+</tr>
+<tr class="even">
+<td>疎な軸整列部分空間（SAAS）</td>
+<td>Sparse axis-aligned subspace</td>
+<td>少数の座標方向で応答がよく変化すると仮定する縮小構造。 <a href="chapter-04.html#sec-4-3">4.3節</a>。</td>
+</tr>
+<tr class="odd">
+<td>ランダム埋め込み（REMBO）</td>
+<td>Random embedding</td>
+<td>低次元座標からランダムな線形写像を通じて元の空間へ候補を生成する方法。
+<a href="chapter-05.html#sec-5-2">5.2節</a>。</td>
+</tr>
+<tr class="even">
+<td>加法ガウス過程</td>
+<td>Additive GP</td>
+<td>部分入力ごとの成分関数を足し合わせて応答をモデル化するGP。 <a href="chapter-05.html#sec-5-5">5.5節</a>。</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="局所探索離散空間組成">局所探索・離散空間・組成</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表"><table>
+<colgroup>
+<col style="width: 22%">
+<col style="width: 27%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>用語・略語</th>
+<th>英語</th>
+<th>定義・参照節</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>信頼領域</td>
+<td>Trust region</td>
+<td>現在の中心周辺に候補探索を制限する領域。 <a href="chapter-06.html#sec-6-2">6.2節</a>。</td>
+</tr>
+<tr class="even">
+<td>トンプソンサンプリング（TS）</td>
+<td>Thompson sampling</td>
+<td>事後から関数やパラメータを引き、その標本下で最適化する候補選択法。
+<a href="chapter-06.html#sec-6-4">6.4節</a>。</td>
+</tr>
+<tr class="odd">
+<td>名義カテゴリ</td>
+<td>Nominal category</td>
+<td>水準間に本質的な順序を持たない離散変数。 <a href="chapter-07.html#sec-7-1">7.1節</a>。</td>
+</tr>
+<tr class="even">
+<td>ハミング距離</td>
+<td>Hamming distance</td>
+<td>同じ長さのベクトルで値の異なる座標の個数。 <a href="chapter-07.html#sec-7-3">7.3節</a>。</td>
+</tr>
+<tr class="odd">
+<td>組合せ探索空間</td>
+<td>Combinatorial search space</td>
+<td>部分集合、順列、グラフなどを要素とする候補集合。 <a href="chapter-08.html#sec-8-1">8.1節</a>。</td>
+</tr>
+<tr class="even">
+<td>拡散カーネル</td>
+<td>Diffusion kernel</td>
+<td>グラフラプラシアンの負の定数倍の行列指数で定めるカーネル。 <a href="chapter-08.html#sec-8-4">8.4節</a>。</td>
+</tr>
+<tr class="odd">
+<td>混合空間</td>
+<td>Mixed search space</td>
+<td>連続型と離散型の入力を含み、交互作用や共通制約を表現する空間。 <a href="chapter-09.html#sec-9-1">9.1節</a>。</td>
+</tr>
+<tr class="even">
+<td>単体</td>
+<td>Simplex</td>
+<td>組成では非負成分の総和を1とする集合。成分数がmなら自由次元はm−1。 <a href="chapter-10.html#sec-10-3">10.3節</a>。</td>
+</tr>
+<tr class="odd">
+<td>活性成分</td>
+<td>Active component</td>
+<td>採用フラグと比率制約で指定する組成の支持集合に属する成分。 <a href="chapter-10.html#sec-10-5">10.5節</a>。</td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="sec-f-3">F.3　評価構造・安全・頑健性</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表"><table>
+<colgroup>
+<col style="width: 22%">
+<col style="width: 27%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>用語・略語</th>
+<th>英語</th>
+<th>定義・参照節</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>期待改善（EI）</td>
+<td>Expected improvement</td>
+<td>現在の基準値を上回る量の正部分の事後期待。 <a href="chapter-11.html#sec-11-3">11.3節</a>。</td>
+</tr>
+<tr class="even">
+<td>知識勾配（KG）</td>
+<td>Knowledge gradient</td>
+<td>観測の前後で最適な終端推薦を選び直すときの事後価値の期待増分。 <a href="chapter-11.html#sec-11-4">11.4節</a>。</td>
+</tr>
+<tr class="odd">
+<td>共クリギング</td>
+<td>Co-kriging</td>
+<td>関連応答の共同共分散を使って別水準・出力の応答を予測する方法。 <a href="chapter-12.html#sec-12-2">12.2節</a>。</td>
+</tr>
+<tr class="even">
+<td>最大値エントロピー探索（MES）</td>
+<td>Max-value entropy search</td>
+<td>評価と目標関数の最大値との相互情報を使う候補選択。 <a href="chapter-13.html#sec-13-3">13.3節</a>。</td>
+</tr>
+<tr class="odd">
+<td>分離評価</td>
+<td>Decoupled evaluation</td>
+<td>各入力でどの出力を測るかも評価行動に含める設定。 <a href="chapter-14.html#sec-14-1">14.1節</a>。</td>
+</tr>
+<tr class="even">
+<td>保留点</td>
+<td>Pending point</td>
+<td>評価が予約・開始され、結果が現在の履歴にまだ存在しない行動。 <a href="chapter-15.html#sec-15-2">15.2節</a>。</td>
+</tr>
+<tr class="odd">
+<td>幻想化</td>
+<td>Fantasization</td>
+<td>未観測の値を共同事後からサンプルし、仮の観測後モデルで価値を評価する操作。
+<a href="chapter-15.html#sec-15-2">15.2節</a>。</td>
+</tr>
+<tr class="even">
+<td>安全集合</td>
+<td>Safe set</td>
+<td>同時信頼事象と仮定に基づき、その場での評価が安全と認証された集合。
+<a href="chapter-16.html#sec-16-3">16.3節</a>。</td>
+</tr>
+<tr class="odd">
+<td>到達可能性</td>
+<td>Reachability</td>
+<td>初期安全集合から、採用した安全拡張規則を順に適用して認証可能な範囲。
+<a href="chapter-16.html#sec-16-3">16.3節</a>。</td>
+</tr>
+<tr class="even">
+<td>入力不確実性</td>
+<td>Input uncertainty</td>
+<td>指定入力と実行入力のずれの分布または許容集合。 <a href="chapter-17.html#sec-17-1">17.1節</a>。</td>
+</tr>
+<tr class="odd">
+<td>頑健性</td>
+<td>Robustness</td>
+<td>指定した摂動や分布の範囲で性能や制約成立を保つ性質。 <a href="chapter-17.html#sec-17-2">17.2節</a>。</td>
+</tr>
+<tr class="even">
+<td>リスク尺度</td>
+<td>Risk measure</td>
+<td>応答分布の不利なばらつきや尾を評価する汎関数。 <a href="chapter-17.html#sec-17-3">17.3節</a>。</td>
+</tr>
+<tr class="odd">
+<td>下側分位／下側尾部平均（VaR／CVaR）</td>
+<td>Lower-tail value-at-risk / conditional value-at-risk</td>
+<td>最大化報酬の下側分位、または分位積分を尾部質量で割った平均。 <a href="chapter-17.html#sec-17-3">17.3節</a>。</td>
+</tr>
+<tr class="even">
+<td>チャンス制約</td>
+<td>Chance constraint</td>
+<td>運用時の乱数について制約成立確率に所定の下限を課す条件。 <a href="chapter-18.html#sec-18-2">18.2節</a>。</td>
+</tr>
+<tr class="odd">
+<td>分布ロバスト最適化（DRO）</td>
+<td>Distributionally robust optimization</td>
+<td>環境分布の候補集合の中で最も不利な分布に対する価値を最適化する方法。
+<a href="chapter-18.html#sec-18-3">18.3節</a>。</td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="sec-f-4">F.4　転移・選好・文脈</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表"><table>
+<colgroup>
+<col style="width: 22%">
+<col style="width: 27%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>用語・略語</th>
+<th>英語</th>
+<th>定義・参照節</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>共変量シフト</td>
+<td>Covariate shift</td>
+<td>入力分布が変化し、条件付き応答分布は同じとする設定。 <a href="chapter-19.html#sec-19-2">19.2節</a>。</td>
+</tr>
+<tr class="even">
+<td>負の転移</td>
+<td>Negative transfer</td>
+<td>同一の標的条件で、転移元を使う方策が標的単独より低性能となる現象。
+<a href="chapter-19.html#sec-19-4">19.4節</a>。</td>
+</tr>
+<tr class="odd">
+<td>内在的共地域化モデル（ICM）</td>
+<td>Intrinsic coregionalization model</td>
+<td>入力のカーネルとタスク間行列の積で共同共分散を表すモデル。 <a href="chapter-20.html#sec-20-1">20.1節</a>。</td>
+</tr>
+<tr class="even">
+<td>共地域化の線形モデル（LMC）</td>
+<td>Linear model of coregionalization</td>
+<td>独立な潜在過程の線形混合で出力やタスクの依存を表すモデル。 <a href="chapter-20.html#sec-20-1">20.1節</a>。</td>
+</tr>
+<tr class="odd">
+<td>順位重み付きGPアンサンブル（RGPE）</td>
+<td>Ranking-weighted Gaussian process ensemble</td>
+<td>標的データの順位を予測する精度により各GPを重み付けする方法。 <a href="chapter-21.html#sec-21-3">21.3節</a>。</td>
+</tr>
+<tr class="even">
+<td>転移獲得関数（TAF）</td>
+<td>Transfer acquisition function</td>
+<td>元タスクと標的タスクの改善指標を取得値として重み付けする方法。 <a href="chapter-21.html#sec-21-4">21.4節</a>。</td>
+</tr>
+<tr class="odd">
+<td>経験Bayes</td>
+<td>Empirical Bayes</td>
+<td>複数データから事前分布を規定するパラメータを推定して用いる方法。 <a href="chapter-22.html#sec-22-2">22.2節</a>。</td>
+</tr>
+<tr class="even">
+<td>事前データ適合ネットワーク（PFN）</td>
+<td>Prior-data fitted network</td>
+<td>事前分布由来の模擬問題を学習し、未知データ集合から予測を近似するネットワーク。
+<a href="chapter-22.html#sec-22-5">22.5節</a>。</td>
+</tr>
+<tr class="odd">
+<td>潜在効用</td>
+<td>Latent utility</td>
+<td>観測された比較を説明する未観測の価値尺度。位置・尺度の同定には規約を要する。
+<a href="chapter-23.html#sec-23-1">23.1節</a>。</td>
+</tr>
+<tr class="even">
+<td>比較尤度</td>
+<td>Pairwise likelihood</td>
+<td>提示した選択肢間の潜在効用差に条件づけた回答の確率。 <a href="chapter-23.html#sec-23-2">23.2節</a>。</td>
+</tr>
+<tr class="odd">
+<td>ラプラス近似</td>
+<td>Laplace approximation</td>
+<td>事後モードで対数密度を二次近似し、曲率から正規近似を得る方法。 <a href="chapter-23.html#sec-23-4">23.4節</a>。</td>
+</tr>
+<tr class="even">
+<td>最良選択肢の期待効用（EUBO）</td>
+<td>Expected utility of the best option</td>
+<td>候補集合の潜在効用の最大値を事後平均した取得値。 <a href="chapter-24.html#sec-24-2">24.2節</a>。</td>
+</tr>
+<tr class="odd">
+<td>選好探索付きベイズ最適化（BOPE）</td>
+<td>Bayesian optimization with preference exploration</td>
+<td>属性の測定で結果モデルを、対比較で意思決定者の効用を学ぶ枠組み。 <a href="chapter-25.html#sec-25-2">25.2節</a>。</td>
+</tr>
+<tr class="even">
+<td>文脈依存方策</td>
+<td>Contextual policy</td>
+<td>観測できる文脈から実行可能な決定への写像。 <a href="chapter-26.html#sec-26-2">26.2節</a>。</td>
+</tr>
+<tr class="odd">
+<td>文脈リグレット</td>
+<td>Contextual regret</td>
+<td>各文脈において選べた最適な真値との比較で定義するリグレット。 <a href="chapter-26.html#sec-26-2">26.2節</a>。</td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="sec-f-5">F.5　因果と実装・評価</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表"><table>
+<colgroup>
+<col style="width: 22%">
+<col style="width: 27%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>用語・略語</th>
+<th>英語</th>
+<th>定義・参照節</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>有向非巡回グラフ（DAG）</td>
+<td>Directed acyclic graph</td>
+<td>矢印に沿う閉路が存在しない有向グラフ。 <a href="chapter-29.html#sec-29-1">29.1節</a>。</td>
+</tr>
+<tr class="even">
+<td>構造因果モデル（SCM）</td>
+<td>Structural causal model</td>
+<td>外生変数と、各内生変数の親からの構造方程式で機構を表すモデル。 <a href="chapter-29.html#sec-29-1">29.1節</a>。</td>
+</tr>
+<tr class="odd">
+<td>介入（do）</td>
+<td>Intervention</td>
+<td>対象変数の生成機構を外部操作で置き換えること。硬い介入は指定定数に置換する。
+<a href="chapter-29.html#sec-29-2">29.2節</a>。</td>
+</tr>
+<tr class="even">
+<td>交絡</td>
+<td>Confounding</td>
+<td>処置と結果が共通原因の影響等を受け、観測関連に非因果の成分が混じること。
+<a href="chapter-29.html#sec-29-3">29.3節</a>。</td>
+</tr>
+<tr class="odd">
+<td>d分離</td>
+<td>d-separation</td>
+<td>条件づけに応じた経路の開閉から、DAGの含意する条件付き独立性を判定する基準。
+<a href="chapter-29.html#sec-29-3">29.3節</a>。</td>
+</tr>
+<tr class="even">
+<td>バックドア調整</td>
+<td>Backdoor adjustment</td>
+<td>処置に入る経路を塞ぐ適切な変数集合で条件付き結果を標準化する方法。
+<a href="chapter-29.html#sec-29-4">29.4節</a>。</td>
+</tr>
+<tr class="odd">
+<td>フロントドア調整</td>
+<td>Frontdoor adjustment</td>
+<td>媒介への経路と交絡に関する条件から、媒介の分布を使って介入効果を識別する方法。
+<a href="chapter-29.html#sec-29-5">29.5節</a>。</td>
+</tr>
+<tr class="even">
+<td>因果識別可能性</td>
+<td>Causal identifiability</td>
+<td>対象の因果量が利用可能な分布と仮定から一意に定まる性質。 <a href="chapter-29.html#sec-29-6">29.6節</a>。</td>
+</tr>
+<tr class="odd">
+<td>最小介入集合（MIS）</td>
+<td>Minimal intervention set</td>
+<td>所与のグラフに整合する全SCM・対応値で、目的平均を保つ真部分集合が存在しない介入集合。
+<a href="chapter-31.html#sec-31-2">31.2節</a>。</td>
+</tr>
+<tr class="even">
+<td>取得最適化器</td>
+<td>Acquisition optimizer</td>
+<td>獲得関数と実行可能条件から候補を探索する処理。 <a href="chapter-34.html#sec-34-2">34.2節</a>。</td>
+</tr>
+<tr class="odd">
+<td>候補提案と結果登録</td>
+<td>Ask–Tell</td>
+<td>候補を提案する操作と評価結果を状態に追加する操作を分けたインターフェース。
+<a href="chapter-34.html#sec-34-3">34.3節</a>。</td>
+</tr>
+<tr class="even">
+<td>超体積（HV）</td>
+<td>Hypervolume</td>
+<td>基準点と非劣集合の間で支配される領域の測度。目的方向と基準点を揃える。
+<a href="chapter-35.html#sec-35-2">35.2節</a>。</td>
+</tr>
+<tr class="odd">
+<td>対応比較</td>
+<td>Paired comparison</td>
+<td>初期点、Seedなどを合わせた反復の差を観測単位とする比較。 <a href="chapter-35.html#sec-35-4">35.4節</a>。</td>
+</tr>
+<tr class="even">
+<td>疑似逐次実験</td>
+<td>Pseudo-sequential experiment</td>
+<td>固定済みの候補と観測値を用い、実験順だけを逐次選択として再現する評価。
+<a href="chapter-35.html#sec-35-6">35.6節</a>。</td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="sec-f-6">F.6　共通の記号</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表"><table>
+<colgroup>
+<col style="width: 26%">
+<col style="width: 73%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>記号</th>
+<th>型・意味・参照節</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi mathvariant="script">X</mi></mrow><annotation encoding="application/x-tex">x\in\mathcal X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathcal" style="margin-right:0.14643em;">X</span></span></span></span></span></td>
+<td>決定変数。連続ではベクトル、混合空間では各型の成分を持つタプル。 <a href="chapter-01.html#sec-1-1">1.1節</a>。</td>
+</tr>
+<tr class="even">
+<td><span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>∈</mo><mi mathvariant="script">C</mi></mrow><annotation encoding="application/x-tex">c\in\mathcal C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathcal" style="margin-right:0.05834em;">C</span></span></span></span></span></td>
+<td>文脈。現時点で観測した環境条件。<span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C(a)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mclose">)</span></span></span></span></span>
+は別の記号。 <a href="chapter-02.html#sec-2-1">2.1節</a>。</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo separator="true">,</mo><msup><mi>τ</mi><mo>⋆</mo></msup><mo>∈</mo><mi mathvariant="script">T</mi></mrow><annotation encoding="application/x-tex">\tau,\tau^\star\in\mathcal T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8831em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">⋆</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathcal" style="margin-right:0.25417em;">T</span></span></span></span></span></td>
+<td>タスク識別子と標的タスク。実験で操作できるかは問題に依存する。 <a href="chapter-02.html#sec-2-1">2.1節</a>。</td>
+</tr>
+<tr class="even">
+<td><span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo separator="true">,</mo><msup><mi>s</mi><mo>⋆</mo></msup><mo>∈</mo><mi mathvariant="script">S</mi></mrow><annotation encoding="application/x-tex">s,s^\star\in\mathcal S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8831em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">⋆</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathcal" style="margin-right:0.075em;">S</span></span></span></span></span></td>
+<td>連続または離散の忠実度と目標忠実度。 <a href="chapter-02.html#sec-2-1">2.1節</a>。</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">A</mi><mo stretchy="false">(</mo><mi>c</mi><mo separator="true">,</mo><mi>τ</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">\mathcal A(c,\tau),a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal">A</span><span class="mopen">(</span><span class="mord mathnormal">c</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span></span></span></span></span></td>
+<td>利用可能な評価行動の集合とその要素。標準の形は
+<span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>s</mi><mo separator="true">,</mo><mi>M</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">a=(x,s,M)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">M</span><span class="mclose">)</span></span></span></span></span>。
+<a href="chapter-02.html#sec-2-2">2.2節</a>。</td>
+</tr>
+<tr class="even">
+<td><span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo separator="true">,</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">F,f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">F</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span></span></span></span></span></td>
+<td>潜在応答の確率量とその実現。<span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span></span>
+出力の場合は
+<span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi mathvariant="double-struck">R</mi><mi>m</mi></msup></mrow><annotation encoding="application/x-tex">\mathbb R^m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6889em;"></span><span class="mord"><span class="mord mathbb">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span></span></span></span></span></span></span></span></span>
+のベクトル。 <a href="chapter-02.html#sec-2-2">2.2節</a>。</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo separator="true">,</mo><msub><mi>H</mi><mi>M</mi></msub></mrow><annotation encoding="application/x-tex">M,H_M</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">M</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.10903em;">M</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></td>
+<td><span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span></span>
+次元の二値評価マスクと、測る
+<span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span></span>
+成分を取り出す
+<span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>×</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">k\times m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span></span>
+行列。 <a href="chapter-02.html#sec-2-2">2.2節</a>。</td>
+</tr>
+<tr class="even">
+<td><span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>a</mi></msub><mo separator="true">,</mo><msub><mi>ε</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">Y_a,\varepsilon_a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">a</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">ε</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">a</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></td>
+<td>評価行動
+<span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></span>
+で得る観測ベクトルと観測誤差。ともに
+<span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span></span>
+次元。 <a href="chapter-02.html#sec-2-2">2.2節</a>。</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">D_t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></td>
+<td>時点
+<span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span></span>
+までの実際に得たデータ。保留結果と区別する。 <a href="chapter-02.html#sec-2-3">2.3節</a>。</td>
+</tr>
+<tr class="even">
+<td><span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>j</mi></msub><mo separator="true">,</mo><msub><mi>g</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">G_j,g_j</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.05724em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.05724em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span></td>
+<td><span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.05724em;">j</span></span></span></span></span>
+番目の潜在制約応答の確率変数と実現。通常の制約表現は
+<span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>j</mi></msub><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g_j\le 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9221em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.05724em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span>。
+<a href="chapter-02.html#sec-2-3">2.3節</a>。</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo separator="true">,</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">U,V</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">U</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">V</span></span></span></span></span></td>
+<td>応答をスカラーに写す効用
+<span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi></mrow><annotation encoding="application/x-tex">U</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">U</span></span></span></span></span>
+と、最適な推薦の事後価値
+<span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">V</span></span></span></span></span>。
+<a href="chapter-02.html#sec-2-4">2.4節</a>。</td>
+</tr>
+<tr class="even">
+<td><span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mi mathvariant="sans-serif">C</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">C(a),\mathsf C(a),B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathsf">C</span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span></span></span></span></span></td>
+<td>行動の確定費用、確率的費用、総予算。評価資源の単位を揃える。 <a href="chapter-02.html#sec-2-5">2.5節</a>。</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>t</mi></msub><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\alpha_t(a)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0037em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mclose">)</span></span></span></span></span></td>
+<td>時点
+<span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span></span>
+のスカラー取得値。本書の取得値は大きい方を選ぶ。 <a href="chapter-02.html#sec-2-5">2.5節</a>。</td>
+</tr>
+<tr class="even">
+<td><span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>x</mi><mo>^</mo></mover><mi>t</mi></msub><mo separator="true">,</mo><msup><mi>f</mi><mo>⋆</mo></msup></mrow><annotation encoding="application/x-tex">\hat x_t,f^\star</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">^</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">⋆</span></span></span></span></span></span></span></span></span></span></span></span></td>
+<td>時点
+<span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span></span>
+での推薦点と、真の目標効用の最大値。 <a href="chapter-02.html#sec-2-6">2.6節</a>。</td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="sec-f-7">F.7　章別の記号</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表"><table>
+<colgroup>
+<col style="width: 26%">
+<col style="width: 73%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>記号</th>
+<th>型・意味・参照節</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo separator="true">,</mo><msub><mi>μ</mi><mi>t</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><msub><mi>σ</mi><mi>t</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">K,\mu_t(x),\sigma_t(x)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">K</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span></span></td>
+<td>Gram行列、事後平均、潜在応答の事後標準偏差。 <a href="chapter-01.html#sec-1-2">1.2節</a>。</td>
+</tr>
+<tr class="even">
+<td><span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span></span></span></span></span></td>
+<td>グラフのラプラシアン。付録CではCholesky因子として局所的に再使用する。
+<a href="chapter-08.html#sec-8-4">8.4節</a>。</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi mathvariant="normal">Δ</mi><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\Delta^{m-1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">Δ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">m</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span></span></span></span></span></td>
+<td><span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span></span>
+成分の組成単体。成分が非負で、和が1。 <a href="chapter-10.html#sec-10-3">10.3節</a>。</td>
+</tr>
+<tr class="even">
+<td><span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>t</mi></msub><mo separator="true">,</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">S_t,h</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">h</span></span></span></span></span></td>
+<td>認証済みの安全集合と安全閾値。報酬型安全指標は
+<span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≥</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">g(x)\ge h</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span></span>。
+<a href="chapter-16.html#sec-16-3">16.3節</a>。</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo separator="true">,</mo><msub><mi>P</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">W,P_x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">W</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></td>
+<td>入力摂動と、設計点ごとの運用時の実現入力分布。 <a href="chapter-17.html#sec-17-1">17.1節</a>。</td>
+</tr>
+<tr class="even">
+<td><span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span></td>
+<td>下側尾部に含める確率質量。取得値
+<span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>t</mi></msub><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\alpha_t(a)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0037em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mclose">)</span></span></span></span></span>
+と区別する。 <a href="chapter-17.html#sec-17-3">17.3節</a>。</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>P</mi><mo separator="true">,</mo><mi>Q</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">W_1(P,Q)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">Q</span><span class="mclose">)</span></span></span></span></span></td>
+<td>確率分布
+<span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo separator="true">,</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">P,Q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">Q</span></span></span></span></span>
+間の1次Wasserstein距離。有限な1次モーメントを仮定する。 <a href="appendix-b.html#sec-b-6">B.6節</a>。</td>
+</tr>
+<tr class="even">
+<td><span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo separator="true">,</mo><mi mathvariant="normal">ℓ</mi></mrow><annotation encoding="application/x-tex">u,\ell</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">u</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">ℓ</span></span></span></span></span></td>
+<td>比較対象の潜在効用とラベル。周辺の式では比較行列を併記する。 <a href="chapter-23.html#sec-23-3">23.3節</a>。</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\pi(c)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">π</span><span class="mopen">(</span><span class="mord mathnormal">c</span><span class="mclose">)</span></span></span></span></span></td>
+<td>知らされた文脈
+<span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span></span>
+に対し実行する決定を返す方策。 <a href="chapter-26.html#sec-26-2">26.2節</a>。</td>
+</tr>
+<tr class="even">
+<td><span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">do</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>X</mi><mo>=</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{do}(X=x)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">do</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span></span></td>
+<td>SCMの
+<span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span></span></span></span></span>
+の機構を定数
+<span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span>
+に置き換える介入指定。 <a href="chapter-29.html#sec-29-2">29.2節</a>。</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mi>t</mi></msub><mo separator="true">,</mo><msub><mi>γ</mi><mi>T</mi></msub></mrow><annotation encoding="application/x-tex">\beta_t,\gamma_T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05278em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0528em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05556em;">γ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0556em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.13889em;">T</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></td>
+<td>時点
+<span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span></span>
+の信頼幅係数と、<span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span></span></span></span></span>
+回までの最大情報利得。 <a href="appendix-b.html#sec-b-2">B.2節</a>。</td>
+</tr>
+<tr class="even">
+<td><span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub></mrow><annotation encoding="application/x-tex">R_T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.13889em;">T</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></td>
+<td>時点
+<span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span>
+から
+<span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span></span></span></span></span>
+の逐次決定に関する累積リグレット。 <a href="chapter-02.html#sec-2-6">2.6節</a>。</td>
+</tr>
+</tbody>
+</table>
+</div><nav class="chapter-nav" aria-label="前後のページ"><a href="appendix-e.html">← 前へ　付録E　ライブラリ対応表</a><a class="next" rel="next" href="references.html">次へ　参考文献</a></nav></main>
+<footer class="site-footer">tanakako ／ 第1版 v1.0.0　<a href="../LICENSE.md">利用条件</a>　<a href="../../">シリーズ一覧</a></footer>
+</body>
+</html>
