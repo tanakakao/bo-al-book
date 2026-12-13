@@ -68,3 +68,12 @@ code { font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-size: .92e
   .chapter-nav .next { text-align: left; }
   .table-scroll table { min-width: 26rem; }
 }
+/* Keep screen-reader math within its local layout and scroll display equations as one unit. */
+.katex { position: relative; }
+.math.display .katex-display { min-width: max-content; max-width: none; overflow: visible; }
+.math.display .katex-display .katex-html:has(> .tag) { padding-inline: 2.75em; }
+.math.display { display: block; position: relative; }
+@media (max-width: 24rem) {
+  .content { overflow-wrap: anywhere; }
+  .math.inline { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: middle; }
+}
