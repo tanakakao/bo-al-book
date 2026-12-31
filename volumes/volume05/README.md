@@ -1,5 +1,7 @@
 # 第5巻 ベイズ最適化の発展理論と実装
 
+[robotorchan 対応の合同実習と実行手順](../../practice/)（2027年1月1日）
+
 tanakako ／ 第1版 v1.0.0 ／ 2026年12月14日
 
 - [ウェブ版](https://tanakakao.github.io/bo-al-book/volume05/web/)
