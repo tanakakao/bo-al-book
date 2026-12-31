@@ -82,7 +82,13 @@
 <code>optimize_acqf_mixed</code>
 へ渡す。条件付きGPとLogEIを各追加評価後に更新する。robotorchan例では同じ初期10件を公開の
 <code>Trial</code> で与え、同じ許容カテゴリで <code>Study</code>
-の提案・実測・登録を繰り返す。固定コミットでは混合候補最適化に離散列の列挙設定を渡す。この要件は公開版と実装に依存する。</p>
+の提案・実測・登録を繰り返す。刊行時の実習はカテゴリの割当を明示した。<a href="../../practice/">更新教材の N33</a> では次のように探索空間を宣言する。連続変数の範囲とカテゴリの許容値を一度指定すれば、既定のモデル選択と候補生成に使われる。</p>
+<pre><code>from robotorchan.study import Categorical, Continuous, create_study
+
+space = {"x": Continuous(0., 1.), "c": Categorical([0., 1.])}
+study = create_study(search_space=space, direction="maximize",
+                     n_initial_trials=10, seed=0)</code></pre>
+<p>この例は空の履歴から始まる。N33 ではさらに <code>initial_trials</code> で初期10件を与える。以下は比較のために BoTorch を直接使う場合の書き方である。</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>candidate, score <span class="op">=</span> optimize_acqf_mixed(</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    acquisition, bounds, q<span class="op">=</span><span class="dv">1</span>, num_restarts<span class="op">=</span><span class="dv">3</span>, raw_samples<span class="op">=</span><span class="dv">24</span>,</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    fixed_features_list<span class="op">=</span>[{<span class="dv">1</span>: <span class="fl">0.0</span>}, {<span class="dv">1</span>: <span class="fl">1.0</span>}],</span>
