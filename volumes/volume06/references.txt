@@ -10,3 +10,10 @@ J. O. Ramsay & B. W. Silverman (2005)|Functional Data Analysis, 2nd ed.|https://
 R. Astudillo & P. I. Frazier (2019)|Bayesian Optimization of Composite Functions|https://proceedings.mlr.press/v97/astudillo19a.html|多次元の応答に既知の効用を作用させる考え方。
 P. Vellanki et al. (2019)|Bayesian Functional Optimisation with Shape Prior|https://arxiv.org/abs/1809.07260|形状を考慮した係数空間の探索。第32章では区分線形基底を使う。
 C. D. Keeling & T. P. Whorf (2004) ／ statsmodels|Atmospheric CO₂ concentrations derived from flask air samples at sites in the SIO network|https://www.statsmodels.org/stable/datasets/generated/co2.html|第35・36章は statsmodels 0.14.6 の co2 収録値を使用。週次データから本書で月別に再集計した。
+A. Pion & E. Vazquez (2025)|A Bayesian framework for calibrating Gaussian process predictive distributions|https://proceedings.mlr.press/v266/pion25a.html|予測誤差の形と尺度を扱う再校正。第3章の一律の倍率補正から、裾の形状が誤っている場合へ進む。
+A. Wilson & R. Adams (2013)|Gaussian Process Kernels for Pattern Discovery and Extrapolation|https://proceedings.mlr.press/v28/wilson13.html|周波数領域での混合表現を通じた外挿。第4章の一つの周期を仮定するモデルと比較する。
+J. Hensman, N. Fusi & N. D. Lawrence (2013)|Gaussian Processes for Big Data|https://arxiv.org/abs/1309.6835|誘導変数を介する確率的変分推論。第15章の分散分解から学習法に進む。
+Y. Deng et al. (2022)|Weighted Gaussian Process Bandits for Non-stationary Environments|https://proceedings.mlr.press/v151/deng22b.html|重み付き回帰とUCBを組み合わせた非定常環境の探索。第19章の窓による履歴削減との違いに注目する。
+M. Buisson-Fenet, F. Solowjow & S. Trimpe (2020)|Actively Learning Gaussian Process Dynamics|https://proceedings.mlr.press/v120/buisson-fenet20a.html|力学系の遷移によって到達できる測定点が制限される場合の情報収集。
+W. J. Maddox, M. Balandat, A. G. Wilson & E. Bakshy (2021)|Bayesian Optimization with High-Dimensional Outputs|https://arxiv.org/abs/2106.12997|多くの相関した出力を含む事後標本の扱い。第28章の固定基底を使う近似と比較する。
+N. Maus, Z. J. Lin, M. Balandat & E. Bakshy (2024)|Joint Composite Latent Space Bayesian Optimization|https://proceedings.mlr.press/v235/maus24a.html|入力・中間出力の表現を学習する複合目的の探索。第31章で二成分を先に決めた仮定を検討する。
