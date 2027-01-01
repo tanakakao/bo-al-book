@@ -9,57 +9,57 @@
 <a class="skip" href="#content">本文へ移動</a>
 <header class="site-header"><div class="inner">
 <a class="book-name" href="index.html">第6巻 時系列・関数データのガウス過程と逐次意思決定</a>
-<nav aria-label="共通ナビゲーション"><a href="index.html#toc">目次</a><a href="../BO_AL_book_vol6_rc2.pdf">PDF</a><a href="../">教材・制作資料</a></nav>
+<nav aria-label="共通ナビゲーション"><a href="index.html#toc">目次</a><a href="../BO_AL_book_vol6_rc3.pdf">PDF</a><a href="../">教材・制作資料</a></nav>
 </div></header>
 <main id="content" class="content"><p class="edition">Pythonで学ぶベイズ最適化・能動学習</p><h1>付録D　実装索引</h1>
 <details class="chapter-toc"><summary>このページの目次</summary><ul><li><a href="#s1">第I部　時系列予測の基礎</a></li><li><a href="#s2">第II部　時間カーネルと非定常性</a></li><li><a href="#s3">第III部　自己回帰と状態空間</a></li><li><a href="#s4">第IV部　多出力・時空間</a></li><li><a href="#s5">第V部　オンライン学習・近似と検証</a></li><li><a href="#s6">第VI部　動的ベイズ最適化</a></li><li><a href="#s7">第VII部　時系列の能動学習</a></li><li><a href="#s8">第VIII部　関数データ解析</a></li><li><a href="#s9">第IX部　関数入出力GP</a></li><li><a href="#s10">第X部　関数の最適化と能動学習</a></li><li><a href="#s11">第XI部　実測演習</a></li></ul></details><p>表中の名前は基本実習と比較実験で使う公開APIである。各章の import 行から呼び出し元を確認できる。</p>
 <h2 id="s1">第I部　時系列予測の基礎</h2>
-<p>第1章　観測の時計と意思決定の時計　／　配列演算と共通関数</p>
-<p>第2章　観測から未来の分布を作る　／　配列演算と共通関数</p>
-<p>第3章　予測分布の採点と比較　／　配列演算と共通関数</p>
+<p>第1章　確率過程と情報集合　／　配列演算と共通関数</p>
+<p>第2章　ガウス過程と条件付き分布　／　配列演算と共通関数</p>
+<p>第3章　予測分布と適正スコア　／　配列演算と共通関数</p>
 <h2 id="s2">第II部　時間カーネルと非定常性</h2>
-<p>第4章　周期を距離に埋め込む　／　make_temporal_kernel</p>
-<p>第5章　季節成分が少しずつ変わるとき　／　配列演算と共通関数</p>
-<p>第6章　設備変更をまたぐ非定常モデル　／　配列演算と共通関数</p>
+<p>第4章　弱定常性とスペクトル表現　／　make_temporal_kernel</p>
+<p>第5章　共分散核の合成と局所周期性　／　配列演算と共通関数</p>
+<p>第6章　非定常共分散と変化点　／　配列演算と共通関数</p>
 <h2 id="s3">第III部　自己回帰と状態空間</h2>
-<p>第7章　過去の応答と操作を並べる　／　SingleTaskGP、autoregressive_rows</p>
-<p>第8章　Matérn過程と状態空間表現　／　matern_state_space</p>
-<p>第9章　フィルタリングと平滑化　／　配列演算と共通関数</p>
-<p>第10章　複数ステップ先へ分布を伝える　／　配列演算と共通関数</p>
+<p>第7章　自己回帰過程と遅延座標　／　SingleTaskGP、autoregressive_rows</p>
+<p>第8章　Matérn過程の確率微分方程式　／　matern_state_space</p>
+<p>第9章　カルマンフィルタと平滑化　／　配列演算と共通関数</p>
+<p>第10章　多段予測と全分散公式　／　配列演算と共通関数</p>
 <h2 id="s4">第IV部　多出力・時空間</h2>
-<p>第11章　別のセンサーの測定を借りる　／　配列演算と共通関数</p>
-<p>第12章　移動する信号の時空間カーネル　／　配列演算と共通関数</p>
-<p>第13章　非同期観測と欠測のある多出力GP　／　配列演算と共通関数</p>
+<p>第11章　多出力GPと線形共地域化モデル　／　配列演算と共通関数</p>
+<p>第12章　時空間核と移流　／　配列演算と共通関数</p>
+<p>第13章　非同期観測と選択行列　／　配列演算と共通関数</p>
 <h2 id="s5">第V部　オンライン学習・近似と検証</h2>
-<p>第14章　履歴を残す長さと忘却　／　配列演算と共通関数</p>
-<p>第15章　誘導点で表現できる範囲　／　配列演算と共通関数</p>
-<p>第16章　何段先まで区間を信用できるか　／　norm</p>
+<p>第14章　逐次更新と忘却　／　配列演算と共通関数</p>
+<p>第15章　誘導変数と変分近似　／　配列演算と共通関数</p>
+<p>第16章　周辺被覆と同時被覆　／　norm</p>
 <h2 id="s6">第VI部　動的ベイズ最適化</h2>
-<p>第17章　動く最適点をどう採点するか　／　dynamic_regret</p>
-<p>第18章　評価時刻を固定した改善量　／　make_dynamic_gp、make_dynamic_acquisition、optimize_acqf_at_time</p>
-<p>第19章　急変に追従する逐次実験　／　run_dynamic_bo</p>
-<p>第20章　外生条件がまだわからないとき　／　配列演算と共通関数</p>
+<p>第17章　動的リグレットと比較政策　／　dynamic_regret</p>
+<p>第18章　時刻条件付き期待改善量　／　make_dynamic_gp、make_dynamic_acquisition、optimize_acqf_at_time</p>
+<p>第19章　GP-UCBと動的リグレットの上界　／　run_dynamic_bo</p>
+<p>第20章　外生変数と完全情報の価値　／　配列演算と共通関数</p>
 <h2 id="s7">第VII部　時系列の能動学習</h2>
-<p>第21章　明日の予測を改善する測定　／　make_dynamic_gp、TemporalIntegratedVarianceReduction、TemporalUncertainty</p>
-<p>第22章　まだ届かない測定との重複　／　配列演算と共通関数</p>
-<p>第23章　費用を含むバッチの設計　／　配列演算と共通関数</p>
+<p>第21章　将来の分散削減と相互情報量　／　make_dynamic_gp、TemporalIntegratedVarianceReduction、TemporalUncertainty</p>
+<p>第22章　未受領観測と条件付き共分散　／　配列演算と共通関数</p>
+<p>第23章　バッチ設計と劣モジュラ性　／　配列演算と共通関数</p>
 <h2 id="s8">第VIII部　関数データ解析</h2>
-<p>第24章　曲線を一つの観測として扱う　／　trapezoid_weights</p>
-<p>第25章　欠測のある曲線を基底に射影する　／　FunctionalBasis</p>
-<p>第26章　関数主成分と残る誤差　／　FunctionalBasis</p>
+<p>第24章　関数空間と離散化　／　trapezoid_weights</p>
+<p>第25章　直交射影と重み付き最小二乗　／　FunctionalBasis</p>
+<p>第26章　共分散作用素と関数主成分　／　FunctionalBasis</p>
 <h2 id="s9">第IX部　関数入出力GP</h2>
-<p>第27章　焼成履歴を入力にするGP　／　FunctionalData、make_functional_input_gp</p>
-<p>第28章　配合からスペクトルを予測する　／　FunctionalData、FunctionalBasis、make_functional_output_gp</p>
-<p>第29章　一部の波長しか測れない試料　／　FunctionalData、coordinate_posterior、make_functional_output_gp</p>
-<p>第30章　指令波形から応答波形へ　／　FunctionalData、FunctionalBasis、make_function_to_function_gp</p>
+<p>第27章　関数入力ガウス過程　／　FunctionalData、make_functional_input_gp</p>
+<p>第28章　関数値GPと有限階数近似　／　FunctionalData、FunctionalBasis、make_functional_output_gp</p>
+<p>第29章　部分観測と座標GP　／　FunctionalData、coordinate_posterior、make_functional_output_gp</p>
+<p>第30章　関数間回帰と作用素値核　／　FunctionalData、FunctionalBasis、make_function_to_function_gp</p>
 <h2 id="s10">第X部　関数の最適化と能動学習</h2>
-<p>第31章　目標曲線に近づけるベイズ最適化　／　FunctionalData、FunctionalBasis、make_functional_output_gp、CurveObjective、make_curve_improvement、SobolQMCNormalSampler、LogExpectedImprovement</p>
-<p>第32章　実行可能な温度プロファイルを探す　／　FunctionalData、FunctionalBasis、make_functional_input_gp、optimize_profile_acqf、LogExpectedImprovement</p>
-<p>第33章　全曲線か、一つの波長か　／　FunctionalData、make_functional_output_gp、qFunctionalVariance</p>
-<p>第34章　曲線全体にかかる仕様　／　配列演算と共通関数</p>
+<p>第31章　関数出力の効用とベイズ最適化　／　FunctionalData、FunctionalBasis、make_functional_output_gp、CurveObjective、make_curve_improvement、SobolQMCNormalSampler、LogExpectedImprovement</p>
+<p>第32章　関数入力の制約付き最適化　／　FunctionalData、FunctionalBasis、make_functional_input_gp、optimize_profile_acqf、LogExpectedImprovement</p>
+<p>第33章　関数データの能動学習と部分計測　／　FunctionalData、make_functional_output_gp、qFunctionalVariance</p>
+<p>第34章　関数制約と同時充足確率　／　配列演算と共通関数</p>
 <h2 id="s11">第XI部　実測演習</h2>
 <p>第35章　実測演習　翌年のCO₂濃度を予測する　／　co2</p>
 <p>第36章　実測演習　半年の観測から年の形を読む　／　co2、FunctionalBasis</p>
-<nav class="chapter-nav" aria-label="前後の章"><a class="" href="appendix-c.html">← 付録C　動的最適化の試行記録</a><a class="next" href="references.html">参考文献 →</a></nav></main>
-<footer class="site-footer">tanakako ／ 第1版 rc2　·　<a href="../../">シリーズ一覧</a>　·　<a href="../LICENSE.md">利用条件</a></footer>
+<nav class="chapter-nav" aria-label="前後の章"><a class="" href="appendix-c.html">← 付録C　動的最適化の試行記録</a><a class="next" href="appendix-e.html">付録E　定義・命題索引 →</a></nav></main>
+<footer class="site-footer">tanakako ／ 第1版 rc3　·　<a href="../../">シリーズ一覧</a>　·　<a href="../LICENSE.md">利用条件</a></footer>
 </body></html>

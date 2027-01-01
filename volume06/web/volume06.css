@@ -7,3 +7,7 @@
 @media (min-width:48rem) {
   .math.inline { display:inline; }
 }
+.statement { margin:1.5em 0 .7em; padding-left:1em; border-left:3px solid currentColor; scroll-margin-top:5rem; }
+.statement > strong { display:block; }
+.statement > p { margin:.3em 0; }
+#content .index-entry { margin:.32em 0; }
