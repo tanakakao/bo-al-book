@@ -17,3 +17,6 @@ Y. Deng et al. (2022)|Weighted Gaussian Process Bandits for Non-stationary Envir
 M. Buisson-Fenet, F. Solowjow & S. Trimpe (2020)|Actively Learning Gaussian Process Dynamics|https://proceedings.mlr.press/v120/buisson-fenet20a.html|力学系の遷移によって到達できる測定点が制限される場合の情報収集。
 W. J. Maddox, M. Balandat, A. G. Wilson & E. Bakshy (2021)|Bayesian Optimization with High-Dimensional Outputs|https://arxiv.org/abs/2106.12997|多くの相関した出力を含む事後標本の扱い。第28章の固定基底を使う近似と比較する。
 N. Maus, Z. J. Lin, M. Balandat & E. Bakshy (2024)|Joint Composite Latent Space Bayesian Optimization|https://proceedings.mlr.press/v235/maus24a.html|入力・中間出力の表現を学習する複合目的の探索。第31章で二成分を先に決めた仮定を検討する。
+N. Srinivas, A. Krause, S. M. Kakade & M. Seeger (2009)|Gaussian Process Optimization in the Bandit Setting: No Regret and Experimental Design|https://arxiv.org/abs/0912.3995|第19章の信頼事象と情報利得。原論文の設定と、評価時刻を含む本巻の条件付き上界を区別する。
+A. Krause & C. Guestrin (2012, arXiv版)|Near-optimal Nonmyopic Value of Information in Graphical Models|https://arxiv.org/abs/1207.1394|第23章の劣モジュラ性。観測が条件付き独立となる対象変数を確かめる。
+A. Alexanderian (2015)|A brief note on the Karhunen-Loève expansion|https://arxiv.org/abs/1509.07526|第26章で用いるスペクトル分解と平均二乗収束。共分散関数の積分作用素としての表現も参照できる。

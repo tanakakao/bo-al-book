@@ -5,6 +5,7 @@ import sys
 from IPython.core.interactiveshell import InteractiveShell
 from IPython.utils.capture import capture_output
 import nbformat as nb
+from theory import theory, markdown
 from run import blocks, cells, root
 
 def chapters():
@@ -14,7 +15,11 @@ def chapters():
         title, refs = header.split(' | ')
         n, title = title.split(' ',1)
         assert n == x[0] and [s[:2] for s in lines[-3:]] == ['> ','? ','! ']
-        yield n,title,refs,lines[:-3],*[s[2:] for s in lines[-3:]],x
+        formal, _, _, _, _, source = theory[n]
+        papers = {i for m in re.findall(r'文献\[([\d,]+)\]',source) for i in m.split(',')}
+        refs = ','.join(sorted(set(refs.split(',')) | papers, key=int))
+        lead = '応用　'+title if formal!=title else '実測例　'+title.split('　')[-1]
+        yield n,formal,refs,['## '+lead]+lines[:-3],*[s[2:] for s in lines[-3:]],x
 
 def parts(x):
     pre, body, end = cells(x)
@@ -60,6 +65,11 @@ def create(ch):
         py(exp[3]+'\n'+finish(exp[2])),md(read),md('## '+design[n][0]+'\n\n'+design[n][1])]
     doc.cells.extend([md('## 発展演習\n\n'+q2),
         md('<details><summary>解答例を開く</summary>\n\n'+a2+'\n\n</details>')])
+    _, nodes, _, question, solution, _ = theory[n]
+    doc.cells[0].source = '\n\n'.join(lines)+f'\n\n関連文献　[{refs}]（巻末の番号）'
+    doc.cells[:0] = [md(f'# 第6巻　{n}　{title}'), md('\n\n'.join(markdown(nodes)))]
+    doc.cells.extend([md('## 理論演習\n\n'+question),
+        md('<details><summary>解答例を開く</summary>\n\n'+solution+'\n\n</details>')])
     for i,c in enumerate(doc.cells):
         c.id = f'vol6-{n}-{i}'
     path = root/'notebooks'/f'N{n}.ipynb'

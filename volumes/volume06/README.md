@@ -1,10 +1,10 @@
 # 第6巻　時系列・関数データのガウス過程と逐次意思決定
 
-『Pythonで学ぶベイズ最適化と能動学習』／ tanakako ／ 第1版 公開候補 rc2 ／ 2027年1月1日
+『Pythonで学ぶベイズ最適化と能動学習』／ tanakako ／ 第1版 公開候補 rc3 ／ 2027年1月1日
 
-[ウェブ版](https://tanakakao.github.io/bo-al-book/volume06/web/) ・ [PDF](https://tanakakao.github.io/bo-al-book/volume06/BO_AL_book_vol6_rc2.pdf) ・ [実習教材](https://tanakakao.github.io/bo-al-book/volume06/BO_AL_book_vol6_rc2_materials.zip)
+[ウェブ版](https://tanakakao.github.io/bo-al-book/volume06/web/) ・ [PDF](https://tanakakao.github.io/bo-al-book/volume06/BO_AL_book_vol6_rc3.pdf) ・ [実習教材](https://tanakakao.github.io/bo-al-book/volume06/BO_AL_book_vol6_rc3_materials.zip)
 
-一回の運転の中で得られる温度曲線と、日を追って届く試験結果をどう区別するか。全11部36章で、予測の時点と実験の単位を決めるところから、次の操作と測定の選択までを扱う。各章に導出、図、基本実習、比較実験、実験設計の注意点、演習2問と解答例を収録した。
+一回の運転の中で得られる温度曲線と、日を追って届く試験結果をどう区別するか。全11部36章で、予測の時点と実験の単位を決めるところから、次の操作と測定の選択までを扱う。各章は定義、仮定、定理・命題と証明から応用に進む。図、基本実習、比較実験と実験設計の注意点に加え、各章3問、全108問の演習と解答を収録した。付録Eは定義・命題索引。
 
 | 部 | 章 | 読み始める実習 |
 | --- | --- | --- |
@@ -37,7 +37,7 @@ Jupyter または VS Code から使う場合はこの環境のカーネルを選
 
 ## 編集・組版
 
-[各部の導入と表](parts.txt)、[各章の原稿](chapters.md)、[追加の導出と演習](depth.txt)、[実験設計](design.txt)、[比較コード](comparisons.txt)、[参考文献](references.txt)、[共通処理](common.py)、[章別コード](examples.txt) が入力。原稿の見出し末尾は文献番号。章末の「>」「?」「!」は順に図の読み方、演習、解答例。実習の見出しには章番号、図題、横軸、縦軸、指標名を記載した。
+[各部の導入と表](parts.txt)、[定義と証明・理論演習](theory.txt)、[応用原稿](chapters.md)、[追加の導出と演習](depth.txt)、[実験設計](design.txt)、[比較コード](comparisons.txt)、[参考文献](references.txt)、[共通処理](common.py)、[章別コード](examples.txt) が入力。原稿の見出し末尾は文献番号。章末の「>」「?」「!」は順に図の読み方、演習、解答例。実習の見出しには章番号、図題、横軸、縦軸、指標名を記載した。
 
 別ディレクトリに同リポジトリの gh-pages ブランチを用意する。例ではそのルートを /path/to/pages とする。ウェブ版は第5巻の KaTeX スタイルとフォントを参照するため、両巻の相対パスを保つ。XeLaTeX（KOMA-Script、fontspec、unicode-math、needspace、booktabs、tabularx、fancyvrb、hyperref等）、Noto Serif CJK JP、Noto Sans CJK JP、DejaVu Sans Mono、Latin Modern Math と Node.js を用意する。ウェブ版は第5巻のスタイルシートと紹介ページのCSSを利用する。
 

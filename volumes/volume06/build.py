@@ -37,7 +37,7 @@ def web(out):
 <main id="content" class="content">{context}<h1>{e(name)}</h1>
 {body}
 <nav class="chapter-nav" aria-label="前後の章">{nav}</nav></main>
-<footer class="site-footer">tanakako ／ 第1版 rc2　·　<a href="../../">シリーズ一覧</a>　·　<a href="../LICENSE.md">利用条件</a></footer>
+<footer class="site-footer">tanakako ／ 第1版 rc3　·　<a href="../../">シリーズ一覧</a>　·　<a href="../LICENSE.md">利用条件</a></footer>
 </body></html>
 '''
     def go(i,caption=None,cl=''):
@@ -65,6 +65,13 @@ def web(out):
                 h=(j+'.'+str(sec)+'　' if j else '')+v
                 sub.append(f'<li><a href="#{a}">{h}</a></li>')
                 t=f'<h2 id="{a}">{h}</h2>'
+            elif kind=='block':
+                desc,anchor=args[1:]
+                t=f'<div class="statement" id="{anchor}"><strong>{e(v)}</strong><p>{fmt(desc)}</p></div>'
+            elif kind=='proof':
+                t=f'<p><strong>証明</strong>　{fmt(v)}</p>'
+            elif kind=='entry':
+                t=f'<p class="index-entry"><a href="chapter-{args[1]}.html#{args[2]}">{e(v)}</a></p>'
             elif kind=='eq':
                 eq+=1
                 f=slot('$$'+v+'\\tag{'+j+'.'+str(eq)+'}$$')
@@ -90,8 +97,8 @@ def web(out):
         opened=' open' if len(sub)<10 else ''
         local=f'<details class="chapter-toc"{opened}><summary>このページの目次</summary><ul>{"".join(sub)}</ul></details>'
         docs[key]=render(key,name,part if part!='part' else '',local+'\n'.join(chunks),nav)
-    docs['index']=render('index','第6巻　'+title,'',f'''<p>tanakako ／ 第1版 公開候補 rc2</p>
-<p>運転ごとに履歴が一本ずつ増えるとき、どの時間軸で予測し、次の操作と測定をどう選ぶか。全11部36章の実験と演習を通して考えます。</p>
+    docs['index']=render('index','第6巻　'+title,'',f'''<p>tanakako ／ 第1版 公開候補 rc3</p>
+<p>運転ごとに履歴が一本ずつ増えるとき、どの時間軸で予測し、次の操作と測定をどう選ぶか。全11部36章で定義と証明をたどり、実験で確かめます。</p>
 <p class="main-links">{go(0,'はじめから読む','read-button')}<a href="../{stem}_materials.zip">実習教材 ZIP</a></p>
 <section class="book-toc"><h2 id="toc">目次</h2>{''.join(summary)}</section>''',go(0))
     js="""const k=require('katex'),fs=require('fs')
@@ -111,18 +118,19 @@ def web(out):
 <nav aria-label="シリーズ"><a href="../">シリーズ一覧</a></nav>
 <header><p>{series}</p><h1>第6巻 {title}</h1>
 <p lang="en">Gaussian Processes for Time Series and Functional Data in Sequential Decision Making</p>
-<p>tanakako ／ 第1版 公開候補 rc2 ／ 2027年1月1日</p></header>
-<p>逐次的に届く観測と一本の曲線をどう区別するか。時系列予測、動的ベイズ最適化、関数入出力GP、測定の選択を全11部36章と付録A〜Dで扱います。</p>
-<p class="lead"><a href="web/"><strong>ウェブ版を読む</strong></a>　·　<a href="{stem}.pdf">第6巻 PDF（rc2）</a></p>
+<p>tanakako ／ 第1版 公開候補 rc3 ／ 2027年1月1日</p></header>
+<p>逐次的に届く観測と一本の曲線をどう区別するか。時系列予測、動的ベイズ最適化、関数入出力GP、測定の選択を全11部36章と付録A〜Eで扱います。</p>
+<p class="lead"><a href="web/"><strong>ウェブ版を読む</strong></a>　·　<a href="{stem}.pdf">第6巻 PDF（rc3）</a></p>
 <h2>実習と原稿</h2><ul><li><a href="{stem}_materials.zip">Python実習・原稿・実験記録（ZIP）</a></li>
-<li><a href="web/appendix-a.html">実行手順</a>　·　<a href="web/appendix-d.html">実装索引</a></li>
+<li><a href="web/appendix-a.html">実行手順</a>　·　<a href="web/appendix-d.html">実装索引</a>　·　<a href="web/appendix-e.html">定義・命題索引</a></li>
 <li><a href="https://github.com/tanakakao/robotorchan/tree/{revision}">実験に使用したrobotorchan</a></li></ul>
 <h2>目的から読む</h2><ul>
 <li><a href="web/chapter-19.html">第19章　急変に追従する逐次実験</a></li>
+<li><a href="web/chapter-27.html">第27章　関数入力ガウス過程</a></li>
 <li><a href="web/chapter-31.html">第31章　曲線の目標を使う探索とスカラー化の比較</a></li>
 <li><a href="web/chapter-36.html">第36章　同じ6月末を起点にした実測比較</a></li></ul>
-<h2>改訂内容</h2><p>全章に導出、比較実験、発展演習を加えました。実習36本に基本実験と比較実験を収録し、巻末に72問の解答と試行記録をまとめました。</p>
-<p>前版　<a href="BO_AL_book_vol6_rc1.pdf">rc1 PDF</a>　·　<a href="BO_AL_book_vol6_rc1_materials.zip">rc1 教材</a></p>
+<h2>改訂内容</h2><p>全36章に定義、仮定、証明と理論演習を加えました。第27章では関数入力核の半正定値性と離散化誤差を導きます。巻末に108問の解答を収録しました。</p>
+<p>前版　<a href="BO_AL_book_vol6_rc2.pdf">rc2 PDF</a>　·　<a href="BO_AL_book_vol6_rc2_materials.zip">rc2 教材</a>　·　<a href="BO_AL_book_vol6_rc1.pdf">rc1 PDF</a>　·　<a href="BO_AL_book_vol6_rc1_materials.zip">rc1 教材</a></p>
 <footer><a href="LICENSE.md">利用条件</a> · <a href="https://github.com/tanakakao/bo-al-book/tree/main/volumes/volume06">制作資料</a></footer>
 </main></body></html>
 ''',encoding='utf8')

@@ -1,7 +1,7 @@
 """XeLaTeX edition using the A4 geometry and heading hierarchy of volume 5."""
 import re,sys,subprocess,shutil
 from pathlib import Path
-from edition import content,root,stem,series,title,base
+from edition import design,content,root,stem,series,title,base
 
 def plain(s):
     return re.sub(r'([&%#_{}])',r'\\\1',s).replace('CO₂',r'CO\textsubscript{2}').replace('−',r'\ensuremath{-}').replace('≈',r'\ensuremath{\approx}').replace('μ',r'\ensuremath{\mu}')
@@ -22,6 +22,8 @@ header=r"""
 \setlength{\parskip}{.18em}
 \setlength{\headheight}{16pt}
 \renewcommand{\contentsname}{目次}
+\RedeclareSectionCommand[tocbeforeskip=.79em]{chapter}
+\pdfstringdefDisableCommands{\def\textsubscript#1{#1}}
 \BeforeStartingTOC[toc]{\small}
 \setkomafont{chapterentry}{\sffamily\bfseries}
 \setcounter{tocdepth}{0}
@@ -32,7 +34,7 @@ header=r"""
 \newcommand{\volchaptwo}[3]{\clearpage\chapter*{#3}\phantomsection\label{#1}\addcontentsline{toc}{chapter}{#2}\markboth{#2}{#2}}
 \newcommand{\volpart}[2]{\clearpage\thispagestyle{plain}\phantomsection\label{#1}\addcontentsline{toc}{part}{#2}\markboth{#2}{#2}\null\vspace{.065\textheight}\begin{center}\usekomafont{part}\sffamily\bfseries #2\end{center}\vspace{1em}}
 \title{Pythonで学ぶベイズ最適化・能動学習}
-\subtitle{第6巻　時系列・関数データのガウス過程と逐次意思決定\\第1版（rc2）}
+\subtitle{第6巻　時系列・関数データのガウス過程と逐次意思決定\\第1版（rc3）}
 \author{tanakako}\date{}
 \hypersetup{pdftitle={第6巻　時系列・関数データのガウス過程と逐次意思決定},pdfauthor={tanakako}}
 \begin{document}
@@ -63,14 +65,26 @@ def emit():
                     yield tex(text).replace('、',r'、\allowbreak{}').replace(r'\_',r'\_\allowbreak{}')+r'\par'
             elif tag=='h':
                 sec+=1
-                if j and sec==5:
+                if j and text.startswith('比較実験　'):
                     yield r'\Needspace{31\baselineskip}'
-                if j and sec==6:
+                if j and text==design[key[-2:]][0]:
                     yield r'\Needspace{20\baselineskip}'
-                if j and sec==7:
+                if j and text=='演習':
                     yield r'\Needspace{10\baselineskip}'
-                level='subsection' if part=='part' or key=='appendix-b' else 'section'
+                if key=='appendix-b':
+                    yield r'\Needspace{9\baselineskip}\phantomsection\label{answers-'+str(sec)+'}'
+                level='subsection' if part=='part' or key in ('appendix-b','appendix-e') else 'section'
                 yield r'\Needspace{5\baselineskip}'+'\\'+level+'*{'+(f'{j}.{sec}　' if j else '')+tex(text)+'}'
+            elif tag=='block':
+                desc, anchor=args[1:]
+                yield (r'\par\smallskip\Needspace{4\baselineskip}\phantomsection\label{'+anchor+
+                       r'}\noindent{\sffamily\bfseries '+tex(text)+r'}\par\nobreak\noindent '+
+                       tex(desc).replace(r'\_',r'\_\allowbreak{}')+r'\par')
+            elif tag=='proof':
+                yield r'\Needspace{3\baselineskip}\noindent{\sffamily\bfseries 証明}　'+tex(text)+r'\par'
+            elif tag=='entry':
+                anchor=args[-1]
+                yield r'\noindent\hyperref['+anchor+']{'+tex(text)+r'}\dotfill\pageref{'+anchor+r'}\par'
             elif tag=='eq':
                 eq+=1
                 yield r'\begin{equation*}'+text+r'\tag{'+j+'.'+str(eq)+r'}\end{equation*}'
@@ -91,7 +105,7 @@ def emit():
                     yield ' & '.join(plain(c) for c in row)+r'\\'+(r'\midrule' if i==0 else '')
                 yield r'\bottomrule\end{'+name0+r'}\end{minipage}\par\medskip'
             elif tag=='links':
-                yield r'\smallskip\noindent{\small\hyperref[appendix-b]{解答は付録B}　／　関連文献　'+ '、'.join(r'\hyperlink{ref'+str(k)+'}{['+str(k)+']}' for k in args[1])+'}'
+                yield r'\smallskip\noindent{\small\hyperref[answers-'+j+']{解答は付録B}　／　関連文献　'+ '、'.join(r'\hyperlink{ref'+str(k)+'}{['+str(k)+']}' for k in args[1])+'}'
             elif tag=='cite':
                 auth,t,url,desc=args[1:]
                 yield r'\Needspace{5\baselineskip}\noindent\hypertarget{ref'+str(text)+'}{['+str(text)+']} '+plain(auth)+'　'+r'\href{'+url+'}{'+plain(t)+r'}\par '+tex(desc)+r'\par\medskip'
