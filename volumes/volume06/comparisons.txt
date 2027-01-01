@@ -1,0 +1,329 @@
+@01|日付だけを使った表に混入する記録|判断時刻|測定済み|受領済み|混入率
+rows = []
+for d in [3,4,5,6,7,8,9]:
+    measured = (t <= d).sum()
+    ready = (a <= d).sum()
+    rows.append([d,measured,ready,1-ready/measured])
+@02|雑音を変えたときの潜在値と観測値|雑音分散|訓練点の分散|中央の分散|中央の観測SD
+rows = []
+for r in [.001,.01,.04,.2,1.]:
+    _,V = posterior(x,y,np.array([.25,.5]),rbf,r)
+    rows.append([r,V[0,0],V[1,1],np.sqrt(V[1,1]+r)])
+@03|分散の倍率と対数損失|SD倍率|平均損失|過剰損失|95%区間内の比率
+rows = []
+for k in [.25,.5,1.,2.,4.]:
+    v = (k*opt)**2
+    risk = .5*(np.log(2*np.pi*v)+np.mean(errors**2)/v)
+    extra = np.log(k)+.5/k**2-.5
+    rows.append([k,risk,extra,np.mean(abs(errors)<=1.96*k*opt)])
+@04|周期のずれを長期予測で見つける|仮定した周期|1期先|5期先|10期先
+rows = []
+for P in [.95,.98,1.,1.02,1.05]:
+    a = np.sin(np.pi*np.array([1,5,10])/P)
+    rows.append([P,*np.exp(-2*a*a)])
+@05|消える周期と残る周期|経過周期|周期核|積の核|和の核
+rows = []
+for d in [0,1,2,4,8]:
+    r = np.exp(-d*d/8)
+    rows.append([d,1.,r,(1+r)/2])
+@06|切替に伴う分散低下を分離する|時刻|ゲート|元の分散|正規化後の相関
+D = np.sqrt(K.diagonal())
+corr = K / np.outer(D,D)
+rows = [[t[i],w[i],D[i]**2,corr[30,i]]
+        for i in [30,45,50,55,70]]
+assert np.linalg.eigvalsh(corr).min() > -1e-9
+@07|教師入力と再帰入力の差|段数|実測値|一段予測|再帰予測
+history = [y[43,0],y[44,0]]
+rows = []
+with torch.no_grad():
+    for h in range(1,21):
+        i = 44+h
+        feature = torch.stack([history[-1]/1.2,
+                  history[-2]/1.2,u[i-2,0]])
+        history.append(m.posterior(feature[None]).mean.squeeze())
+        if h in [1,2,5,10,20]:
+            rows.append([h,y[i,0],pred[h-1],history[-1]])
+assert torch.allclose(history[2],pred[0])
+@08|不規則な時刻で状態を進める|間隔|状態相関|追加分散|定常誤差
+rows = []
+P = ss.P_inf
+for dt in [.01,.05,.2,.5,1.]:
+    A = torch.matrix_exp(ss.F*dt)
+    Q = P-A@P@A.T
+    assert torch.linalg.eigvalsh(Q).min() > -1e-10
+    err = (A@P@A.T+Q-P).abs().max()
+    rows.append([dt,(A@P)[0,0],Q[0,0],err])
+@09|後続観測が届くごとに中央を再推定する|最終時刻|推定値|事後SD|実現誤差
+rows = []
+for end in [13,25,26,30,39]:
+    obs = keep & (t<=end)
+    u,V = posterior(t[obs],y[obs],np.array([19]),prior,.15**2)
+    rows.append([end,u[0],np.sqrt(V[0,0]),abs(u[0]-np.sin(19/7))])
+@10|非線形遷移で平均だけを渡した場合|入力SD|代入値|真の平均|標本平均
+rows = []
+eps = rng.normal(size=60000)
+for sd in [.05,.2,.5,1.]:
+    sample = (.4+sd*eps)**2
+    rows.append([sd,.4**2,.4**2+sd**2,sample.mean()])
+@11|相関の符号を誤った場合の損失|仮定した相関|予測係数|報告分散|真のMSE
+rows = []
+for r in [-.8,0.,.4,.8,1.]:
+    b = r/1.25
+    rows.append([r,b,1-r*b,1-2*.8*b+1.25*b*b])
+@12|移流時間と相関ピークのずれ|時間尺度|移動時間|ピーク時差|最大相関
+rows = []
+for L in [.2,.5,1.,2.,10.]:
+    z = dx*speed/(speed**2+(.2/L)**2)
+    k = np.exp(-.5*(((dx-speed*z)/.2)**2+(z/L)**2))
+    rows.append([L,dx/speed,z,k])
+@13|系列間で情報を借りる強さ|相関|中央の平均|事後分散|絶対誤差
+rows = []
+for r in [-.8,0.,.4,.8,.99]:
+    R = np.where(j[:,None]==j,1.,r)
+    A = rbf(t,t)*R+.02*np.eye(len(t))
+    l = rbf(np.array([.5]),t)[0]*np.where(j==1,1.,r)
+    u = l@np.linalg.solve(A,y)
+    rows.append([r,u,1-l@np.linalg.solve(A,l),abs(u-np.sin(3)-.2)])
+@14|忘却によるバイアスと分散の交換|半減期|有効件数|急変後MSE|定常時MSE
+rows = []
+for H in [1,2,4,8,32]:
+    v = 2.**(-np.arange(30)/H)
+    v /= v.sum()
+    bias = v[4:].sum()
+    var = .25*(v@v)
+    rows.append([H,1/(v@v),bias**2+var,var])
+@15|点数を同じにして配置だけを変える|点数|等間隔平均|左寄せ平均|等間隔最大
+g2 = np.linspace(0,1,201)
+def gap(z):
+    A = rbf(z,z)+1e-9*np.eye(len(z))
+    L = rbf(g2,z)
+    return 1-(L*np.linalg.solve(A,L.T).T).sum(1)
+rows = []
+for n in [2,4,6,8,12]:
+    z = np.linspace(0,1,n)
+    rows.append([n,gap(z).mean(),gap(z/2).mean(),gap(z).max()])
+@16|全経路の被覆と多重性の補正|段数|周辺|全段|補正後の全段
+from scipy.stats import norm
+w = rng.normal(size=(20000,8))
+for j in range(1,8):
+    w[:,j] += .92*w[:,j-1]
+w /= np.sqrt(np.cumsum(.92**(2*np.arange(8))))
+rows = []
+for h in [1,2,4,8]:
+    s = abs(w[:,:h]).max(1)
+    z = norm.ppf(1-.025/h)
+    rows.append([h,(abs(w[:,h-1])<=1.96).mean(),
+                 (s<=1.96).mean(),(s<=z).mean()])
+@17|追従と切替費用の合計|単価|一段遅れ|固定|損失差
+z = best.roll(1)
+loss = ((best-z)**2).sum()
+distance = z.diff().abs().sum()
+rows = []
+for c in [0.,.25,.5,1.,2.]:
+    total = loss+c*distance
+    rows.append([c,total,result,total-result])
+@18|同じ候補集合で事後平均と改善量を比較する|評価時刻|平均最大点|EI最大点|真の最良点
+rows = []
+with torch.no_grad():
+    for time in [.4,.5,.6,.7,.8]:
+        grid = torch.stack([torch.full_like(g,time),g],1)
+        f = make_dynamic_acquisition(m,method="ei",reference_X=grid)
+        u = m.posterior(grid).mean.argmax()
+        i = f(grid[:,None,:]).argmax()
+        rows.append([time,g[u],g[i],min(1.,.15+1.3*time)])
+@19|急変の幅を変えたときの追従性|変化幅|全履歴中央値|窓中央値|窓の勝数
+rows, pairs = [], []
+for jump in [0.,.28,.56]:
+    def target(z):
+        peak = .22+jump*(z[...,0]>=.6).double()
+        return -(z[...,1]-peak).square().unsqueeze(-1)
+    losses = []
+    for seed in range(10):
+        torch.manual_seed(seed)
+        U = torch.stack([torch.linspace(0,.25,8),torch.rand(8)],1)
+        pair = []
+        for mode in ["full","window"]:
+            torch.manual_seed(100+seed)
+            o = run_dynamic_bo(U,target(U),bounds,times,times,target,
+                method="ucb",retention=mode,window_size=6,
+                num_candidates=32,fit_steps=8,seed=seed)
+            pair.append(-float(o.outcomes.detach().sum()))
+        losses.append(pair)
+        pairs.append([jump,seed,*pair])
+    a,b = np.array(losses).T
+    rows.append([jump,np.median(a),np.median(b),sum(b<a)])
+@20|外生条件を事前に知る価値|低湿度の確率|最良操作|期待損失|完全情報価値
+rows = []
+for p0 in [0.,.25,.5,.75,1.]:
+    w = np.array([p0,1-p0])
+    pred = w@y
+    rows.append([p0,x[pred.argmax()],-pred.max(),w@y.max(1)-pred.max()])
+@21|参照領域を変えたときの提案|参照下端|参照上端|選んだ操作|全域最適点の得点比
+def scores(region):
+    rule = TemporalIntegratedVarianceReduction(
+        m,at(.45,region),observation_variance=.01)
+    with torch.no_grad():
+        return rule(pool)
+j = scores(g).argmax()
+rows = []
+for s0 in [g[:21],g[30:51],g[60:],g]:
+    z = scores(s0)
+    rows.append([s0[0],s0[-1],g[z.argmax()],z[j]/z.max()])
+@22|同じ位置を繰り返す価値|測定済み回数|その点の分散|再測定の価値|最適な次の位置
+rows = []
+A = K.copy()
+for i in range(6):
+    u = benefit(A)
+    rows.append([i,A[50,50],u[50],g[u.argmax()]])
+    A -= np.outer(A[:,50],A[50])/(A[50,50]+.04)
+@23|効率最大と予算内の効用最大|固定費|効率最大件数|予算内最大件数|効用差
+rows = []
+for c0 in [0,1,3,5,8]:
+    allowed = m+c0<=12
+    j = np.argmax((gain/(m+c0))*allowed)
+    k = np.argmax(gain*allowed)
+    rows.append([c0,m[j],m[k],gain[k]-gain[j]])
+@24|偏った格子を細かくする|点数|単純平均|台形則|積分の誤差
+rows = []
+for n in [5,9,17,33,65]:
+    a = np.linspace(0,1,n)**2
+    b = a**2
+    val = np.trapezoid(b,a)
+    rows.append([n,b.mean(),val,val-1/3])
+@25|隠す区間を広げて正則化の影響を調べる|半幅|既知点数|微小正則化|強い正則化
+rows = []
+for width in [.05,.15,.25,.35,.45]:
+    mask = abs(s-.5)>width+1e-8
+    heights = []
+    for r in [1e-6,.02]:
+        z = basis.transform(y,mask=mask,ridge=r)
+        heights.append(basis.inverse_transform(z)[10])
+    rows.append([width,mask.sum(),*heights])
+@26|基底の次元と部分復元の安定性|成分数|全点再構成|部分復元|正則化あり
+rows = []
+mask = ((s<.35)|(s>.65)).expand(8,-1)
+v = y[24:].masked_fill(~mask,torch.nan)
+for rank in [1,2,3,5,8]:
+    b = FunctionalBasis.fit_fpca(s,y[:24],rank)
+    test = []
+    for ridge in [1e-8,.01]:
+        p = b.inverse_transform(b.transform(v,mask=mask,ridge=ridge))
+        test.append((p[~mask]-y[24:][~mask]).square().mean().sqrt())
+    rows.append([rank,errors[rank-1],*test])
+@27|同じ平均温度でも品質が異なる条件|平均|端点差|積分二乗|平均の二乗
+rows = []
+for spread in [0.,.25,.5,.75,1.]:
+    z = .5+spread*(s-.5)
+    rows.append([z.mean(),spread,torch.trapezoid(z*z,s),z.mean()**2])
+@28|基底不足と係数予測の寄与|成分数|射影誤差|係数由来|全誤差
+rows = []
+test_curve = signal(z)
+def energy(u):
+    return torch.trapezoid(u.square(),s).sum()
+for rank in [1,2,4,6]:
+    basis = FunctionalBasis.fit_fpca(s,y,rank)
+    proj = basis.inverse_transform(basis.transform(test_curve))
+    gp = fit(make_functional_output_gp(x,FunctionalData(s,y),basis=basis))
+    out = gp.posterior(z).mean.detach()
+    a0,a1,total = [energy(z0) for z0 in
+        [test_curve-proj,proj-out,test_curve-out]]
+    assert abs(a0+a1-total)<1e-6
+    rows.append([rank,a0,a1,total])
+@29|保留する単位を変える|分割番号|保留点数|訓練点数|保留RMSE
+rows = []
+for i,hide in enumerate([~mask,(x==.5).expand_as(y),
+                         (s>.75).expand_as(y)],1):
+    keep = (~hide).any(1)
+    d = FunctionalData(s,y.masked_fill(hide,torch.nan)[keep],
+                       mask=(~hide)[keep])
+    model = fit(make_functional_output_gp(x[keep],d))
+    p = coordinate_posterior(model,x,s,allow_extrapolation=(i==3)).mean.detach()
+    e = (p[hide]-y[hide]).square().mean().sqrt()
+    rows.append([i,hide.sum(),(~hide).sum(),e])
+@30|線形関係を使った対照を置く|訓練数|直線回帰RMSE|平均応答RMSE|設計の階数
+rows = []
+for n in [2,4,8,16]:
+    design = u[:n][:,[0,-1]]
+    beta = torch.linalg.lstsq(design,y[:n]).solution
+    p = u[16:][:,[0,-1]]@beta
+    def rmse(g):
+        return (g-y[16:]).square().mean().sqrt()
+    rows.append([n,rmse(p),rmse(y[:n].mean(0)),
+                 torch.linalg.matrix_rank(design)])
+@31|同じ初期試験で曲線の利用価値を比較する|追加回数|曲線EI|スカラーEI|無作為中央値
+from botorch.acquisition.analytic import LogExpectedImprovement
+grid = torch.linspace(0,1,81)[:,None]
+initial = x[:6].clone()
+pool = grid[~torch.isclose(grid,initial.T).any(1)]
+X = initial.clone()
+scalar = []
+for j in range(4):
+    Y = obj(simulator(X)).reshape(-1,1)
+    scalar.append(-float(Y.max()))
+    if j < 3:
+        reg = fit(SingleTaskGP(X,Y))
+        ei = LogExpectedImprovement(reg,best_f=Y.max())
+        choices = grid[~torch.isclose(grid,X.T).any(1)]
+        with torch.no_grad():
+            idx = ei(choices[:,None,:]).argmax()
+        X = torch.cat([X,choices[idx:idx+1]])
+random = []
+for seed in range(100):
+    rng0 = np.random.default_rng(seed)
+    idx = rng0.choice(len(pool),3,replace=False)
+    gain = -obj(simulator(pool[idx])).reshape(-1).numpy()
+    random.append(np.minimum.accumulate(np.r_[errors[0],gain]))
+rows = [[j,errors[j],scalar[j],np.median(random,axis=0)[j]]
+        for j in range(4)]
+@32|解析的な最適指令と照らす|頂点|総量|最大傾き|積分誤差
+rows = []
+for h in [.1,.3,.5,.7,.8,.825]:
+    u0 = h*(1-abs(2*s-1))
+    rows.append([h,torch.trapezoid(u0,s),
+                 u0.diff().abs().max()*20,
+                 torch.trapezoid((u0-.55)**2,s)])
+@33|部分測定の価格と提案波長|費用の傾き|試料の配合|座標|得点
+rows = []
+for alpha in [-.8,0.,2.,8.]:
+    rule = qFunctionalVariance(m,s,coordinates=True,
+        reference_points=x,noise_variance=.015,cost=1+alpha*s)
+    with torch.no_grad():
+        a0 = rule.measurement_scores(x,observed=seen)
+    i,j = divmod(int(a0.argmax()),len(s))
+    assert not seen[i,j]
+    rows.append([alpha,x[i,0],s[j],a0[i,j]])
+@34|同じ経路を粗い格子で検査する|検査点数|合格率|見逃し率|標準誤差
+rows = []
+for step in [10,5,4,2,1]:
+    mask = ok[:,::step].all(1)
+    prob = mask.mean()
+    rows.append([ok[:,::step].shape[1],prob,prob-joint,
+                 np.sqrt(prob*(1-prob)/len(ok))])
+@35|前年同月法に傾きだけを足す|年|前年同月|傾き補正|GP
+rows = []
+for i,k in enumerate(range(180,240,12)):
+    slope = np.polyfit(t[:k],z[:k],1)[0]
+    e,base = errors[i]
+    def rmse(a):
+        return np.sqrt(np.mean(a*a))
+    rows.append([1997+i,rmse(base),rmse(base+slope),rmse(e)])
+@36|毎年6月末で情報をそろえる|年|平均形状|FPCA|季節GP
+rows = []
+def seasonal(a,b):
+    d = dist(a,b)
+    return 6*np.exp(-2*np.sin(np.pi*d)**2)+rbf(a,b,1.3)
+for i in range(25,30):
+    known = z.flatten()[:12*i+6].numpy()
+    t = np.arange(len(known)+6)/12
+    trend = np.poly1d(np.polyfit(t[:-6],known,1))
+    mu,_ = posterior(t[:-6],known-trend(t[:-6]),t[-6:],seasonal,.12)
+    gp = mu+trend(t[-6:])
+    basis = FunctionalBasis.fit_fpca(s,d[:i],2)
+    mask = s<=6
+    v = d[i].masked_fill(~mask,torch.nan)
+    c = basis.transform(v,mask=mask,ridge=.12)
+    f = basis.inverse_transform(c)+z[i,0]
+    avg = d[:i].mean(0)+z[i,0]
+    def rmse(a):
+        return np.sqrt(np.mean((np.asarray(a)-z[i,6:].numpy())**2))
+    rows.append([1972+i,rmse(avg[6:]),rmse(f[6:]),rmse(gp)])
