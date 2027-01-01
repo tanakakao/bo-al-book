@@ -1,0 +1,12 @@
+C. E. Rasmussen & C. K. I. Williams (2006)|Gaussian Processes for Machine Learning|https://gaussianprocess.org/gpml/|第2章の回帰と第4章の共分散関数。予測対象に雑音を含める位置を確認する。
+R. J. Hyndman & G. Athanasopoulos (2021)|Forecasting: Principles and Practice, 3rd ed., §5.10 Time series cross-validation|https://otexts.com/fpp3/tscv.html|予測の起点を移しながら先読み距離ごとに評価する方法。
+J. Hartikainen & S. Särkkä (2010)|Kalman Filtering and Smoothing Solutions to Temporal Gaussian Process Regression Models|https://users.aalto.fi/~ssarkka/pub/gp-ts-kfrts.pdf|時間カーネルの状態空間表現と、フィルタ・平滑化の関係。
+M. A. Álvarez, L. Rosasco & N. D. Lawrence (2012)|Kernels for Vector-Valued Functions: A Review|https://arxiv.org/abs/1106.6251|出力間の関係を共分散に入れる構成。出力の添字と連続座標を区別して読む。
+I. Bogunovic, J. Scarlett & V. Cevher (2016)|Time-Varying Gaussian Process Bandit Optimization|https://proceedings.mlr.press/v51/bogunovic16.html|時間変化する環境での後悔と過去の情報の利用。第19章の急変は本書独自の設定。
+M. K. Titsias (2009)|Variational Learning of Inducing Variables in Sparse Gaussian Processes|https://proceedings.mlr.press/v5/titsias09a.html|誘導変数による近似。第15章では変分学習の手前にある条件付き共分散を取り出す。
+M. Balandat et al. (2020)|BoTorch: A Framework for Efficient Monte-Carlo Bayesian Optimization|https://arxiv.org/abs/1910.06403|事後標本から目的量を計算し、獲得関数を構成する枠組み。
+A. Krause, A. Singh & C. Guestrin (2008)|Near-Optimal Sensor Placements in Gaussian Processes: Theory, Efficient Algorithms and Empirical Studies|https://www.jmlr.org/papers/v9/krause08a.html|情報に基づく配置設計。相互情報量に関する保証を本書の分散削減へそのまま適用しない。
+J. O. Ramsay & B. W. Silverman (2005)|Functional Data Analysis, 2nd ed.|https://link.springer.com/book/10.1007/b98888|曲線を観測単位にする方法、基底と関数主成分。
+R. Astudillo & P. I. Frazier (2019)|Bayesian Optimization of Composite Functions|https://proceedings.mlr.press/v97/astudillo19a.html|多次元の応答に既知の効用を作用させる考え方。
+P. Vellanki et al. (2019)|Bayesian Functional Optimisation with Shape Prior|https://arxiv.org/abs/1809.07260|形状を考慮した係数空間の探索。第32章では区分線形基底を使う。
+C. D. Keeling & T. P. Whorf (2004) ／ statsmodels|Atmospheric CO₂ concentrations derived from flask air samples at sites in the SIO network|https://www.statsmodels.org/stable/datasets/generated/co2.html|第35・36章は statsmodels 0.14.6 の co2 収録値を使用。週次データから本書で月別に再集計した。

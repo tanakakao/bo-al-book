@@ -1,0 +1,23 @@
+robotorchan[visualization] @ git+https://github.com/tanakakao/robotorchan.git@047f260cd6910b70917e6398c322eb52e1f768ae
+torch==2.9.1
+botorch==0.18.1
+gpytorch==1.15.2
+linear-operator==0.6.1
+matplotlib==3.11.2
+numpy==2.4.6
+scipy==1.17.1
+networkx==3.7
+nbformat==5.11.1
+ipython==9.19.1
+ipykernel==7.4.0
+nbclient==0.11.0
+matplotlib-inline==0.2.2
+pandas==2.3.3
+jax==0.6.2
+jaxlib==0.6.2
+numpyro==0.19.0
+ml-dtypes==0.7.0
+opt-einsum==3.4.0
+tqdm==4.70.2
+statsmodels==0.14.6
+patsy==1.0.3

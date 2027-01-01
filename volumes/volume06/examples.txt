@@ -1,0 +1,513 @@
+@01|結果をいつ参照できるか|試行番号|時刻|受領済み件数
+t = np.arange(1., 9.)
+a = t + [0, 3, 0, 1, 4, 0, 2, 1]
+known = a <= 5
+assert list(t[known]) == [1, 2, 3, 4]
+ax.vlines(t, t, a, color=teal)
+ax.scatter(t, a, c=np.where(known, teal, red))
+ax.plot(t, t, ':', label="measured")
+ax.axhline(5, color=ink, label="decision")
+result = known.sum()
+@02|近傍で縮む予測区間|時刻|応答|時刻0.5の潜在分散
+x = np.array([0., .25, .75, 1.])
+y = np.array([0., 1., -.5, .1])
+g = np.linspace(-.3, 1.3, 161)
+mu, C = posterior(x, y, g, rbf, .04)
+sd = np.sqrt(C.diagonal())
+ax.fill_between(g, mu-1.96*sd, mu+1.96*sd, alpha=.18)
+ax.plot(g, mu, label="latent")
+ax.scatter(x, y, c=red)
+assert sd[80] > sd[55]
+result = C[80, 80]
+@03|分散を変えたときの予測対数損失|予測標準偏差|平均負対数密度|最適な標準偏差
+errors = np.array([-.8, .2, -.2, .8])
+s = np.linspace(.15, 1.6, 300)
+loss = .5*np.log(2*np.pi*s**2) + (errors**2).mean()/(2*s**2)
+opt = np.sqrt((errors**2).mean())
+assert abs(s[loss.argmin()]-opt) < .01
+ax.plot(s, loss)
+ax.axvline(opt, color=red, label="minimum")
+result = opt
+@04|周期を隔てた点の共分散|時差|正規化共分散|1周期後の相関
+from robotorchan.temporal import make_temporal_kernel
+d = torch.linspace(0., 3., 301)
+k = make_temporal_kernel("periodic", period_length=1.).double()
+with torch.no_grad():
+    v = k(d[:, None], d[:1, None]).to_dense()[:, 0]
+    r = v/v[0]
+assert abs(float(r[100])-1) < 1e-5
+ax.plot(d, r)
+result = r[100]
+@05|記憶の長さと季節変動|時差|相関|3周期後の相関（長さ2）
+h = np.linspace(0, 4, 401)
+cycle = np.exp(-2*np.sin(np.pi*h)**2)
+for ell in [.7, 2.]:
+    k = cycle*np.exp(-.5*(h/ell)**2)
+    ax.plot(h, k, label=f"length {ell}")
+assert k[300] < k[200] < k[100]
+result = k[300]
+@06|変化点を挟む観測の結び付き|時刻|共分散|両側0.3と0.7の共分散
+t = np.linspace(0, 1, 101)
+w = 1/(1+np.exp(-32*(t-.5)))
+K = np.outer(1-w, 1-w)*rbf(t,t) + np.outer(w,w)*rbf(t,t,.08)
+assert np.linalg.eigvalsh(K).min() > -1e-10
+ax.plot(t, K[30], label="anchor 0.3")
+ax.plot(t, K[70], label="anchor 0.7")
+ax.plot(t, K.diagonal(), ':', label="variance")
+result = K[30,70]
+@07|操作履歴を加えた一歩先予測|予測対象の行|応答|外生入力ありのRMSE
+from robotorchan.temporal import autoregressive_rows
+t = torch.arange(65).double()
+u = torch.rand(65,1)
+y = torch.zeros_like(u)
+for i in range(1,64):
+    y[i+1] = .5*y[i] + .6*torch.sin(3*u[i-1])
+for lag in [False, True]:
+    opts = dict(exogenous=u, exogenous_lags=[1]) if lag else {}
+    rows = autoregressive_rows(t,y,response_lags=[0,1],**opts)
+    train = rows.target_rows.flatten() < 45
+    F = rows.X.clone()
+    F[:,:2] /= 1.2  # 応答の既知の上界
+    m = fit(SingleTaskGP(F[train],rows.Y[train]))
+    pred = m.posterior(F[~train]).mean.detach()[:,0]
+    if not lag:
+        details = {"nar_rmse":float((pred-y[45:,0]).square().mean().sqrt())}
+    ax.plot(t[45:],pred,label="NARX" if lag else "NAR")
+ax.plot(t[45:],y[45:],':',color=ink,label="actual")
+assert len(pred) == 20
+result = (pred-y[45:,0]).square().mean().sqrt()
+@08|Matérn核の二つの計算経路|時差|共分散|最大絶対差
+from robotorchan.temporal import matern_state_space
+ell = torch.tensor(.45)
+ss = matern_state_space(ell,torch.tensor(1.),nu=1.5)
+h = torch.linspace(0.,2.,101)
+r = np.sqrt(3)*h/ell
+k = (1+r)*torch.exp(-r)
+v = torch.stack([(ss.H @ torch.matrix_exp(ss.F*s)
+                  @ ss.P_inf @ ss.H.T).squeeze() for s in h])
+torch.testing.assert_close(v,k)
+ax.plot(h,k,label="kernel")
+ax.plot(h[::5],v[::5],"o",ms=3,label="state")
+result = (k-v).abs().max()
+@09|欠測区間のフィルタと平滑化|時刻|状態|欠測中央の平滑化分散
+t = np.arange(40)
+y = np.sin(t/7)+rng.normal(0,.15,40)
+keep = (t < 14) | (t > 24)
+m, p = 0., 1.
+filtered = []
+for obs, ok in zip(y, keep):
+    m, p = .95*m, .95**2*p+.025
+    if ok:
+        gain = p/(p+.15**2)
+        m, p = m+gain*(obs-m), (1-gain)*p
+    filtered.append(m)
+kernel = lambda a,b: .025/(1-.95**2)*.95**dist(a,b)
+# 平滑化も同じ初期分散にそろえる
+stationary = .025/(1-.95**2)
+def prior(a,b):
+    return kernel(a,b)+(1-stationary)*.95**(a[:,None]+b+2)
+sm, C = posterior(t[keep],y[keep],t,prior,.15**2)
+assert abs(sm[-1]-filtered[-1]) < 1e-8
+ax.scatter(t[keep],y[keep],s=9,c=ink)
+ax.plot(t,filtered,label="filter")
+ax.plot(t,sm,label="smooth")
+result = C[19,19]
+@10|再帰予測と不確かさの蓄積|先読み段数|予測分散|10段先の分散
+h = np.arange(1,21)
+a, q = .88, .04
+v = q*(1-a**(2*h))/(1-a*a)
+z = np.zeros(5000)
+emp = []
+for _ in h:
+    z = a*z+rng.normal(0,np.sqrt(q),z.size)
+    emp.append(z.var())
+assert np.max(abs(emp-v)) < .02
+ax.plot(h,v,label="analytic")
+ax.plot(h,emp,".",label="paths")
+ax.axhline(q,ls=":",label="one step")
+result = v[9]
+@11|別の出力を観測する価値|出力間相関|条件付き分散|相関0.8での残存分散
+rho = np.linspace(-1,1,201)
+v = 1-rho**2/1.25
+ax.plot(rho,v)
+ax.scatter([-.8,.8],[v[20],v[180]],c=red)
+assert np.isclose(v[180],.488)
+result = v[180]
+@12|移動する信号と時空間共分散|時差|共分散|移流モデルでの最大位置
+h = np.linspace(-1.,3.,201)
+dx, speed = .5, .5
+separable = np.exp(-.5*((dx/.2)**2+(h/2)**2))
+moving = np.exp(-.5*(((dx-speed*h)/.2)**2+(h/2)**2))
+ax.plot(h,separable,label="separable")
+ax.plot(h,moving,label="moving")
+assert h[moving.argmax()] > .9
+result = h[moving.argmax()]
+@13|非同期の2系列を同じ時刻で照会|時刻|推定応答|第2系列の時刻0.5での分散
+t = np.array([0.,.3,.5,.8,1.,.1,.9])
+j = np.array([0,0,0,0,0,1,1])
+g = np.linspace(0,1,101)
+B = np.array([[1.,.8],[.8,1.]])
+K = rbf(t,t)*B[j[:,None],j]+.02*np.eye(len(t))
+y = np.sin(6*t)+.2*j
+for i in [0,1]:
+    L = rbf(g,t)*B[i,j]
+    mu = L@np.linalg.solve(K,y)
+    C = rbf(g,g)-L@np.linalg.solve(K,L.T)
+    ax.plot(g,mu,label=f"channel {i}")
+    ax.scatter(t[j==i],y[j==i],s=16)
+assert 0 < C[50,50] < 1
+result = C[50,50]
+@14|履歴の重みと有効標本数|観測の年齢|重み|半減期4の有効標本数
+age = np.arange(30)
+for h in [1, 4]:
+    w = 2.**(-age/h)
+    ax.plot(age,w,label=f"half-life {h}")
+ax.step(age,(age<8).astype(float),label="last 8")
+assert w[4] == .5
+result = w.sum()**2/(w@w)
+@15|誘導点の間に残る事前分散|時刻|残差分散|等間隔8点での最大残差
+t = np.linspace(0,1,101)
+for z in [t[:8],np.linspace(0,1,8)]:
+    K = rbf(t,z,.14)
+    Q = K@np.linalg.solve(rbf(z,z,.14)+1e-8*np.eye(8),K.T)
+    v = 1-Q.diagonal()
+    ax.plot(t,v,label=f"span {np.ptp(z):.2f}")
+assert v.min() > -1e-6
+result = v.max()
+@16|予測距離別の被覆率|先読み段数|被覆率|8段先で分散を固定した被覆率
+e = np.zeros(4000)
+fixed, propagated = [], []
+for h in range(1,9):
+    e = .92*e+rng.normal(size=len(e))
+    v = (1-.92**(2*h))/(1-.92**2)
+    fixed.append(np.mean(abs(e)<=1.96))
+    propagated.append(np.mean(abs(e)<=1.96*np.sqrt(v)))
+ax.plot(range(1,9),fixed,label="fixed")
+ax.plot(range(1,9),propagated,label="propagated")
+assert abs(propagated[-1]-.95)<.03
+result = fixed[-1]
+@17|過去の最良点と時刻別の損失|評価回|累積リグレット|固定操作の累積損失
+from robotorchan.temporal.dynamic_metrics import dynamic_regret
+k = torch.arange(1,21)
+best = .5+.35*torch.sin(torch.pi*k/10)
+for name,x in [("lag 1",best.roll(1)),("fixed",best*0+.5)]:
+    y = -(x-best)**2
+    r = dynamic_regret(y,torch.zeros_like(y))
+    ax.plot(k,r.cumulative,label=name)
+assert torch.allclose(r.cumulative[-1],-y.sum())
+result = r.cumulative[-1]
+@18|評価時刻を変えたときの候補|操作量|事後平均|時刻0.7の提案
+from robotorchan.models.temporal.dynamic import make_dynamic_gp
+from robotorchan.acquisition.dynamic import make_dynamic_acquisition
+from robotorchan.optim import optimize_acqf_at_time
+t = torch.linspace(0,.4,14)
+X = torch.stack([t,torch.rand_like(t)],1)
+y = -(X[:,1:]-.15-1.3*X[:,:1])**2
+m = fit(make_dynamic_gp(X,y,decision_time=.4,time_lengthscale=.3))
+bounds = torch.tensor([[0.,0.],[1.,1.]])
+g = torch.linspace(0,1,61)
+for at in [.4,.7]:
+    ref = torch.stack([torch.full_like(g,at),g],1)
+    acq = make_dynamic_acquisition(m,method="ei",reference_X=ref)
+    z,_ = optimize_acqf_at_time(acq,bounds,decision_time=.4,
+        target_time=at,optimizer="sobol",raw_samples=64,seed=21)
+    assert abs(z[0,0]-at)<1e-7
+    line, = ax.plot(g,m.posterior(ref).mean.detach(),label=f"t={at}")
+    ax.axvline(float(z[0,1]),color=line.get_color(),ls=":")
+result = z[0,1]
+@19|急変後の履歴保持方針|評価回|累積損失の中央値|直近6点の最終中央値
+from robotorchan.optim import run_dynamic_bo
+def score(z):
+    peak = torch.where(z[...,0] < .60,.22,.78)
+    return -(z[...,1]-peak).square().unsqueeze(-1)
+times = torch.linspace(.35,.95,7)
+bounds = torch.tensor([[0.,0.],[1.,1.]])
+details = {}
+for mode in ["full","window"]:
+    runs = []
+    for seed in range(5):
+        torch.manual_seed(seed)
+        X = torch.stack([torch.linspace(0,.25,8),torch.rand(8)],1)
+        r = run_dynamic_bo(X,score(X),bounds,times,times,score,
+            method="ucb",retention=mode,window_size=6,
+            num_candidates=32,fit_steps=8,seed=seed)
+        runs.append((-r.outcomes.detach().flatten()).cumsum(0).numpy())
+    details[mode] = np.array(runs)[:,-1].tolist()
+    lo,mid,hi = np.quantile(runs,[.25,.5,.75],axis=0)
+    ax.plot(range(1,8),mid,label=mode)
+    ax.fill_between(range(1,8),lo,hi,alpha=.14)
+assert len(mid)==7
+result = mid[-1]
+@20|予報を平均する順番|操作量|期待効用|共通の最適操作
+x = np.linspace(0,1,201)
+y = np.array([-(x-.2)**2,-(x-.8)**2])
+p = np.array([.75,.25])
+ev = p@y
+for line in y:
+    ax.plot(x,line,":")
+ax.plot(x,ev,label="expected")
+assert ev.max() < p@y.max(axis=1)
+result = x[ev.argmax()]
+@21|未来の参照点に対する分散削減|候補の操作量|相対得点|分散削減最大の操作量
+from robotorchan.models.temporal.dynamic import make_dynamic_gp
+from robotorchan.acquisition.temporal.information import (
+    TemporalIntegratedVarianceReduction, TemporalUncertainty)
+g = torch.linspace(0,1,81)
+def at(t,x):
+    return torch.stack([torch.full_like(x,t),x],1)
+X = torch.stack([g[:12],torch.rand(12)],1)
+m = make_dynamic_gp(X,torch.cos(5*X[:,1:]),decision_time=.2).eval()
+ref = at(.45,g[12:30])
+pool = at(.3,g)[:,None,:]
+with torch.no_grad():
+    for rule in [TemporalUncertainty(m,observation_variance=.01),
+                 TemporalIntegratedVarianceReduction(m,ref,
+                     observation_variance=.01)]:
+        v = rule(pool)
+        ax.plot(g,v/v.max(),label=type(rule).__name__[8:])
+assert torch.isfinite(v).all()
+result = g[v.argmax()]
+@22|先に依頼した測定が残す不確かさ|測定位置|分散削減|依頼点での追加削減
+g = np.linspace(0,1,101)
+K = rbf(g,g)
+def benefit(A):
+    return (A**2).mean(axis=0)/(A.diagonal()+.04)
+v = K[:,50]
+C = K-np.outer(v,v)/1.04
+ax.plot(g,benefit(K),label="first")
+ax.plot(g,benefit(C),label="after request")
+assert benefit(C)[50] < benefit(K)[50]
+result = benefit(C)[50]
+@23|固定費を含む測定計画|測定数|削減量／総費用|固定費5での最適件数
+m = np.arange(1,13)
+gain = 1-np.exp(-.4*m)
+for setup in [0,5]:
+    ratio = gain/(setup+m)
+    ax.plot(m,ratio,"o-",label=f"setup {setup}")
+assert m[ratio.argmax()] > 1
+result = m[ratio.argmax()]
+@24|測定点を密にしたときの平均|座標|測定値|台形則での積分
+from robotorchan.physics.integral import trapezoid_weights
+s = torch.tensor([0.,.5,.8,.9,.95,1.])
+y = s**2
+w = trapezoid_weights(s)
+ax.plot(s,y,"o-",label="observed")
+ax.axhline(float(y.mean()),ls=":",color=red,label="node mean")
+ax.axhline(float(w@y),color=ink,label="quadrature")
+torch.testing.assert_close(w@y,torch.trapezoid(y,s))
+result = w@y
+@25|欠測を除いた基底の推定|座標|応答|復元した中央の高さ
+from robotorchan.functional import FunctionalBasis
+s = torch.linspace(0,1,21)
+basis = FunctionalBasis.piecewise_linear(s,s[::10])
+y = 1-abs(2*s-1)+.03*torch.randn_like(s)
+seen = abs(s-.5)>.12
+b = basis.transform(y,mask=seen)
+yhat = basis.inverse_transform(b)
+ax.plot(s,yhat,label="reconstructed")
+ax.scatter(s[seen],y[seen],c=red,s=13,label="observed")
+assert b.shape == (3,)
+result = yhat[10]
+@26|保留曲線で選ぶ基底の次元|成分数|再構成RMSE|3成分の検証誤差
+from robotorchan.functional import FunctionalBasis
+s = torch.linspace(0,1,41)
+centers = torch.rand(32,1)*.5+.25
+y = torch.exp(-((s-centers)/.13)**2)
+errors = []
+for rank in range(1,9):
+    b = FunctionalBasis.fit_fpca(s,y[:24],rank)
+    pred = b.inverse_transform(b.transform(y[24:]))
+    errors.append(float(torch.trapezoid((pred-y[24:])**2,s).mean().sqrt()))
+ax.plot(range(1,9),errors,"o-")
+assert errors[-1] < errors[0]
+result = errors[2]
+@27|履歴から最終品質を予測する|真の品質|予測値|保留8件のRMSE
+from robotorchan.functional import FunctionalData, make_functional_input_gp
+s = torch.linspace(0,1,25)
+a,b = torch.rand(2,32,1)
+u = a*s + b*(1-s)
+quality = torch.trapezoid(u.square(),s)[:,None]
+m = fit(make_functional_input_gp(FunctionalData(s,u[:24]),quality[:24]))
+p = m.posterior(u[24:]).mean.detach()
+ax.plot([0,1],[0,1],":",label="ideal")
+ax.scatter(quality[24:],p,c=red)
+assert p.shape == (8,1)
+result = (p-quality[24:]).square().mean().sqrt()
+@28|配合からピーク形状を予測する|正規化波長|応答|格子上の積分RMSE
+from robotorchan.functional import FunctionalData, FunctionalBasis
+from robotorchan.functional import make_functional_output_gp
+s = torch.linspace(0,1,33)
+x = torch.linspace(0,1,11)[:,None]
+def signal(a):
+    return torch.exp(-((s-.22-.56*a)/.16)**2)
+y = signal(x)
+b = FunctionalBasis.fit_fpca(s,y,4)
+m = fit(make_functional_output_gp(x,FunctionalData(s,y),basis=b))
+z = torch.tensor([[.45]])
+p = m.posterior(z)
+pred = p.mean.detach()[0]
+ax.plot(s,signal(z)[0],label="truth")
+ax.plot(s,pred,"--",label="predicted")
+assert p.mean.shape == (1,33)
+result = torch.trapezoid((pred-signal(z)[0])**2,s).sqrt()
+@29|不完全な格子での座標モデル|測定位置|応答|未観測座標のRMSE
+from robotorchan.functional import FunctionalData, coordinate_posterior
+from robotorchan.functional import make_functional_output_gp
+s = torch.linspace(0,1,13)
+x = s[::3,None]
+y = torch.cos(4*s+x)+x*s
+mask = torch.arange(y.numel()).reshape_as(y)%3 != 1
+data = FunctionalData(s,y.masked_fill(~mask,torch.nan),mask=mask)
+m = fit(make_functional_output_gp(x,data))
+pred = coordinate_posterior(m,x,s).mean.detach()
+ax.plot(s,pred[2],label="GP")
+ax.scatter(s[mask[2]],y[2,mask[2]],label="train")
+ax.scatter(s[~mask[2]],y[2,~mask[2]],label="held out")
+assert pred.shape == y.shape
+result = (pred[~mask]-y[~mask]).square().mean().sqrt()
+@30|指令と応答を別の格子で扱う|経過時間|状態|保留4件のRMSE
+from robotorchan.functional import (FunctionalData, FunctionalBasis,
+    make_function_to_function_gp)
+s,t = torch.linspace(0,1,9),torch.linspace(0,1,31)
+a,b = torch.rand(2,20,1)
+u = a+b*s
+y = a+b*(t-.2)+(.2*b-a)*torch.exp(-5*t)
+m = fit(make_function_to_function_gp(
+    FunctionalData(s,u[:16]),FunctionalData(t,y[:16]),
+    input_basis=FunctionalBasis.piecewise_linear(s,s[[0,-1]]),
+    output_basis=FunctionalBasis.fit_fpca(t,y[:16],2)))
+pred = m.posterior(u[16:]).mean.detach()
+ax.plot(s,u[16],"o:",label="input")
+ax.plot(t,y[16],label="truth")
+ax.plot(t,pred[0],"--",label="predicted")
+assert pred.shape == (4,31)
+result = (pred-y[16:]).square().mean().sqrt()
+@31|目標曲線との二乗距離を縮める|追加試験数|最良の積分二乗誤差|3回後の最良誤差
+from robotorchan.functional import FunctionalData, FunctionalBasis
+from robotorchan.functional import make_functional_output_gp
+from robotorchan.objectives import CurveObjective
+from robotorchan.optim import make_curve_improvement
+from botorch.sampling.normal import SobolQMCNormalSampler
+s = torch.linspace(0,1,19)
+def simulator(x):
+    return x*torch.sin(3*s)+(1-x)**2*torch.cos(5*s)
+x = torch.linspace(0,1,6)[:,None]
+obj = CurveObjective(s,simulator(torch.tensor(.47)))
+errors = []
+for step in range(4):
+    y = simulator(x)
+    errors.append(-float(obj(y).max()))
+    if step == 3:
+        break
+    b = FunctionalBasis.fit_fpca(s,y,2)
+    m = fit(make_functional_output_gp(x,FunctionalData(s,y),basis=b))
+    acq = make_curve_improvement(m,obj,
+        sampler=SobolQMCNormalSampler(torch.Size([128]),seed=61))
+    g = torch.linspace(0,1,81)[:,None]
+    g = g[~torch.isclose(g,x.T).any(1)]
+    with torch.no_grad():
+        i = acq(g[:,None,:]).argmax()
+    x = torch.cat([x,g[i].reshape(1,1)])
+ax.plot(range(4),errors,"o-")
+assert np.all(np.diff(errors)<=0)
+details = dict(errors=errors,proposed=x[-3:,0].tolist())
+result = errors[-1]
+@32|傾きと総量を守る指令の探索|正規化時間|指令値|提案した指令の積分
+from robotorchan.functional import FunctionalData, FunctionalBasis
+from robotorchan.functional import make_functional_input_gp
+from robotorchan.optim import optimize_profile_acqf
+from botorch.acquisition.analytic import LogExpectedImprovement
+s = torch.linspace(0,1,21)
+b = FunctionalBasis.piecewise_linear(s,s[::10])
+u = b.inverse_transform(torch.tensor([[0.,h,0.] for h in [.1,.3,.5,.7,.8]]))
+y = -torch.trapezoid((u-.55)**2,s)[:,None]
+m = fit(make_functional_input_gp(FunctionalData(s,u),y))
+a = LogExpectedImprovement(m,best_f=y.max())
+r = optimize_profile_acqf(a,torch.tensor([[0.]*3,[1.]*3]),b,q=1,
+    fixed_endpoints=(0.,0.),profile_bounds=torch.tensor([0.,.9]),
+    slope_bounds=torch.tensor([-1.8,1.8]),
+    integral_bounds=torch.tensor([.05,.4]),num_restarts=4,raw_samples=32)
+z = r.candidates[0].detach()
+ax.plot(s,u.T,color="silver")
+ax.plot(s,z,color=teal,lw=2.8,label="proposal")
+assert z.diff().abs().max() <= .09001
+result = torch.trapezoid(z,s)
+assert .04999 <= result <= .40001
+@33|費用を考慮した部分観測|正規化波長|削減量／費用|最良候補の座標
+from robotorchan.functional import FunctionalData, make_functional_output_gp
+from robotorchan.acquisition.active_learning.functional import qFunctionalVariance
+s = torch.linspace(0,1,9)
+x = torch.linspace(0,1,5)[:,None]
+truth = torch.cos(3*x+4*s)+x*s
+seen = torch.zeros_like(truth,dtype=torch.bool)
+seen[:,::4] = True
+data = FunctionalData(s,truth.masked_fill(~seen,torch.nan),mask=seen)
+m = fit(make_functional_output_gp(x,data))
+rule = qFunctionalVariance(m,s,coordinates=True,reference_points=x,
+    noise_variance=.015,cost=1+2*s)
+with torch.no_grad():
+    v = rule.measurement_scores(x,observed=seen)
+i,j = divmod(int(v.argmax()),len(s))
+assert not seen[i,j]
+for k in range(5):
+    ax.plot(s[~seen[k]],v[k,~seen[k]],".-",label=f"x={float(x[k,0]):.2f}")
+ax.scatter(s[j],v[i,j],marker="*",color=ink,s=95,zorder=5)
+details = dict(design=float(x[i,0]),value=float(truth[i,j]))
+result = s[j]
+@34|全域で規格を守る確率|測定位置|応答|全点が上限以下の標本比率
+s = np.linspace(0,1,41)
+mean = .5+.2*np.sin(5*s)
+K = .01*rbf(s,s,.16)+1e-10*np.eye(len(s))
+paths = mean+rng.normal(size=(5000,len(s)))@np.linalg.cholesky(K).T
+ok = paths <= .8
+joint = ok.all(axis=1).mean()
+assert joint <= ok.mean(axis=0).min()
+ax.plot(s,paths[:15].T,color=teal,alpha=.27)
+ax.axhline(.8,color=red,label="limit")
+details = {"min_marginal":float(ok.mean(axis=0).min())}
+result = joint
+@35|年ごとに更新するCO₂予測|西暦年|濃度［ppm］|GPの12か月予測RMSE
+from statsmodels.datasets import co2
+series = co2.load_pandas().data.co2.resample("MS").mean()
+z = series.loc["1982":"2001"].to_numpy()
+assert len(z)==240 and np.isfinite(z).all()
+def seasonal(a,b):
+    d = dist(a,b)
+    return 6*np.exp(-2*np.sin(np.pi*d)**2)+rbf(a,b,1.3)
+errors, forecasts = [], []
+t = np.arange(len(z))/12
+for k in range(180,240,12):
+    trend = np.poly1d(np.polyfit(t[:k],z[:k],1))
+    g = t[k:k+12]
+    mu,C = posterior(t[:k],z[:k]-trend(t[:k]),g,seasonal,.12)
+    guess = trend(g)+mu
+    forecasts.extend(guess)
+    errors.append([guess-z[k:k+12],z[k-12:k]-z[k:k+12]])
+rmse = np.sqrt((np.array(errors)**2).mean(axis=(0,2)))
+ax.plot(t[180:]+1982,z[180:],label="actual")
+ax.plot(t[180:]+1982,forecasts,"--",label="GP")
+ax.plot(t[180:]+1982,z[168:228],":",label="last year")
+details = dict(rmse=rmse.tolist(),
+    by_year=np.sqrt((np.array(errors)**2).mean(axis=2)).tolist())
+result = rmse[0]
+@36|前半6か月から年末までを復元する|月|濃度［ppm］|5年分の後半6か月のRMSE
+from statsmodels.datasets import co2
+from robotorchan.functional import FunctionalBasis
+series = co2.load_pandas().data.co2.resample("MS").mean()
+z = torch.tensor(series.loc["1972":"2001"].to_numpy()).reshape(-1,12)
+assert torch.isfinite(z).all()
+d = z-z[:,:1]
+s = torch.arange(1.,13.)
+b = FunctionalBasis.fit_fpca(s,d[:-5],2)
+seen = (s<=6).expand(5,-1)
+coef = b.transform(d[-5:].masked_fill(~seen,torch.nan),mask=seen,ridge=.12)
+pred = b.inverse_transform(coef)+z[-5:,:1]
+baseline = d[:-5].mean(0)+z[-5:,:1]
+def test(y):
+    return float((y[:,6:]-z[-5:,6:]).square().mean().sqrt())
+ax.plot(s,z[-1],"o-",label="actual")
+ax.plot(s,pred[-1],"--",label="FPCA")
+ax.plot(s,baseline[-1],":",label="mean shape")
+ax.axvline(6.5,color=ink,lw=.8)
+details = dict(mean_shape=test(baseline),fpca=test(pred))
+result = test(pred)
