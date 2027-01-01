@@ -29,6 +29,7 @@ header=r"""
 \raggedbottom
 \clubpenalty=10000\widowpenalty=10000
 \newcommand{\volchap}[2]{\clearpage\chapter*{#2}\phantomsection\label{#1}\addcontentsline{toc}{chapter}{#2}\markboth{#2}{#2}}
+\newcommand{\volchaptwo}[3]{\clearpage\chapter*{#3}\phantomsection\label{#1}\addcontentsline{toc}{chapter}{#2}\markboth{#2}{#2}}
 \newcommand{\volpart}[2]{\clearpage\thispagestyle{plain}\phantomsection\label{#1}\addcontentsline{toc}{part}{#2}\markboth{#2}{#2}\null\vspace{.065\textheight}\begin{center}\usekomafont{part}\sffamily\bfseries #2\end{center}\vspace{1em}}
 \title{Pythonで学ぶベイズ最適化・能動学習}
 \subtitle{第6巻　時系列・関数データのガウス過程と逐次意思決定\\第1版（rc2）}
@@ -47,7 +48,11 @@ def emit():
     yield header
     for key,name,part,nodes in content():
         j=str(int(key[-2:])) if key.startswith('chapter-') else ''
-        yield ('\\volpart' if part=='part' else '\\volchap')+'{'+key+'}{'+plain(name)+'}'
+        if key in ('chapter-35','chapter-36'):
+            display=plain(name).replace('実測演習　',r'実測演習\\')
+            yield r'\volchaptwo{'+key+'}{'+plain(name)+'}{'+display+'}'
+        else:
+            yield ('\\volpart' if part=='part' else '\\volchap')+'{'+key+'}{'+plain(name)+'}'
         sec=eq=0
         for tag,*args in nodes:
             text=args[0]
