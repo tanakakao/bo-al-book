@@ -1,5 +1,7 @@
 # Pythonで学ぶベイズ最適化と能動学習
 
+[全巻合同実習「同じ六つの観測から、次に測る温度を選ぶ」](practice/) では、2027年1月1日の robotorchan（`047f260`）を使って、強度の改善・予測・規格境界の探索を比較できます。[実行用 Notebook](practice/material.ipynb) と第1・5巻の教材更新手順を収録しました。
+
 | 巻 | 内容 | 閲覧先 |
 |---|---|---|
 | 第1巻 基礎理論と実践 | ベイズ最適化・能動学習・ガウス過程の基礎 | [ウェブ版・教材](https://tanakakao.github.io/bo-al-book/) · [正式版PDF v1.0.3](https://tanakakao.github.io/bo-al-book/BO_AL_book_vol1_v1.0.3.pdf) |
