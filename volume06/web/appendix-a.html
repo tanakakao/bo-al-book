@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>付録A　実習環境と数値計算 | 第6巻</title>
+<link rel="canonical" href="https://tanakakao.github.io/bo-al-book/volume06/web/appendix-a.html">
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="../../volume05/web/math.css">
+<link rel="stylesheet" href="volume06.css"></head><body>
+<a class="skip" href="#content">本文へ移動</a>
+<header class="site-header"><div class="inner">
+<a class="book-name" href="index.html">第6巻 時系列・関数データのガウス過程と逐次意思決定</a>
+<nav aria-label="共通ナビゲーション"><a href="index.html#toc">目次</a><a href="../BO_AL_book_vol6_rc3.pdf">PDF</a><a href="../">教材・制作資料</a></nav>
+</div></header>
+<main id="content" class="content"><p class="edition">Pythonで学ぶベイズ最適化・能動学習</p><h1>付録A　実習環境と数値計算</h1>
+<details class="chapter-toc" open><summary>このページの目次</summary><ul><li><a href="#s1">実行環境を固定する</a></li><li><a href="#s2">基本実習の共通コード</a></li><li><a href="#s3">計算結果をどう検査するか</a></li></ul></details><h2 id="s1">実行環境を固定する</h2>
+<p>Python 3.12とGitを用意し、教材ZIPの展開先で新しい仮想環境を有効にする。依存するrobotorchanのコミットは047f260に固定した。次のコマンドでインストールし、配布値に対して検証する。</p>
+<pre tabindex="0"><code>python -m pip install -r requirements.txt
+python notebooks.py --test</code></pre>
+<p>検証はNotebookを再生成するため、編集したノートは別の場所へ保存する。検証後に第2章の数値を更新したいときは python run.py 02、次に python compare.py 02 を実行する。どちらも参照値を上書きするので原本を残す。</p>
+<div class="table-scroll" tabindex="0"><table><caption>表A.1　検証した環境</caption><thead><tr><th scope="col">計算環境</th><th scope="col">版</th></tr></thead><tbody><tr><td>PyTorch / BoTorch</td><td>2.9.1 CPU / 0.18.1</td></tr><tr><td>GPyTorch / linear-operator</td><td>1.15.2 / 0.6.1</td></tr><tr><td>NumPy / SciPy</td><td>2.4.6 / 1.17.1</td></tr><tr><td>pandas / statsmodels</td><td>2.3.3 / 0.14.6</td></tr></tbody></table></div>
+<h2 id="s2">基本実習の共通コード</h2>
+<p>以下の処理は各章の先頭で実行する。基本実習の後で print(result) と plt.show() を実行すれば値と図を確認できる。比較実験は変数を引き継ぎ、最後に print(rows) で各行を表示する。</p>
+<pre tabindex="0"><code>import numpy as np
+import matplotlib.pyplot as plt
+import torch
+from robotorchan.models import SingleTaskGP
+
+torch.set_default_dtype(torch.double)
+torch.set_num_threads(1)
+torch.manual_seed(61)
+rng = np.random.default_rng(61)
+teal, red, ink = &quot;#007c80&quot;, &quot;#d2592d&quot;, &quot;#142e4a&quot;
+plt.rcParams.update({&quot;axes.prop_cycle&quot;:plt.cycler(color=[teal,red,ink,&quot;#8660ad&quot;]),
+                     &quot;font.size&quot;:10, &quot;axes.spines.top&quot;:False, &quot;axes.spines.right&quot;:False})
+from matplotlib import font_manager
+for family in (&quot;Noto Sans CJK JP&quot;, &quot;Yu Gothic&quot;, &quot;Hiragino Sans&quot;):
+    if family in font_manager.fontManager.get_font_names():
+        plt.rcParams[&quot;font.family&quot;] = family
+        break
+fig, ax = plt.subplots(figsize=(7.4,2.65),layout=&quot;constrained&quot;)
+ax.grid(alpha=.16)
+ax.set_axisbelow(True)
+
+def dist(a,b):
+    return abs(a[:,None]-b[None,:])
+
+def rbf(a,b,ell=.23):
+    return np.exp(-.5*(dist(a,b)/ell)**2)
+
+def posterior(x,y,g,kernel,noise_var):
+    K = kernel(x,x)+noise_var*np.eye(len(x))
+    L = kernel(g,x)
+    return L@np.linalg.solve(K,y), kernel(g,g)-L@np.linalg.solve(K,L.T)
+
+def fit(model):
+    model.fit(optimizer_kwargs={&quot;options&quot;:{&quot;maxiter&quot;:35}})
+    model.eval()
+    return model</code></pre>
+<p>posterior は平均ゼロ、独立で共通分散の観測雑音を仮定する。fit の反復上限は35で、収束を保証する値ではない。探索が不安定なら、候補順位と制約違反を記録して上限を変える。</p>
+<h2 id="s3">計算結果をどう検査するか</h2>
+<p>乱数を固定しても、最適化の停止箇所や行列の分解で小さな差が出る。検査では各指標と全比較表の各セルを元の数値と照合し、絶対許容差を <span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mrow><mo>−</mo><mn>7</mn></mrow></msup></mrow><annotation encoding="application/x-tex">10^{-7}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">7</span></span></span></span></span></span></span></span></span></span></span></span></span>、相対許容差を <span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mrow><mo>−</mo><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">10^{-4}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">4</span></span></span></span></span></span></span></span></span></span></span></span></span> とする。紙面は原則として有効数字6桁に丸めている。</p>
+<p>行列の対称性、正の分散、入力と出力の形状を先に確認する。対称な二つの候補が同点の場合は位置だけの照合では不十分である。第22章で位置が逆側へ変わったら、その地点と鏡像の地点での得点差も調べる。</p>
+<nav class="chapter-nav" aria-label="前後の章"><a class="" href="chapter-36.html">← 第36章　実測演習　半年の観測から年の形を読む</a><a class="next" href="appendix-b.html">付録B　演習解答 →</a></nav></main>
+<footer class="site-footer">tanakako ／ 第1版 rc3　·　<a href="../../">シリーズ一覧</a>　·　<a href="../LICENSE.md">利用条件</a></footer>
+</body></html>

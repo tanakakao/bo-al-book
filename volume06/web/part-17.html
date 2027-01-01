@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第VI部　動的ベイズ最適化 | 第6巻</title>
+<link rel="canonical" href="https://tanakakao.github.io/bo-al-book/volume06/web/part-17.html">
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="../../volume05/web/math.css">
+<link rel="stylesheet" href="volume06.css"></head><body>
+<a class="skip" href="#content">本文へ移動</a>
+<header class="site-header"><div class="inner">
+<a class="book-name" href="index.html">第6巻 時系列・関数データのガウス過程と逐次意思決定</a>
+<nav aria-label="共通ナビゲーション"><a href="index.html#toc">目次</a><a href="../BO_AL_book_vol6_rc3.pdf">PDF</a><a href="../">教材・制作資料</a></nav>
+</div></header>
+<main id="content" class="content"><p class="edition">Pythonで学ぶベイズ最適化・能動学習</p><h1>第VI部　動的ベイズ最適化</h1>
+<details class="chapter-toc" open><summary>このページの目次</summary><ul><li><a href="#s1">評価日の違う二つの操作を比べる</a></li><li><a href="#s2">切り替えにも費用がある</a></li></ul></details><h2 id="s1">評価日の違う二つの操作を比べる</h2>
+<p>操作Aは初日に10、二日目に7。操作Bは初日に8、二日目に9の価値を持つと仮定する。高い方が望ましい。初日の記録10を超えられるかだけを見ていると、二日目にBへ切り替える利益を見落とす。</p>
+<div class="table-scroll" tabindex="0"><table><caption>導入例　評価日の違う二つの操作を比べる</caption><thead><tr><th scope="col">方策</th><th scope="col">二日間の価値</th><th scope="col">累積リグレット</th></tr></thead><tbody><tr><td>常にA</td><td>10＋7＝17</td><td>0＋2＝2</td></tr><tr><td>常にB</td><td>8＋9＝17</td><td>2＋0＝2</td></tr><tr><td>AからBへ</td><td>10＋9＝19</td><td>0＋0＝0</td></tr><tr><td>BからAへ</td><td>8＋7＝15</td><td>2＋2＝4</td></tr></tbody></table></div>
+<h2 id="s2">切り替えにも費用がある</h2>
+<p>切り替えに価値3相当の洗浄が必要であれば、AからBへ変える方策の正味価値は16まで下がる。制約も費用もない比較相手と、同じ費用を負う比較相手を区別する。後者では各日を独立に最大化する計算が適切でなくなる。</p>
+<p>第17章の採点を決めてから、第18章で評価日を固定する。第19章では過去をどこまで残すかを実験し、第20章で未知の外生条件を扱う。</p>
+<nav class="chapter-nav" aria-label="前後の章"><a class="" href="chapter-16.html">← 第16章　周辺被覆と同時被覆</a><a class="next" href="chapter-17.html">第17章　動的リグレットと比較政策 →</a></nav></main>
+<footer class="site-footer">tanakako ／ 第1版 rc3　·　<a href="../../">シリーズ一覧</a>　·　<a href="../LICENSE.md">利用条件</a></footer>
+</body></html>
