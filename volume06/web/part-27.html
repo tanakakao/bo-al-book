@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第IX部　関数入出力GP | 第6巻</title>
+<link rel="canonical" href="https://tanakakao.github.io/bo-al-book/volume06/web/part-27.html">
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="../../volume05/web/math.css">
+<link rel="stylesheet" href="volume06.css"></head><body>
+<a class="skip" href="#content">本文へ移動</a>
+<header class="site-header"><div class="inner">
+<a class="book-name" href="index.html">第6巻 時系列・関数データのガウス過程と逐次意思決定</a>
+<nav aria-label="共通ナビゲーション"><a href="index.html#toc">目次</a><a href="../BO_AL_book_vol6_rc2.pdf">PDF</a><a href="../">教材・制作資料</a></nav>
+</div></header>
+<main id="content" class="content"><p class="edition">Pythonで学ぶベイズ最適化・能動学習</p><h1>第IX部　関数入出力GP</h1>
+<details class="chapter-toc" open><summary>このページの目次</summary><ul><li><a href="#s1">一試料を何行として数えるか</a></li><li><a href="#s2">分割の単位</a></li></ul></details><h2 id="s1">一試料を何行として数えるか</h2>
+<p>一枚の材料に対して炉の設定、温度履歴、反射スペクトル、強度を記録した。データは一組でも、どれを実験前に指定でき、どれを測定後に知るかで回帰の方向が決まる。</p>
+<div class="table-scroll" tabindex="0"><table><caption>導入例　一試料を何行として数えるか</caption><thead><tr><th scope="col">問い</th><th scope="col">入力</th><th scope="col">出力</th></tr></thead><tbody><tr><td>履歴から強度を予測</td><td>温度曲線</td><td>一つの強度</td></tr><tr><td>配合から色を予測</td><td>配合比</td><td>反射スペクトル</td></tr><tr><td>一つの波長を補う</td><td>配合比と波長</td><td>その位置の反射率</td></tr><tr><td>指令に対する応答</td><td>指令曲線</td><td>測定された温度曲線</td></tr></tbody></table></div>
+<h2 id="s2">分割の単位</h2>
+<p>試料10枚を各100波長で測ったとき、表には千行ある。試料ごとに80波長で学び20波長で調べると、同じ試料の残りを補う試験になる。新しい配合への予測を評価するには、例えば二枚分の全波長をまとめて保留し、残り八枚だけで基底を学習する。</p>
+<p>第27〜30章は表の順に進む。実際の炉の温度を入力にした予測器を設定の探索に使うなら、その温度を運転前にどう得るかもモデルに含める。</p>
+<nav class="chapter-nav" aria-label="前後の章"><a class="" href="chapter-26.html">← 第26章　関数主成分と残る誤差</a><a class="next" href="chapter-27.html">第27章　焼成履歴を入力にするGP →</a></nav></main>
+<footer class="site-footer">tanakako ／ 第1版 rc2　·　<a href="../../">シリーズ一覧</a>　·　<a href="../LICENSE.md">利用条件</a></footer>
+</body></html>

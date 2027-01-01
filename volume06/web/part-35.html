@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第XI部　実測演習 | 第6巻</title>
+<link rel="canonical" href="https://tanakakao.github.io/bo-al-book/volume06/web/part-35.html">
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="../../volume05/web/math.css">
+<link rel="stylesheet" href="volume06.css"></head><body>
+<a class="skip" href="#content">本文へ移動</a>
+<header class="site-header"><div class="inner">
+<a class="book-name" href="index.html">第6巻 時系列・関数データのガウス過程と逐次意思決定</a>
+<nav aria-label="共通ナビゲーション"><a href="index.html#toc">目次</a><a href="../BO_AL_book_vol6_rc2.pdf">PDF</a><a href="../">教材・制作資料</a></nav>
+</div></header>
+<main id="content" class="content"><p class="edition">Pythonで学ぶベイズ最適化・能動学習</p><h1>第XI部　実測演習</h1>
+<details class="chapter-toc" open><summary>このページの目次</summary><ul><li><a href="#s1">同じ大気記録から二つの問題を作る</a></li><li><a href="#s2">記録の利用時点について</a></li></ul></details><h2 id="s1">同じ大気記録から二つの問題を作る</h2>
+<p>マウナロアの記録を使って、年の初めに夏の値を知りたい場合と、半年分の観測がすでに手元にある場合を比べる。年と月という同じ二つの添字を、時間軸と見るか、曲線の番号と座標に分けるかが変わる。</p>
+<div class="table-scroll" tabindex="0"><table><caption>導入例　同じ大気記録から二つの問題を作る</caption><thead><tr><th scope="col">条件</th><th scope="col">第35章　通年の予測</th><th scope="col">第36章　後半の復元</th></tr></thead><tbody><tr><td>情報を固定する日</td><td>前年12月末</td><td>当年6月末</td></tr><tr><td>最初に使う履歴</td><td>1982〜1996年</td><td>1972〜1996年</td></tr><tr><td>基準にする予測</td><td>前年の同じ月</td><td>過去の平均形状</td></tr><tr><td>検証対象</td><td>5年 × 12か月</td><td>5年 × 6か月</td></tr></tbody></table></div>
+<h2 id="s2">記録の利用時点について</h2>
+<p>教材では月末までの日付を持つ週次値がその月内にそろうと仮定する。収録された観測日は、実際に公表された日や後日改訂された日を示さない。実運用の検証なら、第1章の受領時刻を公表履歴から作り直す必要がある。</p>
+<p>両章とも、まず図を見ずに対照の予測式を書いてみてほしい。最後に第36章の演習で、二つの方法を同じ土俵で比べるにはどのデータを残せばよいかを考える。</p>
+<nav class="chapter-nav" aria-label="前後の章"><a class="" href="chapter-34.html">← 第34章　曲線全体にかかる仕様</a><a class="next" href="chapter-35.html">第35章　実測演習　翌年のCO₂濃度を予測する →</a></nav></main>
+<footer class="site-footer">tanakako ／ 第1版 rc2　·　<a href="../../">シリーズ一覧</a>　·　<a href="../LICENSE.md">利用条件</a></footer>
+</body></html>

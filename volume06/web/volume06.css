@@ -1,0 +1,9 @@
+.book-toc p { margin: .34rem 0; }
+.chapter-toc li { overflow-wrap:anywhere; }
+#content { overflow-wrap:anywhere; }
+.math.inline { display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle; }
+.math.display .katex-display { margin:.55em 0; }
+.math.display .katex-display .katex-html { display:block; }
+@media (min-width:48rem) {
+  .math.inline { display:inline; }
+}
